@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T03:18:43.636Z",
+ "updated": "2026-11-29T02:03:55.531Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 263.0295,
+   "pop": 259.31,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 215.6173,
+   "pop": 192.0446,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -84,7 +84,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 77.1409,
+   "pop": 94.2378,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -125,7 +125,7 @@
    "original": "ゴジラ-0.0",
    "date": "2026-11-03",
    "poster": "/zpcoFlZwyLnBt7bb5wmvGDCdg06.jpg",
-   "pop": 71.9179,
+   "pop": 66.3703,
    "info": {
     "id": 1381071,
     "title": "ゴジラ-0.0",
@@ -164,7 +164,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 65.0708,
+   "pop": 62.16,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -203,7 +203,7 @@
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 61.7111,
+   "pop": 54.4456,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -241,7 +241,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 51.2112,
+   "pop": 53.7058,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -280,7 +280,7 @@
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 39.2713,
+   "pop": 38.9167,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -319,7 +319,7 @@
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 28.7358,
+   "pop": 29.3342,
    "info": {
     "id": 1368166,
     "title": "ハウスメイド",
@@ -357,7 +357,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 26.3257,
+   "pop": 27.0268,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -371,7 +371,8 @@
     "overviewLang": "ja",
     "genres": [
      "スリラー",
-     "犯罪"
+     "ドラマ",
+     "コメディ"
     ],
     "countries": [
      "US"
