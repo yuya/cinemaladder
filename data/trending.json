@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T02:43:39.623Z",
+ "updated": "2026-12-01T09:56:29.962Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 259.31,
+   "pop": 267.8189,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 142.6157,
+   "pop": 114.5944,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -79,53 +79,12 @@
    }
   },
   {
-   "id": 1538497,
-   "title": "ビリーと魔法のはじまり",
-   "original": "Hexed",
-   "date": "2026-12-04",
-   "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 94.2378,
-   "info": {
-    "id": 1538497,
-    "title": "ビリーと魔法のはじまり",
-    "original": "Hexed",
-    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-    "date": "2026-11-25",
-    "jpDate": "2026-12-04",
-    "runtime": 103,
-    "tagline": "",
-    "overview": "ディズニー長編アニメーション作品としては初となる、ディズニーヒロイン史上初の“現代の女子高校生”が主人公の＜ビリー＞による全く新しい魔法の物語。 型破りな性格で学校でも周囲になじめない高校生の少女・ビリーが魔法の力に目覚め、新たな世界での大冒険へと導かれていく―。",
-    "overviewLang": "ja",
-    "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "ファミリー"
-    ],
-    "countries": [
-     "US",
-     "CA"
-    ],
-    "directors": [
-     "ジェイソン・ハンド",
-     "ファウン・ヴィーラスンソーン"
-    ],
-    "cast": [
-     "ヘイリー・スタインフェルド",
-     "ラシダ・ジョーンズ",
-     "ジョディ・フォスター",
-     "ウォルトン・ゴギンズ",
-     "ヘンリー・ウィンクラー",
-     "ダン・スティーヴンス"
-    ]
-   }
-  },
-  {
    "id": 1400940,
    "title": "クレイフェイス",
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 84.8687,
+   "pop": 103.4204,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -159,80 +118,45 @@
    }
   },
   {
-   "id": 1567605,
-   "title": "クリスマス・キャロル／3人のゴーストたち",
-   "original": "Ebenezer",
-   "date": "2026-11-13",
-   "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 56.6428,
+   "id": 1538497,
+   "title": "ビリーと魔法のはじまり",
+   "original": "Hexed",
+   "date": "2026-12-04",
+   "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
+   "pop": 99.6886,
    "info": {
-    "id": 1567605,
-    "title": "クリスマス・キャロル／3人のゴーストたち",
-    "original": "Ebenezer",
-    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-    "date": "2026-11-11",
-    "jpDate": "2026-11-13",
-    "runtime": 115,
+    "id": 1538497,
+    "title": "ビリーと魔法のはじまり",
+    "original": "Hexed",
+    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
+    "date": "2026-11-25",
+    "jpDate": "2026-12-04",
+    "runtime": 103,
     "tagline": "",
-    "overview": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
-    "overviewLang": "en",
+    "overview": "ディズニー長編アニメーション作品としては初となる、ディズニーヒロイン史上初の“現代の女子高校生”が主人公の＜ビリー＞による全く新しい魔法の物語。 型破りな性格で学校でも周囲になじめない高校生の少女・ビリーが魔法の力に目覚め、新たな世界での大冒険へと導かれていく―。",
+    "overviewLang": "ja",
     "genres": [
+     "アニメーション",
+     "アドベンチャー",
      "ファンタジー",
+     "ファミリー",
      "コメディ"
     ],
     "countries": [
      "US",
-     "GB"
+     "CA"
     ],
     "directors": [
-     "タイ・ウェスト"
+     "ジェイソン・ハンド",
+     "ファウン・ヴィーラスンソーン"
     ],
     "cast": [
-     "ジョニー・デップ",
-     "ルパート・グリント",
-     "デイジー・リドリー",
-     "イアン・マッケラン",
-     "アンドレア・ライズボロー",
-     "サム・クラフリン"
-    ]
-   }
-  },
-  {
-   "id": 1381071,
-   "title": "ゴジラ-0.0",
-   "original": "ゴジラ-0.0",
-   "date": "2026-11-03",
-   "poster": "/zpcoFlZwyLnBt7bb5wmvGDCdg06.jpg",
-   "pop": 56.252,
-   "info": {
-    "id": 1381071,
-    "title": "ゴジラ-0.0",
-    "original": "ゴジラ-0.0",
-    "poster": "/zpcoFlZwyLnBt7bb5wmvGDCdg06.jpg",
-    "date": "2026-11-03",
-    "jpDate": "2026-11-03",
-    "runtime": 135,
-    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
-    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
-    "overviewLang": "ja",
-    "genres": [
-     "サイエンスフィクション",
-     "ホラー",
-     "アクション"
-    ],
-    "countries": [
-     "JP"
-    ],
-    "directors": [
-     "山崎貴"
-    ],
-    "cast": [
-     "神木隆之介",
-     "浜辺美波",
-     "吉岡秀隆",
-     "田中泯",
-     "長澤まさみ",
-     "山田裕貴"
+     "ヘイリー・スタインフェルド",
+     "ラシダ・ジョーンズ",
+     "ジョディ・フォスター",
+     "ウォルトン・ゴギンズ",
+     "ヘンリー・ウィンクラー",
+     "ダン・スティーヴンス"
     ]
    }
   },
@@ -242,7 +166,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 53.7058,
+   "pop": 62.937,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -276,12 +200,90 @@
    }
   },
   {
+   "id": 1381071,
+   "title": "ゴジラ-0.0",
+   "original": "ゴジラ-0.0",
+   "date": "2026-11-03",
+   "poster": "/zpcoFlZwyLnBt7bb5wmvGDCdg06.jpg",
+   "pop": 52.8661,
+   "info": {
+    "id": 1381071,
+    "title": "ゴジラ-0.0",
+    "original": "ゴジラ-0.0",
+    "poster": "/zpcoFlZwyLnBt7bb5wmvGDCdg06.jpg",
+    "date": "2026-11-03",
+    "jpDate": "2026-11-03",
+    "runtime": 135,
+    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
+    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
+    "overviewLang": "ja",
+    "genres": [
+     "サイエンスフィクション",
+     "ホラー",
+     "アクション"
+    ],
+    "countries": [
+     "JP"
+    ],
+    "directors": [
+     "山崎貴"
+    ],
+    "cast": [
+     "神木隆之介",
+     "浜辺美波",
+     "吉岡秀隆",
+     "田中泯",
+     "長澤まさみ",
+     "山田裕貴"
+    ]
+   }
+  },
+  {
+   "id": 1567605,
+   "title": "クリスマス・キャロル／3人のゴーストたち",
+   "original": "Ebenezer",
+   "date": "2026-11-13",
+   "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
+   "pop": 51.7556,
+   "info": {
+    "id": 1567605,
+    "title": "クリスマス・キャロル／3人のゴーストたち",
+    "original": "Ebenezer",
+    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
+    "date": "2026-11-11",
+    "jpDate": "2026-11-13",
+    "runtime": 115,
+    "tagline": "",
+    "overview": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
+    "overviewLang": "en",
+    "genres": [
+     "ファンタジー",
+     "コメディ"
+    ],
+    "countries": [
+     "US",
+     "GB"
+    ],
+    "directors": [
+     "タイ・ウェスト"
+    ],
+    "cast": [
+     "ジョニー・デップ",
+     "ルパート・グリント",
+     "デイジー・リドリー",
+     "イアン・マッケラン",
+     "アンドレア・ライズボロー",
+     "サム・クラフリン"
+    ]
+   }
+  },
+  {
    "id": 1283515,
    "title": "ヴェリティ／真実",
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 42.8088,
+   "pop": 36.2928,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -319,7 +321,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 30.5429,
+   "pop": 32.0464,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -352,40 +354,40 @@
    }
   },
   {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 29.5213,
+   "id": 1078446,
+   "title": "バイオレント・ナイト2",
+   "original": "Violent Night 2",
+   "date": "2026-12-11",
+   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+   "pop": 28.5432,
    "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
+    "id": 1078446,
+    "title": "バイオレント・ナイト2",
+    "original": "Violent Night 2",
+    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-11",
+    "runtime": 110,
     "tagline": "",
-    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
+    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
     "overviewLang": "en",
     "genres": [
-     "ミステリー",
-     "スリラー"
+     "アクション",
+     "コメディ"
     ],
     "countries": [
      "US"
     ],
     "directors": [
-     "ポール・フェイグ"
+     "トミー・ウィルコラ"
     ],
     "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
+     "デヴィッド・ハーバー",
+     "クリステン・ベル",
+     "ダニエラ・メルキオール",
+     "ジャレッド・ハリス",
+     "ジョー・パントリアーノ",
+     "マクスウェル・ジェイコブ・フリードマン"
     ]
    }
   }
