@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:59:17.689Z",
+ "updated": "2026-12-04T10:39:29.187Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 256.7176,
+   "pop": 271.4659,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 120.6767,
+   "pop": 131.9411,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -81,12 +81,51 @@
    }
   },
   {
+   "id": 1170608,
+   "title": "デューン 砂の惑星PART3",
+   "original": "Dune: Part Three",
+   "date": "2026-12-18",
+   "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
+   "pop": 88.2313,
+   "info": {
+    "id": 1170608,
+    "title": "デューン 砂の惑星PART3",
+    "original": "Dune: Part Three",
+    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
+    "date": "2026-12-15",
+    "jpDate": "2026-12-18",
+    "runtime": 150,
+    "tagline": "壮大な結末。",
+    "overview": "帝国を掌握してから20年近くが経過した今、ポール・アトレイデスは冷酷な皇帝となっていた。かつての同盟者たちが姿を現し、恐るべき新たな脅威が台頭する中、彼は自らの統治がもたらした結果と向き合わねばならない。至る所に裏切りの影が潜む中、帝国崩壊の幻影と、長年行方不明だった最愛の女性の再来に苦しめられるポールは、壮大な陰謀の渦中へと引きずり込まれていく。その謎の中心にいるのは、チャニであった。敵が迫り来る中、ポールは「権力の真の代償」と、最も愛する者たちの運命に直面することになる。",
+    "overviewLang": "ja",
+    "genres": [
+     "サイエンスフィクション",
+     "アドベンチャー"
+    ],
+    "countries": [
+     "US",
+     "AE"
+    ],
+    "directors": [
+     "ドゥニ・ヴィルヌーヴ"
+    ],
+    "cast": [
+     "ティモシー・シャラメ",
+     "ゼンデイヤ",
+     "ジェイソン・モモア",
+     "フローレンス・ピュー",
+     "レベッカ・ファーガソン",
+     "イザック・ド・バンコレ"
+    ]
+   }
+  },
+  {
    "id": 1538497,
    "title": "ビリーと魔法のはじまり",
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 89.7234,
+   "pop": 85.6597,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +168,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 80.7226,
+   "pop": 69.2895,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -161,51 +200,12 @@
    }
   },
   {
-   "id": 1170608,
-   "title": "デューン 砂の惑星PART3",
-   "original": "Dune: Part Three",
-   "date": "2026-12-18",
-   "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 77.1687,
-   "info": {
-    "id": 1170608,
-    "title": "デューン 砂の惑星PART3",
-    "original": "Dune: Part Three",
-    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-    "date": "2026-12-15",
-    "jpDate": "2026-12-18",
-    "runtime": 150,
-    "tagline": "壮大な結末。",
-    "overview": "帝国を掌握してから20年近くが経過した今、ポール・アトレイデスは冷酷な皇帝となっていた。かつての同盟者たちが姿を現し、恐るべき新たな脅威が台頭する中、彼は自らの統治がもたらした結果と向き合わねばならない。至る所に裏切りの影が潜む中、帝国崩壊の幻影と、長年行方不明だった最愛の女性の再来に苦しめられるポールは、壮大な陰謀の渦中へと引きずり込まれていく。その謎の中心にいるのは、チャニであった。敵が迫り来る中、ポールは「権力の真の代償」と、最も愛する者たちの運命に直面することになる。",
-    "overviewLang": "ja",
-    "genres": [
-     "サイエンスフィクション",
-     "アドベンチャー"
-    ],
-    "countries": [
-     "US",
-     "AE"
-    ],
-    "directors": [
-     "ドゥニ・ヴィルヌーヴ"
-    ],
-    "cast": [
-     "ティモシー・シャラメ",
-     "ゼンデイヤ",
-     "ジェイソン・モモア",
-     "フローレンス・ピュー",
-     "レベッカ・ファーガソン",
-     "イザック・ド・バンコレ"
-    ]
-   }
-  },
-  {
    "id": 1381071,
    "title": "ゴジラ-0.0",
    "original": "ゴジラ-0.0",
    "date": "2026-11-03",
    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-   "pop": 47.4843,
+   "pop": 48.4374,
    "info": {
     "id": 1381071,
     "title": "ゴジラ-0.0",
@@ -239,12 +239,50 @@
    }
   },
   {
+   "id": 1078446,
+   "title": "バイオレント・ナイト2",
+   "original": "Violent Night 2",
+   "date": "2026-12-11",
+   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+   "pop": 46.0403,
+   "info": {
+    "id": 1078446,
+    "title": "バイオレント・ナイト2",
+    "original": "Violent Night 2",
+    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-11",
+    "runtime": 110,
+    "tagline": "",
+    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
+    "overviewLang": "en",
+    "genres": [
+     "アクション",
+     "コメディ"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "トミー・ウィルコラ"
+    ],
+    "cast": [
+     "デヴィッド・ハーバー",
+     "クリステン・ベル",
+     "ダニエラ・メルキオール",
+     "ジャレッド・ハリス",
+     "ジョー・パントリアーノ",
+     "マクスウェル・ジェイコブ・フリードマン"
+    ]
+   }
+  },
+  {
    "id": 1567605,
    "title": "クリスマス・キャロル／3人のゴーストたち",
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 45.7878,
+   "pop": 43.8836,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -278,50 +316,12 @@
    }
   },
   {
-   "id": 1078446,
-   "title": "バイオレント・ナイト2",
-   "original": "Violent Night 2",
-   "date": "2026-12-11",
-   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 39.8371,
-   "info": {
-    "id": 1078446,
-    "title": "バイオレント・ナイト2",
-    "original": "Violent Night 2",
-    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-11",
-    "runtime": 110,
-    "tagline": "",
-    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
-    "overviewLang": "en",
-    "genres": [
-     "アクション",
-     "コメディ"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "トミー・ウィルコラ"
-    ],
-    "cast": [
-     "デヴィッド・ハーバー",
-     "クリステン・ベル",
-     "ダニエラ・メルキオール",
-     "ジャレッド・ハリス",
-     "ジョー・パントリアーノ",
-     "マクスウェル・ジェイコブ・フリードマン"
-    ]
-   }
-  },
-  {
    "id": 1283515,
    "title": "ヴェリティ／真実",
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 30.8398,
+   "pop": 28.7964,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -354,40 +354,45 @@
    }
   },
   {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 27.5862,
+   "id": 1117898,
+   "title": "キャット・イン・ザ・ハット",
+   "original": "The Cat in the Hat",
+   "date": "2026-12-25",
+   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+   "pop": 27.2817,
    "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
+    "id": 1117898,
+    "title": "キャット・イン・ザ・ハット",
+    "original": "The Cat in the Hat",
+    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+    "date": "2026-10-31",
+    "jpDate": "2026-12-25",
+    "runtime": 108,
     "tagline": "",
-    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
+    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
     "overviewLang": "en",
     "genres": [
-     "ミステリー",
-     "スリラー"
+     "アニメーション",
+     "ファンタジー",
+     "アドベンチャー",
+     "ファミリー",
+     "コメディ"
     ],
     "countries": [
+     "GB",
      "US"
     ],
     "directors": [
-     "ポール・フェイグ"
+     "Erica Rivinoja",
+     "Alessandro Carloni"
     ],
     "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
+     "ビル・ヘイダー",
+     "Xochitl Gomez",
+     "Tiago Martinez",
+     "マット・ベリー",
+     "キンタ・ブランソン",
+     "ボーウェン・ヤン"
     ]
    }
   }
