@@ -1101,7 +1101,8 @@ async function share() {
     title = cur?.[0] ? `${cur[0]} - Cinemaladder` : document.title;
   if (navigator.share) {
     try {
-      await navigator.share({ title, url });
+      // text も渡す。LINE・X・メッセージなど、title を使わず text と URL だけを本文に入れるアプリが多いため（trailadder と同じ）
+      await navigator.share({ title, text: title, url });
       return;
     } catch (e) {
       if (e.name === "AbortError") return;

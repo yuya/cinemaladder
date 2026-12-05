@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:54:39.397Z",
+ "updated": "2026-12-05T02:54:19.552Z",
  "today": "2026-12-05",
  "anchor": "2026-12-04",
  "from": "2026-11-05",
@@ -246,19 +246,19 @@
    "pop": 3.8
   },
   {
-   "id": 1767360,
-   "title": "月がみている",
-   "original": "月がみている",
-   "date": "2026-11-20",
-   "poster": "/fP2IG82kQ8EEYGeRrCzMcHcRUBz.jpg",
-   "pop": 1.6
-  },
-  {
    "id": 1694711,
    "title": "装甲騎兵ボトムズ 灰色の魔女 第1作",
    "original": "装甲騎兵ボトムズ 灰色の魔女 第1作",
    "date": "2026-11-20",
    "poster": "/2EQ3JA0NT6bDg0xoZlYWGSBbzqO.jpg",
+   "pop": 1.6
+  },
+  {
+   "id": 1767360,
+   "title": "月がみている",
+   "original": "月がみている",
+   "date": "2026-11-20",
+   "poster": "/fP2IG82kQ8EEYGeRrCzMcHcRUBz.jpg",
    "pop": 1.6
   },
   {
@@ -270,19 +270,19 @@
    "pop": 0.9
   },
   {
-   "id": 1754757,
-   "title": "はじまりのさよなら",
-   "original": "はじまりのさよなら",
-   "date": "2026-11-20",
-   "poster": "/7gF6z6pCFHcuw17yhTtepJ42tEP.jpg",
-   "pop": 0.8
-  },
-  {
    "id": 1746633,
    "title": "日曜のあと",
    "original": "日曜のあと",
    "date": "2026-11-20",
    "poster": "/m2pk8MqzzfpVdWzxwqhV9ZMJ7dQ.jpg",
+   "pop": 0.8
+  },
+  {
+   "id": 1754757,
+   "title": "はじまりのさよなら",
+   "original": "はじまりのさよなら",
+   "date": "2026-11-20",
+   "poster": "/7gF6z6pCFHcuw17yhTtepJ42tEP.jpg",
    "pop": 0.8
   },
   {
@@ -374,19 +374,19 @@
    "pop": 0.9
   },
   {
-   "id": 1807529,
-   "title": "つりこまち",
-   "original": "つりこまち",
-   "date": "2026-11-27",
-   "poster": "/tvtdgpfZJGVaC6cOE0pP0n1fxkH.jpg",
-   "pop": 0.6
-  },
-  {
    "id": 1807509,
    "title": "三代目 J SOUL BROTHERS 15TH ANNIVERSARY STADIUM LIVE  \"JSB FOREVER ～ONE～\" THE MOVIE",
    "original": "三代目 J SOUL BROTHERS 15TH ANNIVERSARY STADIUM LIVE  \"JSB FOREVER ～ONE～\" THE MOVIE",
    "date": "2026-11-27",
    "poster": "/aaqZDqgV6BUUJPhjd1JErd2hqyG.jpg",
+   "pop": 0.6
+  },
+  {
+   "id": 1807529,
+   "title": "つりこまち",
+   "original": "つりこまち",
+   "date": "2026-11-27",
+   "poster": "/tvtdgpfZJGVaC6cOE0pP0n1fxkH.jpg",
    "pop": 0.6
   },
   {
@@ -830,6 +830,14 @@
    "pop": 4.3
   },
   {
+   "id": 1740088,
+   "title": "映画 九条の大罪",
+   "original": "映画 九条の大罪",
+   "date": "2027-01-08",
+   "poster": "/8pnSSn2544SgEz4MECLXIy2Rhe0.jpg",
+   "pop": 0.7
+  },
+  {
    "id": 1725084,
    "title": "とびらをあけたら",
    "original": "とびらをあけたら",
@@ -838,12 +846,12 @@
    "pop": 0.7
   },
   {
-   "id": 1740088,
-   "title": "映画 九条の大罪",
-   "original": "映画 九条の大罪",
+   "id": 1628271,
+   "title": "高校生家族",
+   "original": "高校生家族",
    "date": "2027-01-08",
-   "poster": "/8pnSSn2544SgEz4MECLXIy2Rhe0.jpg",
-   "pop": 0.7
+   "poster": "/jc5tri93P05ydZEF1PbuM7VVNBw.jpg",
+   "pop": 0.6
   },
   {
    "id": 1628271,
@@ -1046,19 +1054,19 @@
    "pop": 3.4
   },
   {
-   "id": 1154801,
-   "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第3章",
-   "original": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第3章",
-   "date": "2027-02-05",
-   "poster": "/niXHHjno39Znek38TgXkaLyfVPg.jpg",
-   "pop": 0.8
-  },
-  {
    "id": 1657503,
    "title": "存在のすべてを",
    "original": "存在のすべてを",
    "date": "2027-02-05",
    "poster": "/s95nSQz4JPtREn9CvZELQ3wezfp.jpg",
+   "pop": 0.8
+  },
+  {
+   "id": 1154801,
+   "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第3章",
+   "original": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第3章",
+   "date": "2027-02-05",
+   "poster": "/niXHHjno39Znek38TgXkaLyfVPg.jpg",
    "pop": 0.8
   },
   {
