@@ -8,8 +8,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    // トップ（共有リンクの書き換え）と API だけは、静的ファイルより先に Worker を通す
-    "run_worker_first": ["/", "/api", "/api/*"],
+    // トップ（共有リンクの書き換え）・API・プレビュー用のポスターだけは、静的ファイルより先に Worker を通す
+    "run_worker_first": ["/", "/api", "/api/*", "/og/*"],
     "not_found_handling": "none"
   },
   // あらすじの機械翻訳に使う Workers AI

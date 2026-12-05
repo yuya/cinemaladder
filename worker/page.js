@@ -9,7 +9,9 @@ const RAD = { "⻁": "虎", "⻄": "西", "⻆": "角", "⻑": "長", "⻘": "�
 const fixRad = s => (s || "").replace(/[\u2F00-\u2FD5]/g, c => c.normalize("NFKC")).replace(/[\u2E80-\u2EFF]/g, c => RAD[c] || c.normalize("NFKC"));
 
 
-const IMG = "https://image.tmdb.org/t/p/w500";
+// ポスターは自分のドメインの /og/… から出す（worker/index.js が TMDB から取ってきて返す）。
+// X などは別ドメインの画像を取りに行けないことがあり、リンクのプレビューに画像が出なかったため
+const IMG = SITE + "og";
 const ICON = SITE + "brand/icon-512.png";
 
 // 共有リンク（?f=TMDBの番号。以前の ?q=作品名 も）の題名とポスター。リンクのプレビュー（LINE・X・iMessage など）に
@@ -68,5 +70,6 @@ export async function sharePage(ctx) {
     .on('link[rel="canonical"]', set("href", canon.href))
     .on('meta[property="og:image"]', set("content", poster && /^\/[\w.-]+$/.test(poster) ? IMG + poster : ICON))
     .on('meta[property="og:image:alt"]', set("content", poster ? `${q} のポスター` : "Cinemaladder"))
+    .on('meta[name="twitter:image"]', set("content", poster && /^\/[\w.-]+$/.test(poster) ? IMG + poster : ICON))
     .transform(res);
 }
