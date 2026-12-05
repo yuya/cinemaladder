@@ -16,6 +16,10 @@
   "ai": { "binding": "AI" },
   // stg などのブランチごとに確認用 URL（stg-cinemaladder.….workers.dev）を作る
   "preview_urls": true,
+  // 確認用 URL で使う設定（本番と同じ。wrangler preview はここに書いたものだけを確認用に付ける）
+  "previews": {
+    "ai": { "binding": "AI" }
+  },
   // Cloudflare の画面で設定した変数を、公開のたびに消さない（TMDB_TOKEN・DEEPL_API_KEY は Secret なので元から消えない）
   "keep_vars": true,
   "observability": { "enabled": true }
