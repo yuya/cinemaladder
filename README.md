@@ -59,4 +59,4 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Workers への移行（2026年12月5日に完了）
 
-以前は Cloudflare Pages（ページ配信と `functions/index.js`）と Worker `cinemaladder-api`（TMDB の中継）に分かれていた。1つの Worker `cinemaladder` にまとめ、Pages のプロジェクトと `cinemaladder-api` は削除した。
+以前は Cloudflare Pages（ページ配信と `functions/index.js`）と Worker `cinemaladder-api`（TMDB の中継）に分かれていた。1つの Worker `cinemaladder` にまとめ、Pages のプロジェクトと `cinemaladder-api` は削除した（Pages はデプロイが多くて画面から消せなかったので、Actions の「古い Pages のプロジェクトを消す」（`.github/workflows/delete-pages.yml`）で消した）。
