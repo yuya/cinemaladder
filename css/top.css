@@ -850,8 +850,7 @@ main:has(.peek) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 65ch;
-}
+} /* 幅は下のボタンの並びと同じく、いっぱいに使う（PC で右が空いて見えないように） */
 .info .tag {
   font-weight: 700;
   margin: 0;
