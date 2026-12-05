@@ -1,8 +1,7 @@
-// トップ（/）が「?q=作品名」付きで開かれたとき、HTML の題名・説明文・正規URLを作品名入りに書き換えて返す。
+// トップ（/）が共有リンク（?f=TMDBの番号。以前の ?q=作品名 も）で開かれたとき、HTML の題名・説明文・正規URL・画像を作品のものに書き換えて返す。
 // 共有シートや SNS のリンクのプレビュー、検索エンジンは JS を動かさずに HTML を読むため、
 // 画面側（index.html の JS）で題名を変えるだけでは作品名が伝わらない。
-// Cloudflare Pages Functions として動く（このファイルは「/」だけを受け持ち、ほかのファイルには関わらない）。
-// Workers に移したあとは worker/index.js がこの関数を呼ぶ（Pages をやめるまでは、両方で同じファイルを使う）。
+// worker/index.js から呼ばれる（もとは Cloudflare Pages Functions の functions/index.js）。
 
 const SITE = "https://cinemaladder.com/";
 // 部首の文字（「⼆」康煕部首、「⻯」CJK部首補助など）を普通の漢字に直す。index.html の fixRad と同じ
@@ -12,11 +11,10 @@ const fixRad = s => (s || "").replace(/[\u2F00-\u2FD5]/g, c => c.normalize("NFKC
 
 const IMG = "https://image.tmdb.org/t/p/w500";
 const ICON = SITE + "brand/icon-512.png";
-const API = "https://cinemaladder-api.twilightwind.workers.dev/movie";
 
 // 共有リンク（?f=TMDBの番号。以前の ?q=作品名 も）の題名とポスター。リンクのプレビュー（LINE・X・iMessage など）に
 // 作品名と画像を出すため。trailadder の worker.js と同じ考え方。手元のデータ（サジェスト用の作品一覧、公開日順の控え）から探し、
-// どちらにもなければ中継サーバー（worker/worker.js の /movie）に聞く。手元のデータは数分ごとに読み直す
+// どちらにもなければ API（worker/worker.js の /movie）に聞く。手元のデータは数分ごとに読み直す
 let films = null, filmsAt = 0;
 async function loadFilms(ctx, origin) {
   if (films && Date.now() - filmsAt < 10 * 60e3) return films;
@@ -35,15 +33,15 @@ async function filmOf(ctx, origin, id) {
   const f = (await loadFilms(ctx, origin)).get(id);
   if (f) return f;
   try {
-    // Worker（worker/index.js）から呼ばれたときは、同じ Worker の中の API を直接呼ぶ（ctx.movie）。Pages では外の中継サーバーに聞く
-    const r = ctx.movie ? await ctx.movie(id) : await fetch(`${API}?id=${id}`, { signal: AbortSignal.timeout(1500) });   // 待ちすぎて表示が遅れないように
+    // 同じ Worker の中の API（worker/worker.js の /movie）を直接呼ぶ（worker/index.js が ctx.movie として渡す）
+    const r = await ctx.movie(id);
     if (r.ok) { const d = await r.json(); if (d?.title) return { t: d.title, p: d.poster || null }; }
   } catch (e) {}
   return null;
 }
 const cleanQ = (s) => fixRad(s || "").replace(/[\u0000-\u001f\u007f"<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 100);
 
-export async function onRequestGet(ctx) {
+export async function sharePage(ctx) {
   const res = await ctx.next();   // いつもの index.html
   const url = new URL(ctx.request.url);
   // 作品名：前後の空白を除き、長すぎるものは切る。HTML の属性を壊しうる記号と制御文字は外す

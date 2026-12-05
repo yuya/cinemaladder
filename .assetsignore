@@ -1,4 +1,4 @@
-# 配信しないファイル（Workers の静的ファイルから外す。Pages は .git などを自動で外していたが、Workers は外さない）
+# 配信しないファイル（Workers の静的ファイルから外す。.git なども自動では外れない）
 .git
 .github
 .gitignore
@@ -7,7 +7,6 @@ node_modules
 src
 scripts
 worker
-functions
 package.json
 package-lock.json
 wrangler.jsonc

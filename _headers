@@ -1,4 +1,4 @@
-# Cloudflare Pages 用のキャッシュ設定
+# 静的ファイルのキャッシュ設定（Cloudflare Workers の静的ファイルがこのまま読む）
 # HTML は毎回新しいか確認する。中身が変わらなければ 304 で軽く済む
 /
   Cache-Control: public, max-age=0, must-revalidate

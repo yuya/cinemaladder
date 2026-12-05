@@ -1,18 +1,13 @@
 // Cinemaladder 用 TMDB 中継（Cloudflare Workers）
 // 目的: TMDB のトークンをブラウザやアプリに置かず、サーバー側だけに持たせる。
 // 使い方:
-//   1. 公開は GitHub Actions（.github/workflows/worker.yml）が行う。main の worker/ が変わると自動で Deploy する
-//      設定は worker/wrangler.toml（Worker の名前、Workers AI の割り当てなど）
-//   2. TMDB_TOKEN（API Read Access Token）は Cloudflare の画面で Secret として設定済み（Deploy しても消えない）
-//   3. 通信を許可するサイトは下の ALLOWED_ORIGINS
-//   4. index.html の TMDB_PROXY に「https://<worker名>.<サブドメイン>.workers.dev/search」を設定
+//   1. サイトと同じ Worker（cinemaladder）の /api/… として動く（worker/index.js が /api を外して渡す）。公開は Workers Builds
+//   2. TMDB_TOKEN（API Read Access Token）・DEEPL_API_KEY は Cloudflare の Secret（.github/workflows/secrets.yml で入れられる）
+//   3. 画面からは同じサイトの /api/… を呼ぶので、ふつうは CORS は要らない。手元（http://localhost:8000）で
+//      ページだけを開いて確かめるときに本番の API を呼べるよう、下の ALLOWED_ORIGINS で許可している
 
-// 通信を許可するサイト（本番と、手元での確認用の http://localhost:8000）
 const ALLOWED_ORIGINS = ["https://cinemaladder.com", "https://www.cinemaladder.com", "http://localhost:8000"];
-// Cloudflare Pages の確認用URL（stg.cinemaladder.pages.dev や 1回ごとのプレビューURL）を許可
-const ALLOWED_SUFFIXES = [".cinemaladder.pages.dev", "cinemaladder.twilightwind.workers.dev"]; // 後者は Workers の本体と確認用（stg-cinemaladder.…）
-const isAllowed = o => ALLOWED_ORIGINS.includes(o) || o === "https://cinemaladder.pages.dev" ||
-  (o.startsWith("https://") && ALLOWED_SUFFIXES.some(s => o.endsWith(s)));
+const isAllowed = o => ALLOWED_ORIGINS.includes(o);
 
 // 部首の文字（「⼆」康煕部首、「⻯」CJK部首補助など）を普通の漢字に直す。index.html の fixRad と同じ
 // ジャンル名は TMDB の日本語訳を使わず、番号から決める（TMDB の訳は History が「履歴」になるなど不自然なものがあるため）

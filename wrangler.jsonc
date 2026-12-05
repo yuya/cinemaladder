@@ -1,4 +1,4 @@
-// サイト全体を Cloudflare Workers で配信する設定（Pages から移行中。README の「Workers への移行」を参照）
+// サイト全体を Cloudflare Workers で配信する設定（README の「公開の仕組み」を参照）
 // Cloudflare の Workers Builds が、GitHub に push されるたびにこれを読んで公開する（main は本番、stg は確認用の URL）
 {
   "name": "cinemaladder",
@@ -12,7 +12,7 @@
     "run_worker_first": ["/", "/api", "/api/*"],
     "not_found_handling": "none"
   },
-  // あらすじの機械翻訳に使う Workers AI（cinemaladder-api と同じ）
+  // あらすじの機械翻訳に使う Workers AI
   "ai": { "binding": "AI" },
   // stg などのブランチごとに確認用 URL（stg-cinemaladder.….workers.dev）を作る
   "preview_urls": true,

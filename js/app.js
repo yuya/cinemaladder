@@ -16,10 +16,9 @@ const AFF = {
 };
 const affWrap = (tpl, url) =>
   !tpl ? url : tpl.includes("{url}") ? tpl.replace("{url}", encodeURIComponent(url)) : tpl;
-// Cloudflare Workers の中継（worker/worker.js）。Workers から配信したページには <meta name="cl-api" content="/api"> が付き、
-// 同じサイトの /api/search を使う。Pages から配信しているあいだは、これまでの中継サーバーを使う（Pages をやめたら /api だけにする）
-const TMDB_PROXY =
-  (document.querySelector('meta[name="cl-api"]')?.content || "https://cinemaladder-api.twilightwind.workers.dev") + "/search";
+// TMDB の中継（worker/worker.js）。サイトと同じ Worker の /api/… を使う。
+// 手元（python3 -m http.server の localhost:8000）では /api がないので、本番の API を使う
+const TMDB_PROXY = (location.hostname === "localhost" ? "https://cinemaladder.com/api" : "/api") + "/search";
 const SITE = "https://cinemaladder.com/"; // 本番の住所
 const IMG = "https://image.tmdb.org/t/p/w92";
 
@@ -1023,7 +1022,7 @@ function nowHTML(q, isExample, movie) {
 /* ===== 作品ごとの URL（?f=TMDBの番号。trailadder と同じ）とページタイトル =====
    作品と一致したときだけ ?f= を付ける。一致しない検索語は URL に残さない（トップの URL のまま）。
    以前の ?q=作品名 のリンクも開け、作品が分かれば ?f= に書き換える。ブックマーク・共有・戻るボタンに対応。共有のプレビューや検索エンジン向けの題名は、
-   functions/index.js がサーバー側で作品名入りに書き換える（ここでは画面を開いたあとのタブの題名を変える）。
+   worker/page.js がサーバー側で作品名入りに書き換える（ここでは画面を開いたあとのタブの題名を変える）。
    navMode："push"＝利用者が選んだ（履歴を1つ進める）、"replace"＝URL を置き換える、"none"＝URL はそのまま */
 let navMode = "none";
 const slim = (m) =>
@@ -1045,7 +1044,7 @@ function setMeta(q, isExample, movie) {
   document.querySelector('meta[property="og:description"]').content = desc;
   document.querySelector('meta[property="og:title"]').content = document.title;
   // 作品ページは自分自身を正規URLに、おすすめ表示のトップはトップを正規URLにする
-  // 正規URLは常に本番の独自ドメインにする（cinemaladder.pages.dev など別の住所で開かれても、検索エンジンには本番を伝える）
+  // 正規URLは常に本番の独自ドメインにする（workers.dev など別の住所で開かれても、検索エンジンには本番を伝える）
   const canon = new URL(SITE);
   if (q && !isExample && movie?.id) canon.searchParams.set("f", movie.id);
   document.querySelector('link[rel="canonical"]').href = canon.href;

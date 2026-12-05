@@ -13,8 +13,10 @@
 - `data/insta-tags.json` … Instagram の公式ハッシュタグの表（TMDB の作品番号 → タグ。# なし。出典と確認日も残す）。Muse が公式サイト・公式X などから週1回集めて更新する。`npm run build` で js/app.js に埋め込まれる（タグに # や空白・記号があるとビルドが止まる）。表にない作品は作品名から記号を除いたタグを使う
 - `package.json` … ビルドに使う道具（esbuild）の版を固定する
 - `about.html` / `privacy.html` … 運営者情報とプライバシーポリシー（外部送信の公表を含む）。アクセス解析・広告・アフィリエイトを入れたら privacy.html の表と説明を更新する。公開URLは /about・/privacy（Cloudflare Pages が .html を省いた URL で配信し、.html 付きは自動で転送する）
-- `functions/index.js` … Cloudflare Pages Functions。`/?f=TMDBの番号` で開かれたとき（以前の `/?q=作品名` も）、HTML の題名・説明文・正規URL・画像を作品のものに書き換えて返す（共有のプレビューや検索エンジン向け。JS を動かさずに読まれるため）。push するだけで Pages が一緒に公開する
-- `worker/worker.js` / `worker/wrangler.toml` … TMDB 中継（Cloudflare Workers、名前は cinemaladder-api）。https://cinemaladder-api.twilightwind.workers.dev で稼働。サジェスト・作品情報・英語あらすじの機械翻訳（DeepL、使えないときは Workers AI）。main の worker/ が変わると `.github/workflows/worker.yml` が自動で公開する（GitHub の Secret：CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / DEEPL_API_KEY。DeepL のキーは公開のたびに Worker の Secret へ渡す）
+- `wrangler.jsonc` / `.assetsignore` … Cloudflare Workers の設定。直下のファイルを静的ファイルとして配信し（外すものは `.assetsignore`）、`/` と `/api/*` だけ Worker を通す
+- `worker/index.js` … Worker の入口。`/api/…` は `worker/worker.js`、`/` は `worker/page.js` に渡す
+- `worker/worker.js` … TMDB の中継（`/api/search`・`/api/movie`・`/api/trending`）
+- `worker/page.js` … `/?f=TMDBの番号` で開かれたとき（以前の `/?q=作品名` も）、HTML の題名・説明文・正規URL・画像を作品のものに書き換えて返す（共有リンクのプレビュー用）
 - `data/trending.json` … 話題作TOP10。GitHub Actions が毎日自動更新（手で編集しない）
 - `data/releases.json` … 日本の公開日が今日の1か月前〜2か月後の作品（trailadder と同じ範囲）。「いま話題の映画」の「公開日順」タブで使う。`scripts/fetch-releases.mjs` で Actions が毎日更新
 - `data/releases-archive.json` … これまで「公開日順」に載せたすべての作品の題名・原題・公開日・ポスター（1作品1行、TMDB の番号順）。共有リンク（`?f=TMDBの番号`）を、範囲から外れたあとも開けるようにする。毎日の更新で足していき、消さない。stg を main に取り込んだあと、作品数が減っていないか確かめる
@@ -39,37 +41,22 @@
 
 Sass などのプリプロセッサは使っていない。変数（`var(--maxw)`）や入れ子はいまのブラウザがそのまま理解する。使う道具は縮めるための esbuild だけ。
 
-## ブランチと公開先（Cloudflare Pages）
-- `main` … 本番。https://cinemaladder.com で公開（cinemaladder.pages.dev でも同じものが見られる）
-- `stg` … 確認用。https://stg.cinemaladder.pages.dev で公開し、Cloudflare Access で自分だけが見られるようにする
+## ブランチと公開先（Cloudflare Workers）
+- 公開は Cloudflare の Workers Builds が行う（GitHub に push されるたびに動く。Actions のコミットでも動く）。Worker の名前は `cinemaladder`
+- `main` … 本番。https://cinemaladder.com で公開（https://cinemaladder.twilightwind.workers.dev でも同じものが見られる）
+- `stg` … 確認用。https://stg-cinemaladder.twilightwind.workers.dev で公開し、Cloudflare Access で自分だけが見られるようにする
 - 修正はまず `stg` に入れ、確認できたら `main` に取り込む（`git merge -X theirs stg`。data/ の衝突は stg 側を採用）
-- `_headers` … Cloudflare Pages のキャッシュ設定
+- `_headers` … 静的ファイルのキャッシュ設定
+- Secret（`TMDB_TOKEN`・`DEEPL_API_KEY`）は、本番と確認用で別々に持つ。変えたときは Actions の「Worker に Secret を入れる」（`.github/workflows/secrets.yml`）を手動で実行すると両方に入る
+- 確認用 URL の設定は `wrangler.jsonc` の `previews`（本番の設定を引き継がないので、本番に足した割り当ては previews にも書く）
 
 ## TMDB
 話題作TOP10は、リポジトリの Secret `TMDB_TOKEN` を使って Actions が取得するので、訪問者はトークン不要。
 
-サジェストは Cloudflare Workers の中継（`worker/`）経由で TMDB の検索を使う。中継が応答しないときは `data/titles.json` から候補を出す。トークンはブラウザに一切置かない。
+サジェストは同じ Worker の `/api/search`（`worker/worker.js`）経由で TMDB の検索を使う。中継が応答しないときは `data/titles.json` から候補を出す。トークンはブラウザに一切置かない。
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-## Workers への移行（2026年12月〜、移行中）
+## Workers への移行（2026年12月5日に完了）
 
-Pages（ページ配信）と Worker `cinemaladder-api`（TMDB の中継）を、1つの Worker `cinemaladder` にまとめる。
-
-- `wrangler.jsonc` … Worker `cinemaladder` の設定。直下のファイルを静的ファイルとして配信し（外すものは `.assetsignore`）、`/` と `/api/*` だけ Worker を通す
-- `worker/index.js` … Worker の入口。`/api/…` は `worker/worker.js`（中継）、`/` は `functions/index.js`（共有リンクの書き換え）に渡す
-- 画面（`js/app.js`）は、Worker から配信されたページに付く `<meta name="cl-api" content="/api">` を見て、同じサイトの `/api` を使う。Pages から配信しているあいだは、これまでの `cinemaladder-api` を使う
-- 公開は Cloudflare の Workers Builds（GitHub に push されるたびに動く。Actions のコミットでも動く）。`main` が本番、`stg` は確認用の `stg-cinemaladder.twilightwind.workers.dev`
-
-手順（Cloudflare の画面での作業）：
-
-1. Workers & Pages → 作成 → 「Git リポジトリをインポート」で `yuya/cinemaladder` を選ぶ。Worker 名は `cinemaladder`、本番ブランチは `main`、ビルドコマンドは空、デプロイコマンドは `npx wrangler deploy`。「本番以外のブランチのビルド」を有効にする
-2. Worker `cinemaladder` の 設定 → 変数とシークレット に `TMDB_TOKEN` と `DEEPL_API_KEY`（Secret）を入れる（`cinemaladder-api` と同じ値）
-3. 設定 → ドメインとルート で、workers.dev とプレビュー URL に Cloudflare Access をかける（stg を関係者だけに見せるため）
-4. `stg-cinemaladder.twilightwind.workers.dev` で確認する（検索・作品情報・公開日順・共有リンクのプレビュー）
-5. `stg` を `main` に取り込み、`cinemaladder.twilightwind.workers.dev` で本番の中身を確認する
-6. 独自ドメインを付け替える：Pages の `cinemaladder` から `cinemaladder.com`（と `www`）を外し、すぐ Worker `cinemaladder` の「ドメインとルート」に追加する（付け替えのあいだ、数分つながらないことがある）
-7. 数日様子を見て問題がなければ、Pages の `cinemaladder` と Worker `cinemaladder-api` を消し、`functions/`・`.github/workflows/worker.yml`・`worker/wrangler.toml` と、`js/app.js` の `cinemaladder-api` の行を片付ける
-
-戻すとき：Worker から独自ドメインを外し、Pages に付け直す（Pages は手順7まで消さない）。
-
+以前は Cloudflare Pages（ページ配信と `functions/index.js`）と Worker `cinemaladder-api`（TMDB の中継）に分かれていた。1つの Worker `cinemaladder` にまとめ、Pages のプロジェクトと `cinemaladder-api` は削除した。
