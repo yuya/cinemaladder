@@ -2,6 +2,7 @@
 // 共有シートや SNS のリンクのプレビュー、検索エンジンは JS を動かさずに HTML を読むため、
 // 画面側（index.html の JS）で題名を変えるだけでは作品名が伝わらない。
 // Cloudflare Pages Functions として動く（このファイルは「/」だけを受け持ち、ほかのファイルには関わらない）。
+// Workers に移したあとは worker/index.js がこの関数を呼ぶ（Pages をやめるまでは、両方で同じファイルを使う）。
 
 const SITE = "https://cinemaladder.com/";
 // 部首の文字（「⼆」康煕部首、「⻯」CJK部首補助など）を普通の漢字に直す。index.html の fixRad と同じ
@@ -34,7 +35,8 @@ async function filmOf(ctx, origin, id) {
   const f = (await loadFilms(ctx, origin)).get(id);
   if (f) return f;
   try {
-    const r = await fetch(`${API}?id=${id}`, { signal: AbortSignal.timeout(1500) });   // 待ちすぎて表示が遅れないように
+    // Worker（worker/index.js）から呼ばれたときは、同じ Worker の中の API を直接呼ぶ（ctx.movie）。Pages では外の中継サーバーに聞く
+    const r = ctx.movie ? await ctx.movie(id) : await fetch(`${API}?id=${id}`, { signal: AbortSignal.timeout(1500) });   // 待ちすぎて表示が遅れないように
     if (r.ok) { const d = await r.json(); if (d?.title) return { t: d.title, p: d.poster || null }; }
   } catch (e) {}
   return null;
