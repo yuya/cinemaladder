@@ -16,7 +16,10 @@ const AFF = {
 };
 const affWrap = (tpl, url) =>
   !tpl ? url : tpl.includes("{url}") ? tpl.replace("{url}", encodeURIComponent(url)) : tpl;
-const TMDB_PROXY = "https://cinemaladder-api.twilightwind.workers.dev/search"; // Cloudflare Workers の中継（worker/worker.js）
+// Cloudflare Workers の中継（worker/worker.js）。Workers から配信したページには <meta name="cl-api" content="/api"> が付き、
+// 同じサイトの /api/search を使う。Pages から配信しているあいだは、これまでの中継サーバーを使う（Pages をやめたら /api だけにする）
+const TMDB_PROXY =
+  (document.querySelector('meta[name="cl-api"]')?.content || "https://cinemaladder-api.twilightwind.workers.dev") + "/search";
 const SITE = "https://cinemaladder.com/"; // 本番の住所
 const IMG = "https://image.tmdb.org/t/p/w92";
 

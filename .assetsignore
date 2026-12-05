@@ -1,0 +1,16 @@
+# 配信しないファイル（Workers の静的ファイルから外す。Pages は .git などを自動で外していたが、Workers は外さない）
+.git
+.github
+.gitignore
+.assetsignore
+node_modules
+src
+scripts
+worker
+functions
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
+CLAUDE.md
+.wrangler
