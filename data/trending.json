@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:54:13.925Z",
+ "updated": "2026-12-06T02:20:36.583Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 271.4659,
+   "pop": 307.1335,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 131.9411,
+   "pop": 136.3109,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -86,7 +86,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 88.2313,
+   "pop": 99.6618,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -125,7 +125,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 85.6597,
+   "pop": 80.0834,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -168,7 +168,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 69.2895,
+   "pop": 60.9436,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -200,51 +200,12 @@
    }
   },
   {
-   "id": 1381071,
-   "title": "ゴジラ-0.0",
-   "original": "ゴジラ-0.0",
-   "date": "2026-11-03",
-   "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-   "pop": 48.4374,
-   "info": {
-    "id": 1381071,
-    "title": "ゴジラ-0.0",
-    "original": "ゴジラ-0.0",
-    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-    "date": "2026-11-03",
-    "jpDate": "2026-11-03",
-    "runtime": 135,
-    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
-    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
-    "overviewLang": "ja",
-    "genres": [
-     "サイエンスフィクション",
-     "ホラー",
-     "アクション"
-    ],
-    "countries": [
-     "JP"
-    ],
-    "directors": [
-     "山崎貴"
-    ],
-    "cast": [
-     "神木隆之介",
-     "浜辺美波",
-     "吉岡秀隆",
-     "田中泯",
-     "長澤まさみ",
-     "山田裕貴"
-    ]
-   }
-  },
-  {
    "id": 1078446,
    "title": "バイオレント・ナイト2",
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 46.0403,
+   "pop": 55.2659,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -282,7 +243,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 43.8836,
+   "pop": 49.8636,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -316,12 +277,51 @@
    }
   },
   {
+   "id": 1381071,
+   "title": "ゴジラ-0.0",
+   "original": "ゴジラ-0.0",
+   "date": "2026-11-03",
+   "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
+   "pop": 45.4344,
+   "info": {
+    "id": 1381071,
+    "title": "ゴジラ-0.0",
+    "original": "ゴジラ-0.0",
+    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
+    "date": "2026-11-03",
+    "jpDate": "2026-11-03",
+    "runtime": 135,
+    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
+    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
+    "overviewLang": "ja",
+    "genres": [
+     "サイエンスフィクション",
+     "ホラー",
+     "アクション"
+    ],
+    "countries": [
+     "JP"
+    ],
+    "directors": [
+     "山崎貴"
+    ],
+    "cast": [
+     "神木隆之介",
+     "浜辺美波",
+     "吉岡秀隆",
+     "田中泯",
+     "長澤まさみ",
+     "山田裕貴"
+    ]
+   }
+  },
+  {
    "id": 1283515,
    "title": "ヴェリティ／真実",
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 28.7964,
+   "pop": 31.3156,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -354,45 +354,40 @@
    }
   },
   {
-   "id": 1117898,
-   "title": "キャット・イン・ザ・ハット",
-   "original": "The Cat in the Hat",
-   "date": "2026-12-25",
-   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 27.2817,
+   "id": 1368166,
+   "title": "ハウスメイド",
+   "original": "The Housemaid",
+   "date": "2026-11-27",
+   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+   "pop": 28.3404,
    "info": {
-    "id": 1117898,
-    "title": "キャット・イン・ザ・ハット",
-    "original": "The Cat in the Hat",
-    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-    "date": "2026-10-31",
-    "jpDate": "2026-12-25",
-    "runtime": 108,
+    "id": 1368166,
+    "title": "ハウスメイド",
+    "original": "The Housemaid",
+    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+    "date": "2025-12-18",
+    "jpDate": "2026-11-27",
+    "runtime": 131,
     "tagline": "",
-    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
     "overviewLang": "en",
     "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "アドベンチャー",
-     "ファミリー",
-     "コメディ"
+     "ミステリー",
+     "スリラー"
     ],
     "countries": [
-     "GB",
      "US"
     ],
     "directors": [
-     "Erica Rivinoja",
-     "Alessandro Carloni"
+     "ポール・フェイグ"
     ],
     "cast": [
-     "ビル・ヘイダー",
-     "Xochitl Gomez",
-     "Tiago Martinez",
-     "マット・ベリー",
-     "キンタ・ブランソン",
-     "ボーウェン・ヤン"
+     "シドニー・スウィーニー",
+     "アマンダ・サイフリッド",
+     "ブランドン・スクレナー",
+     "Michele Morrone",
+     "Indiana Elle",
+     "サラ・クーパー"
     ]
    }
   }
