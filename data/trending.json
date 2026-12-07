@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:21:05.851Z",
+ "updated": "2026-12-07T02:32:56.579Z",
  "items": [
   {
    "id": 1003596,
@@ -47,7 +47,7 @@
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 136.3109,
+   "pop": 236.1507,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -125,7 +125,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 80.0834,
+   "pop": 75.3239,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -168,7 +168,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 60.9436,
+   "pop": 55.6591,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -243,7 +243,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 49.8636,
+   "pop": 49.1409,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -277,12 +277,52 @@
    }
   },
   {
+   "id": 940009,
+   "title": "レイ・ガン",
+   "original": "Ray Gunn",
+   "date": "2026-12-04",
+   "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+   "pop": 46.1754,
+   "info": {
+    "id": 940009,
+    "title": "レイ・ガン",
+    "original": "Ray Gunn",
+    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-04",
+    "runtime": 120,
+    "tagline": "",
+    "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+    "overviewLang": "en",
+    "genres": [
+     "アニメーション",
+     "サイエンスフィクション",
+     "犯罪",
+     "ミステリー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ブラッド・バード"
+    ],
+    "cast": [
+     "サム・ロックウェル",
+     "スカーレット・ヨハンソン",
+     "トム・ウェイツ",
+     "ボビー・カナヴェイル",
+     "アラン・テュディック",
+     "マット・ベリー"
+    ]
+   }
+  },
+  {
    "id": 1381071,
    "title": "ゴジラ-0.0",
    "original": "ゴジラ-0.0",
    "date": "2026-11-03",
    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-   "pop": 45.4344,
+   "pop": 45.1131,
    "info": {
     "id": 1381071,
     "title": "ゴジラ-0.0",
@@ -321,7 +361,7 @@
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 31.3156,
+   "pop": 32.0904,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -350,44 +390,6 @@
      "Brady Wagner",
      "イスマエル・クルス・コルドヴァ",
      "Ірина Дворовенко"
-    ]
-   }
-  },
-  {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 28.3404,
-   "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
-    "tagline": "",
-    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
-    "overviewLang": "en",
-    "genres": [
-     "ミステリー",
-     "スリラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ポール・フェイグ"
-    ],
-    "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
     ]
    }
   }
