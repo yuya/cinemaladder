@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:07:38.575Z",
+ "updated": "2026-12-08T07:07:00.724Z",
  "today": "2026-12-08",
  "anchor": "2026-12-04",
  "from": "2026-11-08",
@@ -542,14 +542,6 @@
    "pop": 0.4
   },
   {
-   "id": 1848569,
-   "title": "劇場版 ブルーインパルスの空へ",
-   "original": "劇場版 ブルーインパルスの空へ",
-   "date": "2026-12-11",
-   "poster": null,
-   "pop": 0.2
-  },
-  {
    "id": 1841655,
    "title": "雷電",
    "original": "雷電",
@@ -558,12 +550,12 @@
    "pop": 0.2
   },
   {
-   "id": 1800641,
-   "title": "キセキの第九",
-   "original": "キセキの第九",
-   "date": "2026-12-12",
-   "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
-   "pop": 0.3
+   "id": 1848569,
+   "title": "劇場版 ブルーインパルスの空へ",
+   "original": "劇場版 ブルーインパルスの空へ",
+   "date": "2026-12-11",
+   "poster": null,
+   "pop": 0.2
   },
   {
    "id": 1759805,
@@ -571,6 +563,14 @@
    "original": "走馬灯",
    "date": "2026-12-12",
    "poster": "/8Gs1ALPgqDQw9KWvODUSUBkwPfB.jpg",
+   "pop": 0.3
+  },
+  {
+   "id": 1800641,
+   "title": "キセキの第九",
+   "original": "キセキの第九",
+   "date": "2026-12-12",
+   "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
    "pop": 0.3
   },
   {
@@ -788,14 +788,6 @@
    "date": "2027-01-08",
    "poster": "/acgVatOvx7oGoUrjdqNgokJpSA6.jpg",
    "pop": 0.2
-  },
-  {
-   "id": 1820368,
-   "title": "館長、最後の日",
-   "original": "館長、最後の日",
-   "date": "2027-01-09",
-   "poster": "/bxOY9Ypo6jqIbfq03kSrXog5Tn6.jpg",
-   "pop": 0.1
   },
   {
    "id": 1549686,
