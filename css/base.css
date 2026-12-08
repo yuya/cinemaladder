@@ -57,6 +57,9 @@
    参考：https://qiita.com/tofu_frontend/items/6a1bb7d80a58736eef0e
    :where() で強さを0にし、各ページの指定で上書きできるようにしている */
 :where(:root) {
+  /* iPhone の Safari は横向きにすると、長い文章の文字を自動で大きくする。サイズは CSS のとおりにする */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   text-autospace: normal; /* 和文と英数字のあいだに細い空き（文中には半角スペースを入れない） */
   text-spacing-trim: trim-start; /* 「」（）などが続くときの空きを詰める。今は Chrome だけ */
   line-break: strict; /* 小さい「ゃ」「ッ」や「ー」を行頭に置かない */
