@@ -57,8 +57,7 @@ search {
 }
 
 /* ヘッダーは画面の最上部に固定し、上の余白（safe-area-inset-top）はヘッダーの中の余白にする。
-   X などのアプリ内ブラウザは、自分の半透明のバーの高さをこの余白として伝える。余白の分だけヘッダーを下げると、
-   上に隙間ができて本文が透けて見えたため、隙間にもヘッダーの背景を敷く */
+   上の余白は --sat（css/base.css）。X の内蔵ブラウザは余白を実際より大きく返すので、そこでは 0 にしている */
 body > header {
   position: fixed;
   left: 0;
@@ -67,7 +66,7 @@ body > header {
   z-index: 5;
   padding-left: var(--gutl);
   padding-right: var(--gutr);
-  padding-block: calc(10px + env(safe-area-inset-top, 0px)) 12px;
+  padding-block: calc(10px + var(--sat)) 12px;
 }
 .hd {
   max-width: var(--maxw);
@@ -77,10 +76,10 @@ body > header {
 }
 /* ヘッダーは画面上部に固定。本文はヘッダーの（広げた状態の）高さ分だけ下げて始める */
 body {
-  padding-top: var(--hh, calc(110px + env(safe-area-inset-top, 0px)));
+  padding-top: var(--hh, calc(110px + var(--sat)));
 }
 .hashist body {
-  padding-top: var(--hh, calc(148px + env(safe-area-inset-top, 0px)));
+  padding-top: var(--hh, calc(148px + var(--sat)));
 } /* 履歴の行があるときの高さ。最初の表示で本文がずれないよう、読み込み前に見当を付ける */
 /* スクロールしたら、サイト名・キャッチコピー・履歴を隠し、アイコンと検索欄を1行にする。
    動きはすべて transform・opacity・背景の高さだけで作り、要素の位置を組み替えない

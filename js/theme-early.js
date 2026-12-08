@@ -7,3 +7,8 @@ try {
       m.content = t === "dark" ? "#111115" : "#FFFFFF";
   }
 } catch (e) {}
+/* X（旧 Twitter）の iPhone アプリの内蔵ブラウザは、ページの上端がすでに時計の表示の下にあるのに、
+   上の余白（safe-area-inset-top）として時計の表示の高さを返し、ヘッダーの上が空きすぎる。
+   X のときだけ上の余白を 0 にする（css/base.css の --sat）。最初の描画の前に当てるため、ここに置く。
+   参考：https://fuji-maki.me/articles/x-inapp-safe-area */
+if (/Twitter for iPhone\//.test(navigator.userAgent)) document.documentElement.classList.add("xapp");
