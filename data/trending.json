@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:32:56.579Z",
+ "updated": "2026-12-08T07:07:32.579Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 307.1335,
+   "pop": 332.1179,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Clayface",
    "date": "2026-10-30",
    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 236.1507,
+   "pop": 225.7818,
    "info": {
     "id": 1400940,
     "title": "クレイフェイス",
@@ -86,7 +86,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 99.6618,
+   "pop": 110.9755,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -125,7 +125,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 75.3239,
+   "pop": 70.2748,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -163,12 +163,50 @@
    }
   },
   {
+   "id": 1078446,
+   "title": "バイオレント・ナイト2",
+   "original": "Violent Night 2",
+   "date": "2026-12-11",
+   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+   "pop": 55.823,
+   "info": {
+    "id": 1078446,
+    "title": "バイオレント・ナイト2",
+    "original": "Violent Night 2",
+    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-11",
+    "runtime": 110,
+    "tagline": "",
+    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
+    "overviewLang": "en",
+    "genres": [
+     "アクション",
+     "コメディ"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "トミー・ウィルコラ"
+    ],
+    "cast": [
+     "デヴィッド・ハーバー",
+     "ジャレッド・ハリス",
+     "ダニエラ・メルキオール",
+     "クリステン・ベル",
+     "ジョー・パントリアーノ",
+     "マクスウェル・ジェイコブ・フリードマン"
+    ]
+   }
+  },
+  {
    "id": 1400837,
    "title": "アザー・マミー",
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 55.6591,
+   "pop": 52.7495,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -200,50 +238,12 @@
    }
   },
   {
-   "id": 1078446,
-   "title": "バイオレント・ナイト2",
-   "original": "Violent Night 2",
-   "date": "2026-12-11",
-   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 55.2659,
-   "info": {
-    "id": 1078446,
-    "title": "バイオレント・ナイト2",
-    "original": "Violent Night 2",
-    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-11",
-    "runtime": 110,
-    "tagline": "",
-    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
-    "overviewLang": "en",
-    "genres": [
-     "アクション",
-     "コメディ"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "トミー・ウィルコラ"
-    ],
-    "cast": [
-     "デヴィッド・ハーバー",
-     "クリステン・ベル",
-     "ダニエラ・メルキオール",
-     "ジャレッド・ハリス",
-     "ジョー・パントリアーノ",
-     "マクスウェル・ジェイコブ・フリードマン"
-    ]
-   }
-  },
-  {
    "id": 1567605,
    "title": "クリスマス・キャロル／3人のゴーストたち",
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 49.1409,
+   "pop": 49.964,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -277,52 +277,12 @@
    }
   },
   {
-   "id": 940009,
-   "title": "レイ・ガン",
-   "original": "Ray Gunn",
-   "date": "2026-12-04",
-   "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 46.1754,
-   "info": {
-    "id": 940009,
-    "title": "レイ・ガン",
-    "original": "Ray Gunn",
-    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-04",
-    "runtime": 120,
-    "tagline": "",
-    "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
-    "overviewLang": "en",
-    "genres": [
-     "アニメーション",
-     "サイエンスフィクション",
-     "犯罪",
-     "ミステリー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ブラッド・バード"
-    ],
-    "cast": [
-     "サム・ロックウェル",
-     "スカーレット・ヨハンソン",
-     "トム・ウェイツ",
-     "ボビー・カナヴェイル",
-     "アラン・テュディック",
-     "マット・ベリー"
-    ]
-   }
-  },
-  {
    "id": 1381071,
    "title": "ゴジラ-0.0",
    "original": "ゴジラ-0.0",
    "date": "2026-11-03",
    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-   "pop": 45.1131,
+   "pop": 46.5524,
    "info": {
     "id": 1381071,
     "title": "ゴジラ-0.0",
@@ -356,23 +316,64 @@
    }
   },
   {
-   "id": 1283515,
-   "title": "ヴェリティ／真実",
-   "original": "Verity",
-   "date": "2026-11-06",
-   "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 32.0904,
+   "id": 940009,
+   "title": "レイ・ガン",
+   "original": "Ray Gunn",
+   "date": "2026-12-04",
+   "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+   "pop": 41.3354,
    "info": {
-    "id": 1283515,
-    "title": "ヴェリティ／真実",
-    "original": "Verity",
-    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-    "date": "2026-09-30",
-    "jpDate": "2026-11-06",
-    "runtime": 117,
+    "id": 940009,
+    "title": "レイ・ガン",
+    "original": "Ray Gunn",
+    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-04",
+    "runtime": 120,
     "tagline": "",
-    "overview": "仕事にも人生にも行き詰まっている売れない作家ローウェン・アシュリー（ダコタ・ジョンソン）のもとへ、突然、驚くようなオファーが届く。それは交通事故で生死を彷徨う人気作家ヴェリティ・クロフォード（アン・ハサウェイ）のためのゴーストライター業だった。なぜ自分が選ばれたのか疑問を持ちながらも、またとないチャンスを引き受けるべく、ローウェンは人里離れたクロフォード家の邸宅へと移り住む。次第にヴェリティの夫ジェレミー（ジョシュ・ハートネット）と親密な関係になっていくローウェンだったが、ある日ヴェリティが書いたと思われる不気味な原稿を発見してしまう。そこには、夫との性愛や子供たちへの激しい感情、そして自らにまつわる衝撃の告白が記されていた── クロフォード家に一体何があったのか？ 善悪の境界線が揺らぐ中、やがてローウェンは闇深い真実に辿り着く…。",
-    "overviewLang": "ja",
+    "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+    "overviewLang": "en",
+    "genres": [
+     "アニメーション",
+     "サイエンスフィクション",
+     "犯罪",
+     "ミステリー"
+    ],
+    "countries": [
+     "US",
+     "ES"
+    ],
+    "directors": [
+     "ブラッド・バード"
+    ],
+    "cast": [
+     "サム・ロックウェル",
+     "スカーレット・ヨハンソン",
+     "トム・ウェイツ",
+     "ボビー・カナヴェイル",
+     "アラン・テュディック",
+     "マット・ベリー"
+    ]
+   }
+  },
+  {
+   "id": 1368166,
+   "title": "ハウスメイド",
+   "original": "The Housemaid",
+   "date": "2026-11-27",
+   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+   "pop": 29.3752,
+   "info": {
+    "id": 1368166,
+    "title": "ハウスメイド",
+    "original": "The Housemaid",
+    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+    "date": "2025-12-18",
+    "jpDate": "2026-11-27",
+    "runtime": 131,
+    "tagline": "",
+    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
+    "overviewLang": "en",
     "genres": [
      "ミステリー",
      "スリラー"
@@ -381,15 +382,15 @@
      "US"
     ],
     "directors": [
-     "マイケル・ショウォーター"
+     "ポール・フェイグ"
     ],
     "cast": [
-     "ダコタ・ジョンソン",
-     "アン・ハサウェイ",
-     "ジョシュ・ハートネット",
-     "Brady Wagner",
-     "イスマエル・クルス・コルドヴァ",
-     "Ірина Дворовенко"
+     "シドニー・スウィーニー",
+     "アマンダ・サイフリッド",
+     "ブランドン・スクレナー",
+     "Michele Morrone",
+     "Indiana Elle",
+     "サラ・クーパー"
     ]
    }
   }
