@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:06:55.914Z",
+ "updated": "2026-12-09T05:44:12.355Z",
  "items": [
   {
    "id": 1003596,
@@ -76,7 +76,7 @@
      "エディ・マーサン",
      "マックス・ミンゲラ",
      "デヴィッド・デンシック",
-     "Francesca Corney"
+     "Tim Faraday"
     ]
    }
   },
@@ -316,6 +316,45 @@
    }
   },
   {
+   "id": 1457866,
+   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "date": "2026-11-25",
+   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+   "pop": 42.0241,
+   "info": {
+    "id": 1457866,
+    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+    "date": "2026-11-25",
+    "jpDate": "2026-11-25",
+    "runtime": 141,
+    "tagline": "",
+    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
+    "overviewLang": "ja",
+    "genres": [
+     "スリラー",
+     "犯罪",
+     "コメディ"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "デヴィッド・フィンチャー"
+    ],
+    "cast": [
+     "ブラッド・ピット",
+     "エリザベス・デビッキ",
+     "スコット・カーン",
+     "ヤーヤ・アブドゥル＝マティーン2世",
+     "カーラ・グギノ",
+     "ピーター・ウェラー"
+    ]
+   }
+  },
+  {
    "id": 940009,
    "title": "レイ・ガン",
    "original": "Ray Gunn",
@@ -353,44 +392,6 @@
      "ボビー・カナヴェイル",
      "アラン・テュディック",
      "マット・ベリー"
-    ]
-   }
-  },
-  {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 29.3752,
-   "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
-    "tagline": "",
-    "overview": "Trying to escape her past, Millie Calloway accepts a job as a live-in housemaid for the wealthy Nina and Andrew Winchester. But what begins as a dream job quickly unravels into something far more dangerous—a sexy, seductive game of secrets, scandal, and power.",
-    "overviewLang": "en",
-    "genres": [
-     "ミステリー",
-     "スリラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ポール・フェイグ"
-    ],
-    "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
     ]
    }
   }
