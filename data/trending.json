@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:44:12.355Z",
+ "updated": "2026-12-10T09:35:52.635Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 332.1179,
+   "pop": 337.9797,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -42,51 +42,12 @@
    }
   },
   {
-   "id": 1400940,
-   "title": "クレイフェイス",
-   "original": "Clayface",
-   "date": "2026-10-30",
-   "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-   "pop": 225.7818,
-   "info": {
-    "id": 1400940,
-    "title": "クレイフェイス",
-    "original": "Clayface",
-    "poster": "/6ttcIVdQbS6esi5wPEUuVKQN8SX.jpg",
-    "date": "2026-10-19",
-    "jpDate": "2026-10-30",
-    "runtime": 109,
-    "tagline": "",
-    "overview": "ゴッサムの路地裏で育った少年から、ハリウッドの主演俳優へ。瞬く間にスターの座へ駆け上がったマット・ヘイゲンだったが、地元の犯罪組織のボスによって顔を無残に損なわれ、その輝かしいキャリアは突然、悲劇的な終わりを迎える。周囲のスタッフにも見捨てられ、すべてを失ったマットは、最先端の治療に最後の望みを託す。奇跡的に元の姿を取り戻した彼だったが、その治療は思いもよらぬ形で彼の現実感覚を蝕んでいく。やがてマットは、すべてを呑み込むほどの復讐心に駆られ、破滅への道を転がり落ちていく——。",
-    "overviewLang": "ja",
-    "genres": [
-     "ホラー",
-     "スリラー",
-     "サイエンスフィクション"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ジェームズ・ワトキンス"
-    ],
-    "cast": [
-     "Tom Rhys Harries",
-     "ナオミ・アッキー",
-     "エディ・マーサン",
-     "マックス・ミンゲラ",
-     "デヴィッド・デンシック",
-     "Tim Faraday"
-    ]
-   }
-  },
-  {
    "id": 1170608,
    "title": "デューン 砂の惑星PART3",
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 110.9755,
+   "pop": 116.9149,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -125,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 70.2748,
+   "pop": 66.9319,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -168,7 +129,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 55.823,
+   "pop": 48.5717,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -178,8 +139,8 @@
     "jpDate": "2026-12-11",
     "runtime": 110,
     "tagline": "",
-    "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he’ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
-    "overviewLang": "en",
+    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
+    "overviewLang": "ja",
     "genres": [
      "アクション",
      "コメディ"
@@ -206,7 +167,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 52.7495,
+   "pop": 48.1561,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -243,7 +204,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 49.964,
+   "pop": 45.5282,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -277,41 +238,43 @@
    }
   },
   {
-   "id": 1381071,
-   "title": "ゴジラ-0.0",
-   "original": "ゴジラ-0.0",
-   "date": "2026-11-03",
-   "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-   "pop": 46.5524,
+   "id": 940009,
+   "title": "レイ・ガン",
+   "original": "Ray Gunn",
+   "date": "2026-12-04",
+   "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+   "pop": 38.0938,
    "info": {
-    "id": 1381071,
-    "title": "ゴジラ-0.0",
-    "original": "ゴジラ-0.0",
-    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
-    "date": "2026-11-03",
-    "jpDate": "2026-11-03",
-    "runtime": 135,
-    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
-    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
+    "id": 940009,
+    "title": "レイ・ガン",
+    "original": "Ray Gunn",
+    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-04",
+    "runtime": 120,
+    "tagline": "",
+    "overview": "1939年から分岐したレトロフューチャーな未来都市メトロピアを舞台に、人間と宇宙人が共存する世界で、最後の人間探偵レイモンド・ガンが人気スターのヴィーナス・ノヴァの素行調査を依頼され、殺人事件や企業汚職、異星人社会の緊張など複雑な問題に巻き込まれていく。",
     "overviewLang": "ja",
     "genres": [
+     "アニメーション",
      "サイエンスフィクション",
-     "ホラー",
-     "アクション"
+     "犯罪",
+     "ミステリー"
     ],
     "countries": [
-     "JP"
+     "US",
+     "ES"
     ],
     "directors": [
-     "山崎貴"
+     "ブラッド・バード"
     ],
     "cast": [
-     "神木隆之介",
-     "浜辺美波",
-     "吉岡秀隆",
-     "田中泯",
-     "長澤まさみ",
-     "山田裕貴"
+     "サム・ロックウェル",
+     "スカーレット・ヨハンソン",
+     "トム・ウェイツ",
+     "ボビー・カナヴェイル",
+     "アラン・テュディック",
+     "マット・ベリー"
     ]
    }
   },
@@ -321,7 +284,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 42.0241,
+   "pop": 34.1906,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -355,43 +318,83 @@
    }
   },
   {
-   "id": 940009,
-   "title": "レイ・ガン",
-   "original": "Ray Gunn",
-   "date": "2026-12-04",
-   "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 41.3354,
+   "id": 1368166,
+   "title": "ハウスメイド",
+   "original": "The Housemaid",
+   "date": "2026-11-27",
+   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+   "pop": 27.8856,
    "info": {
-    "id": 940009,
-    "title": "レイ・ガン",
-    "original": "Ray Gunn",
-    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-04",
-    "runtime": 120,
+    "id": 1368166,
+    "title": "ハウスメイド",
+    "original": "The Housemaid",
+    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+    "date": "2025-12-18",
+    "jpDate": "2026-11-27",
+    "runtime": 131,
     "tagline": "",
-    "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+    "overview": "裕福なウィンチェスター家の住み込み家政婦として雇われたミリーは、理想の仕事に就いたと思っていたが、邸内にはどこか不穏な空気が漂っていた。妻のニーナから理不尽な要求を突きつけられ、生意気な娘のセシリアや寡黙な庭師のエンツォからも冷たい視線を向けられるなか、夫のアンドリューだけが彼女に優しく接してくれていた。やがて、ミリーが感じていた違和感はある秘密につながっていく。",
+    "overviewLang": "ja",
+    "genres": [
+     "ミステリー",
+     "スリラー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ポール・フェイグ"
+    ],
+    "cast": [
+     "シドニー・スウィーニー",
+     "アマンダ・サイフリッド",
+     "ブランドン・スクレナー",
+     "Michele Morrone",
+     "Indiana Elle",
+     "サラ・クーパー"
+    ]
+   }
+  },
+  {
+   "id": 1117898,
+   "title": "キャット・イン・ザ・ハット",
+   "original": "The Cat in the Hat",
+   "date": "2026-12-25",
+   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+   "pop": 26.5634,
+   "info": {
+    "id": 1117898,
+    "title": "キャット・イン・ザ・ハット",
+    "original": "The Cat in the Hat",
+    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+    "date": "2026-10-31",
+    "jpDate": "2026-12-25",
+    "runtime": 108,
+    "tagline": "",
+    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
     "overviewLang": "en",
     "genres": [
      "アニメーション",
-     "サイエンスフィクション",
-     "犯罪",
-     "ミステリー"
+     "ファンタジー",
+     "アドベンチャー",
+     "ファミリー",
+     "コメディ"
     ],
     "countries": [
-     "US",
-     "ES"
+     "GB",
+     "US"
     ],
     "directors": [
-     "ブラッド・バード"
+     "Erica Rivinoja",
+     "Alessandro Carloni"
     ],
     "cast": [
-     "サム・ロックウェル",
-     "スカーレット・ヨハンソン",
-     "トム・ウェイツ",
-     "ボビー・カナヴェイル",
-     "アラン・テュディック",
-     "マット・ベリー"
+     "ビル・ヘイダー",
+     "Xochitl Gomez",
+     "Tiago Martinez",
+     "マット・ベリー",
+     "キンタ・ブランソン",
+     "ボーウェン・ヤン"
     ]
    }
   }
