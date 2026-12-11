@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:35:52.635Z",
+ "updated": "2026-12-11T10:54:44.503Z",
  "items": [
   {
    "id": 1003596,
@@ -7,13 +7,13 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 337.9797,
+   "pop": 359.5619,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
     "original": "Avengers: Doomsday",
     "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-    "date": "2026-12-16",
+    "date": "2026-12-15",
     "jpDate": "2026-12-18",
     "runtime": 165,
     "tagline": "",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 116.9149,
+   "pop": 143.5688,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -86,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 66.9319,
+   "pop": 61.3212,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +129,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 48.5717,
+   "pop": 45.6277,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -167,7 +167,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 48.1561,
+   "pop": 43.6318,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -204,7 +204,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 45.5282,
+   "pop": 43.0304,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -243,7 +243,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 38.0938,
+   "pop": 36.2883,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -284,7 +284,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 34.1906,
+   "pop": 32.7568,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -318,12 +318,50 @@
    }
   },
   {
+   "id": 1283515,
+   "title": "ヴェリティ／真実",
+   "original": "Verity",
+   "date": "2026-11-06",
+   "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
+   "pop": 27.7899,
+   "info": {
+    "id": 1283515,
+    "title": "ヴェリティ／真実",
+    "original": "Verity",
+    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
+    "date": "2026-09-30",
+    "jpDate": "2026-11-06",
+    "runtime": 117,
+    "tagline": "",
+    "overview": "仕事にも人生にも行き詰まっている売れない作家ローウェン・アシュリー（ダコタ・ジョンソン）のもとへ、突然、驚くようなオファーが届く。それは交通事故で生死を彷徨う人気作家ヴェリティ・クロフォード（アン・ハサウェイ）のためのゴーストライター業だった。なぜ自分が選ばれたのか疑問を持ちながらも、またとないチャンスを引き受けるべく、ローウェンは人里離れたクロフォード家の邸宅へと移り住む。次第にヴェリティの夫ジェレミー（ジョシュ・ハートネット）と親密な関係になっていくローウェンだったが、ある日ヴェリティが書いたと思われる不気味な原稿を発見してしまう。そこには、夫との性愛や子供たちへの激しい感情、そして自らにまつわる衝撃の告白が記されていた── クロフォード家に一体何があったのか？ 善悪の境界線が揺らぐ中、やがてローウェンは闇深い真実に辿り着く…。",
+    "overviewLang": "ja",
+    "genres": [
+     "ミステリー",
+     "スリラー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "マイケル・ショウォーター"
+    ],
+    "cast": [
+     "ダコタ・ジョンソン",
+     "アン・ハサウェイ",
+     "ジョシュ・ハートネット",
+     "Brady Wagner",
+     "イスマエル・クルス・コルドヴァ",
+     "Ірина Дворовенко"
+    ]
+   }
+  },
+  {
    "id": 1368166,
    "title": "ハウスメイド",
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 27.8856,
+   "pop": 26.9171,
    "info": {
     "id": 1368166,
     "title": "ハウスメイド",
@@ -352,49 +390,6 @@
      "Michele Morrone",
      "Indiana Elle",
      "サラ・クーパー"
-    ]
-   }
-  },
-  {
-   "id": 1117898,
-   "title": "キャット・イン・ザ・ハット",
-   "original": "The Cat in the Hat",
-   "date": "2026-12-25",
-   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 26.5634,
-   "info": {
-    "id": 1117898,
-    "title": "キャット・イン・ザ・ハット",
-    "original": "The Cat in the Hat",
-    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-    "date": "2026-10-31",
-    "jpDate": "2026-12-25",
-    "runtime": 108,
-    "tagline": "",
-    "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
-    "overviewLang": "en",
-    "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "アドベンチャー",
-     "ファミリー",
-     "コメディ"
-    ],
-    "countries": [
-     "GB",
-     "US"
-    ],
-    "directors": [
-     "Erica Rivinoja",
-     "Alessandro Carloni"
-    ],
-    "cast": [
-     "ビル・ヘイダー",
-     "Xochitl Gomez",
-     "Tiago Martinez",
-     "マット・ベリー",
-     "キンタ・ブランソン",
-     "ボーウェン・ヤン"
     ]
    }
   }
