@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "tags": {
     "1381071": {
       "tag": "ゴジラマイナスゼロ",
@@ -462,6 +462,54 @@
       "title": "超塑性変形",
       "source": "公式Instagram @asonosionsfilm",
       "checked": "2026-12-07"
+    },
+    "1457866": {
+      "tag": "ザファーザーミスアドベンチャーオブクリフブース",
+      "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+      "source": "公式Instagram @netflixjp（#thefurthermisadventuresofcliffbooth 等と併記。日本語の作品固有タグを採用）",
+      "checked": "2026-12-14"
+    },
+    "1329016": {
+      "tag": "映画トニー",
+      "title": "TONY トニー",
+      "source": "配給ハピネットファントム・スタジオ公式YouTube本予告概要欄（日本公式Instagramは確認できず、公式サイト・公式Xにもタグ表記なし）",
+      "checked": "2026-12-14"
+    },
+    "1147572": {
+      "tag": "ナルニア魔術師のおい",
+      "title": "ナルニア:魔術師のおい",
+      "source": "公式Instagram @narniamoviejp",
+      "checked": "2026-12-14"
+    },
+    "1381027": {
+      "tag": "HEELヒール",
+      "title": "HEEL／ヒール",
+      "source": "公式Instagram @sundae_films（提供・宣伝SUNDAE。YouTube概要欄表記は #HEELヒール）",
+      "checked": "2026-12-14"
+    },
+    "1495141": {
+      "tag": "ghost夜の果て",
+      "title": "ghost／夜の果て",
+      "source": "公式Instagram @ghost_yoruhate",
+      "checked": "2026-12-14"
+    },
+    "1411577": {
+      "tag": "映画あな母",
+      "title": "あなたが母親の手料理を食べられる回数は、あとどれくらい残ってますか？",
+      "source": "配給KADOKAWA Kプラス公式Instagram @kplus.cinema（#あな母 と併記。映画作品として一意性の高い方を採用）",
+      "checked": "2026-12-14"
+    },
+    "1657503": {
+      "tag": "存在のすべてを",
+      "title": "存在のすべてを",
+      "source": "公式X @sonzai_film／配給系YouTube本予告概要欄（公式Instagram @sonzai_film の投稿キャプションは取得できず）",
+      "checked": "2026-12-14"
+    },
+    "1752217": {
+      "tag": "リバイアサン",
+      "title": "リバイアサン",
+      "source": "公式X @lev_movie（#生き残るのは一人 と併記。作品名タグを採用。公式Instagram @lev_movie の投稿キャプションは取得できず）",
+      "checked": "2026-12-14"
     }
   }
 }
