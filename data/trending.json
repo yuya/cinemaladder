@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:06:42.410Z",
+ "updated": "2026-12-14T09:31:21.977Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 379.3385,
+   "pop": 410.705,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 146.7359,
+   "pop": 147.1362,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -86,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 56.7893,
+   "pop": 55.2561,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +129,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 42.6948,
+   "pop": 41.914,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -168,7 +168,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 39.9788,
+   "pop": 39.9385,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -205,7 +205,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 38.7331,
+   "pop": 36.6357,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -243,7 +243,7 @@
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 27.7904,
+   "pop": 28.9345,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -276,50 +276,12 @@
    }
   },
   {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 27.5929,
-   "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
-    "tagline": "",
-    "overview": "裕福なウィンチェスター家の住み込み家政婦として雇われたミリーは、理想の仕事に就いたと思っていたが、邸内にはどこか不穏な空気が漂っていた。妻のニーナから理不尽な要求を突きつけられ、生意気な娘のセシリアや寡黙な庭師のエンツォからも冷たい視線を向けられるなか、夫のアンドリューだけが彼女に優しく接してくれていた。やがて、ミリーが感じていた違和感はある秘密につながっていく。",
-    "overviewLang": "ja",
-    "genres": [
-     "ミステリー",
-     "スリラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ポール・フェイグ"
-    ],
-    "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
-    ]
-   }
-  },
-  {
    "id": 1260649,
    "title": "ジュマンジ／オープンワールド",
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg",
-   "pop": 26.5493,
+   "pop": 27.4033,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -353,12 +315,50 @@
    }
   },
   {
+   "id": 1368166,
+   "title": "ハウスメイド",
+   "original": "The Housemaid",
+   "date": "2026-11-27",
+   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+   "pop": 27.3969,
+   "info": {
+    "id": 1368166,
+    "title": "ハウスメイド",
+    "original": "The Housemaid",
+    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+    "date": "2025-12-18",
+    "jpDate": "2026-11-27",
+    "runtime": 131,
+    "tagline": "",
+    "overview": "裕福なウィンチェスター家の住み込み家政婦として雇われたミリーは、理想の仕事に就いたと思っていたが、邸内にはどこか不穏な空気が漂っていた。妻のニーナから理不尽な要求を突きつけられ、生意気な娘のセシリアや寡黙な庭師のエンツォからも冷たい視線を向けられるなか、夫のアンドリューだけが彼女に優しく接してくれていた。やがて、ミリーが感じていた違和感はある秘密につながっていく。",
+    "overviewLang": "ja",
+    "genres": [
+     "ミステリー",
+     "スリラー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ポール・フェイグ"
+    ],
+    "cast": [
+     "シドニー・スウィーニー",
+     "アマンダ・サイフリッド",
+     "ブランドン・スクレナー",
+     "Michele Morrone",
+     "Indiana Elle",
+     "サラ・クーパー"
+    ]
+   }
+  },
+  {
    "id": 1457866,
    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 26.092,
+   "pop": 24.0715,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
