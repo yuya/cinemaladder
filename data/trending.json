@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:30:50.013Z",
+ "updated": "2026-12-15T15:24:58.444Z",
  "items": [
   {
    "id": 1003596,
@@ -7,13 +7,13 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 410.705,
+   "pop": 771.7777,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
     "original": "Avengers: Doomsday",
     "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "jpDate": "2026-12-18",
     "runtime": 165,
     "tagline": "",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 147.1362,
+   "pop": 444.4001,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -86,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 55.2561,
+   "pop": 51.4425,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +129,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 41.914,
+   "pop": 38.0622,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -168,7 +168,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 39.9385,
+   "pop": 36.634,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -205,7 +205,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 36.6357,
+   "pop": 33.8968,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -243,7 +243,7 @@
    "original": "Verity",
    "date": "2026-11-06",
    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 28.9345,
+   "pop": 28.7662,
    "info": {
     "id": 1283515,
     "title": "ヴェリティ／真実",
@@ -281,7 +281,7 @@
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg",
-   "pop": 27.4033,
+   "pop": 27.9077,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -320,7 +320,7 @@
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 27.3969,
+   "pop": 25.7696,
    "info": {
     "id": 1368166,
     "title": "ハウスメイド",
@@ -358,7 +358,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 24.0715,
+   "pop": 23.6271,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
