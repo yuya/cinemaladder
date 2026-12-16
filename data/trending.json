@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:24:58.444Z",
+ "updated": "2026-12-16T09:30:03.709Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 771.7777,
+   "pop": 707.2722,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 444.4001,
+   "pop": 313.0291,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -86,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 51.4425,
+   "pop": 49.6576,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +129,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 38.0622,
+   "pop": 38.3134,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -139,8 +139,8 @@
     "jpDate": "2026-11-13",
     "runtime": 115,
     "tagline": "",
-    "overview": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
-    "overviewLang": "en",
+    "overview": "ジョニー・デップ主演によるチャールズ・ディケンズの名作を実写化したゴシックファンタジー。冷徹で金銭至上主義のエベネーザ・スクルージが、クリスマスイブの夜に現れた3人のゴーストとともに過去・現在・未来を旅し、自らの人生を見つめ直す物語。",
+    "overviewLang": "ja",
     "genres": [
      "ファンタジー",
      "コメディ"
@@ -163,12 +163,50 @@
    }
   },
   {
+   "id": 1400336,
+   "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
+   "original": "Focker In-Law",
+   "date": "2027-01-08",
+   "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
+   "pop": 36.256,
+   "info": {
+    "id": 1400336,
+    "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
+    "original": "Focker In-Law",
+    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
+    "date": "2026-11-21",
+    "jpDate": "2027-01-08",
+    "runtime": 105,
+    "tagline": "",
+    "overview": "グレッグ（ベン・スティラー）は、息子ヘンリー（スカイラー・ギソンド）の恋人オリヴィア（アリアナ・グランデ）との初対面に臨む。元FBI交渉人のオリヴィアは、義父ジャック（ロバート・デ・ニーロ）との関係を築こうとするが、グレッグは息子の純粋さを心配し、二人の関係に反対する。家族間で繰り広げられるコミカルなバトルが描かれる。",
+    "overviewLang": "ja",
+    "genres": [
+     "コメディ",
+     "ロマンス"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "John Hamburg"
+    ],
+    "cast": [
+     "ベン・スティラー",
+     "ロバート・デ・ニーロ",
+     "アリアナ・グランデ",
+     "スカイラー・ギソンド",
+     "テリー・ポロ",
+     "ビーニー・フェルドスタイン"
+    ]
+   }
+  },
+  {
    "id": 1400837,
    "title": "アザー・マミー",
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 36.634,
+   "pop": 34.2044,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -205,7 +243,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 33.8968,
+   "pop": 32.5638,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -238,50 +276,12 @@
    }
   },
   {
-   "id": 1283515,
-   "title": "ヴェリティ／真実",
-   "original": "Verity",
-   "date": "2026-11-06",
-   "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-   "pop": 28.7662,
-   "info": {
-    "id": 1283515,
-    "title": "ヴェリティ／真実",
-    "original": "Verity",
-    "poster": "/tDTM8p0ho8mOAd642J0XEnuJVbG.jpg",
-    "date": "2026-09-30",
-    "jpDate": "2026-11-06",
-    "runtime": 117,
-    "tagline": "",
-    "overview": "仕事にも人生にも行き詰まっている売れない作家ローウェン・アシュリー（ダコタ・ジョンソン）のもとへ、突然、驚くようなオファーが届く。それは交通事故で生死を彷徨う人気作家ヴェリティ・クロフォード（アン・ハサウェイ）のためのゴーストライター業だった。なぜ自分が選ばれたのか疑問を持ちながらも、またとないチャンスを引き受けるべく、ローウェンは人里離れたクロフォード家の邸宅へと移り住む。次第にヴェリティの夫ジェレミー（ジョシュ・ハートネット）と親密な関係になっていくローウェンだったが、ある日ヴェリティが書いたと思われる不気味な原稿を発見してしまう。そこには、夫との性愛や子供たちへの激しい感情、そして自らにまつわる衝撃の告白が記されていた── クロフォード家に一体何があったのか？ 善悪の境界線が揺らぐ中、やがてローウェンは闇深い真実に辿り着く…。",
-    "overviewLang": "ja",
-    "genres": [
-     "ミステリー",
-     "スリラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "マイケル・ショウォーター"
-    ],
-    "cast": [
-     "ダコタ・ジョンソン",
-     "アン・ハサウェイ",
-     "ジョシュ・ハートネット",
-     "Brady Wagner",
-     "イスマエル・クルス・コルドヴァ",
-     "Ірина Дворовенко"
-    ]
-   }
-  },
-  {
    "id": 1260649,
    "title": "ジュマンジ／オープンワールド",
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/ntjF2gemedf3ZcWzARGt6cuZlnJ.jpg",
-   "pop": 27.9077,
+   "pop": 29.4365,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -320,7 +320,7 @@
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 25.7696,
+   "pop": 24.8649,
    "info": {
     "id": 1368166,
     "title": "ハウスメイド",
@@ -358,7 +358,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 23.6271,
+   "pop": 23.3694,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
