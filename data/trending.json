@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:47:11.869Z",
+ "updated": "2026-12-18T00:34:48.481Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 707.2722,
+   "pop": 1326.3147,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 313.0291,
+   "pop": 358.3777,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -56,7 +56,7 @@
     "date": "2026-12-15",
     "jpDate": "2026-12-18",
     "runtime": 150,
-    "tagline": "壮大な結末。",
+    "tagline": "",
     "overview": "帝国を掌握してから20年近くが経過した今、ポール・アトレイデスは冷酷な皇帝となっていた。かつての同盟者たちが姿を現し、恐るべき新たな脅威が台頭する中、彼は自らの統治がもたらした結果と向き合わねばならない。至る所に裏切りの影が潜む中、帝国崩壊の幻影と、長年行方不明だった最愛の女性の再来に苦しめられるポールは、壮大な陰謀の渦中へと引きずり込まれていく。その謎の中心にいるのは、チャニであった。敵が迫り来る中、ポールは「権力の真の代償」と、最も愛する者たちの運命に直面することになる。",
     "overviewLang": "ja",
     "genres": [
@@ -86,7 +86,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 49.6576,
+   "pop": 46.4722,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -129,7 +129,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 38.3134,
+   "pop": 38.2934,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -163,12 +163,49 @@
    }
   },
   {
+   "id": 1400837,
+   "title": "アザー・マミー",
+   "original": "Other Mommy",
+   "date": "2026-11-20",
+   "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
+   "pop": 33.578,
+   "info": {
+    "id": 1400837,
+    "title": "アザー・マミー",
+    "original": "Other Mommy",
+    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
+    "date": "2026-10-07",
+    "jpDate": "2026-11-20",
+    "runtime": 93,
+    "tagline": "",
+    "overview": "同じ顔。同じ声。でも、ママじゃない。 “それ”は、最も大切な人の姿で現れる―― 　 あなたはもう、自分の家族を信じられない アカデミー賞®受賞俳優 ジェシカ・チャステイン主演　鬼才ジェームズ・ワンが仕掛ける日常侵蝕ホラー 　夫婦関係に問題を抱える家庭で過ごす7歳の少女、ベラ。 ある日、彼女は自分の部屋のクローゼットから出てきた母親と全く同じ見た目の“何か”と出会う。ベラが「アザ―・マミー」と呼ぶその存在は、ある質問を繰り返し問いかけ、次第に彼女や家族を脅かす存在となってゆく―――。",
+    "overviewLang": "ja",
+    "genres": [
+     "ホラー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ロブ・サヴェージ"
+    ],
+    "cast": [
+     "ジェシカ・チャステイン",
+     "ジェイ・デュプラス",
+     "Arabella Olivia Clark",
+     "カレン・アレン",
+     "アリアン・モーイエド",
+     "ディーチェン・ラックマン"
+    ]
+   }
+  },
+  {
    "id": 1400336,
    "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 36.256,
+   "pop": 33.3849,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -201,87 +238,12 @@
    }
   },
   {
-   "id": 1400837,
-   "title": "アザー・マミー",
-   "original": "Other Mommy",
-   "date": "2026-11-20",
-   "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 34.2044,
-   "info": {
-    "id": 1400837,
-    "title": "アザー・マミー",
-    "original": "Other Mommy",
-    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-    "date": "2026-10-07",
-    "jpDate": "2026-11-20",
-    "runtime": 93,
-    "tagline": "",
-    "overview": "同じ顔。同じ声。でも、ママじゃない。 “それ”は、最も大切な人の姿で現れる―― 　 あなたはもう、自分の家族を信じられない アカデミー賞®受賞俳優 ジェシカ・チャステイン主演　鬼才ジェームズ・ワンが仕掛ける日常侵蝕ホラー 　夫婦関係に問題を抱える家庭で過ごす7歳の少女、ベラ。 ある日、彼女は自分の部屋のクローゼットから出てきた母親と全く同じ見た目の“何か”と出会う。ベラが「アザ―・マミー」と呼ぶその存在は、ある質問を繰り返し問いかけ、次第に彼女や家族を脅かす存在となってゆく―――。",
-    "overviewLang": "ja",
-    "genres": [
-     "ホラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ロブ・サヴェージ"
-    ],
-    "cast": [
-     "ジェシカ・チャステイン",
-     "ジェイ・デュプラス",
-     "Arabella Olivia Clark",
-     "カレン・アレン",
-     "アリアン・モーイエド",
-     "ディーチェン・ラックマン"
-    ]
-   }
-  },
-  {
-   "id": 1078446,
-   "title": "バイオレント・ナイト2",
-   "original": "Violent Night 2",
-   "date": "2026-12-11",
-   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 32.5638,
-   "info": {
-    "id": 1078446,
-    "title": "バイオレント・ナイト2",
-    "original": "Violent Night 2",
-    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-11",
-    "runtime": 110,
-    "tagline": "",
-    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
-    "overviewLang": "ja",
-    "genres": [
-     "アクション",
-     "コメディ"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "トミー・ウィルコラ"
-    ],
-    "cast": [
-     "デヴィッド・ハーバー",
-     "ジャレッド・ハリス",
-     "ダニエラ・メルキオール",
-     "クリステン・ベル",
-     "ジョー・パントリアーノ",
-     "マクスウェル・ジェイコブ・フリードマン"
-    ]
-   }
-  },
-  {
    "id": 1260649,
    "title": "ジュマンジ／オープンワールド",
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/eo1lbyYVkOcgAf3AsgKcLb5hOS1.jpg",
-   "pop": 29.4365,
+   "pop": 30.9349,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -315,12 +277,50 @@
    }
   },
   {
+   "id": 1078446,
+   "title": "バイオレント・ナイト2",
+   "original": "Violent Night 2",
+   "date": "2026-12-11",
+   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+   "pop": 29.4982,
+   "info": {
+    "id": 1078446,
+    "title": "バイオレント・ナイト2",
+    "original": "Violent Night 2",
+    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-11",
+    "runtime": 110,
+    "tagline": "",
+    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
+    "overviewLang": "ja",
+    "genres": [
+     "アクション",
+     "コメディ"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "トミー・ウィルコラ"
+    ],
+    "cast": [
+     "デヴィッド・ハーバー",
+     "ジャレッド・ハリス",
+     "ダニエラ・メルキオール",
+     "クリステン・ベル",
+     "ジョー・パントリアーノ",
+     "マクスウェル・ジェイコブ・フリードマン"
+    ]
+   }
+  },
+  {
    "id": 1368166,
    "title": "ハウスメイド",
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 24.8649,
+   "pop": 24.8401,
    "info": {
     "id": 1368166,
     "title": "ハウスメイド",
@@ -358,7 +358,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 23.3694,
+   "pop": 23.1847,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
