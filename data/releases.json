@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-17T01:46:48.623Z",
- "today": "2026-12-17",
- "anchor": "2026-12-11",
- "from": "2026-11-17",
- "to": "2027-02-17",
+ "updated": "2026-12-18T00:34:24.964Z",
+ "today": "2026-12-18",
+ "anchor": "2026-12-18",
+ "from": "2026-11-18",
+ "to": "2027-02-18",
  "items": [
   {
    "id": 1400837,
@@ -54,19 +54,19 @@
    "pop": 2.3
   },
   {
-   "id": 1746633,
-   "title": "日曜のあと",
-   "original": "日曜のあと",
-   "date": "2026-11-20",
-   "poster": "/m2pk8MqzzfpVdWzxwqhV9ZMJ7dQ.jpg",
-   "pop": 1.8
-  },
-  {
    "id": 1767360,
    "title": "月がみている",
    "original": "月がみている",
    "date": "2026-11-20",
    "poster": "/fP2IG82kQ8EEYGeRrCzMcHcRUBz.jpg",
+   "pop": 1.8
+  },
+  {
+   "id": 1746633,
+   "title": "日曜のあと",
+   "original": "日曜のあと",
+   "date": "2026-11-20",
+   "poster": "/m2pk8MqzzfpVdWzxwqhV9ZMJ7dQ.jpg",
    "pop": 1.8
   },
   {
@@ -94,19 +94,19 @@
    "pop": 1.2
   },
   {
-   "id": 1088140,
-   "title": "1977 あの写真の私たち",
-   "original": "那張照片裡的我們",
-   "date": "2026-11-20",
-   "poster": "/3QIRaf4yHONrvIwaLwWOOizEnst.jpg",
-   "pop": 0.7
-  },
-  {
    "id": 1069537,
    "title": "#つよくなるとき",
    "original": "힘을 낼 시간",
    "date": "2026-11-20",
    "poster": "/23etmkRm3rTUdE0iq6ZHPnb1GTW.jpg",
+   "pop": 0.7
+  },
+  {
+   "id": 1088140,
+   "title": "1977 あの写真の私たち",
+   "original": "那張照片裡的我們",
+   "date": "2026-11-20",
+   "poster": "/3QIRaf4yHONrvIwaLwWOOizEnst.jpg",
    "pop": 0.7
   },
   {
@@ -166,19 +166,19 @@
    "pop": 2.7
   },
   {
-   "id": 1660754,
-   "title": "このごにおよんで愛など",
-   "original": "このごにおよんで愛など",
-   "date": "2026-11-27",
-   "poster": "/w95RcyBbq2KwNu2juW60t1LrFZp.jpg",
-   "pop": 1.9
-  },
-  {
    "id": 1115085,
    "title": "ブルース・リーと101匹ドラゴン大行進!",
    "original": "Enter the Clones of Bruce",
    "date": "2026-11-27",
    "poster": "/fK0vCpD0Jm0KqZVIG8WQ5aM6rUm.jpg",
+   "pop": 1.9
+  },
+  {
+   "id": 1660754,
+   "title": "このごにおよんで愛など",
+   "original": "このごにおよんで愛など",
+   "date": "2026-11-27",
+   "poster": "/w95RcyBbq2KwNu2juW60t1LrFZp.jpg",
    "pop": 1.9
   },
   {
@@ -188,6 +188,14 @@
    "date": "2026-11-27",
    "poster": "/sfoqIttN2z8YXAneT0xfQPzfhw4.jpg",
    "pop": 1.5
+  },
+  {
+   "id": 1807529,
+   "title": "つりこまち",
+   "original": "つりこまち",
+   "date": "2026-11-27",
+   "poster": "/tvtdgpfZJGVaC6cOE0pP0n1fxkH.jpg",
+   "pop": 1.4
   },
   {
    "id": 1807521,
@@ -206,12 +214,12 @@
    "pop": 1.4
   },
   {
-   "id": 1807529,
-   "title": "つりこまち",
-   "original": "つりこまち",
+   "id": 1718930,
+   "title": "ワンダンス",
+   "original": "ワンダンス",
    "date": "2026-11-27",
-   "poster": "/tvtdgpfZJGVaC6cOE0pP0n1fxkH.jpg",
-   "pop": 1.4
+   "poster": "/vJTfvarGK1eSF3WY8uJRMqTxNpt.jpg",
+   "pop": 1.3
   },
   {
    "id": 1739765,
@@ -219,14 +227,6 @@
    "original": "君の話",
    "date": "2026-11-27",
    "poster": "/8H0YN4J0iuPyC4SjtU5fdooLciH.jpg",
-   "pop": 1.3
-  },
-  {
-   "id": 1718930,
-   "title": "ワンダンス",
-   "original": "ワンダンス",
-   "date": "2026-11-27",
-   "poster": "/vJTfvarGK1eSF3WY8uJRMqTxNpt.jpg",
    "pop": 1.3
   },
   {
@@ -294,19 +294,19 @@
    "pop": 7.6
   },
   {
-   "id": 1720486,
-   "title": "リロ＆スクラッチ",
-   "original": "Lilo & Scratch",
-   "date": "2026-12-04",
-   "poster": "/du0AkzAcRRQlacAfuQcBg2xPcJG.jpg",
-   "pop": 4.7
-  },
-  {
    "id": 1168719,
    "title": "静かな友人",
    "original": "Silent Friend",
    "date": "2026-12-04",
    "poster": "/hHUN0a4sswgPTmM4TogFrl3OSgR.jpg",
+   "pop": 4.7
+  },
+  {
+   "id": 1720486,
+   "title": "リロ＆スクラッチ",
+   "original": "Lilo & Scratch",
+   "date": "2026-12-04",
+   "poster": "/du0AkzAcRRQlacAfuQcBg2xPcJG.jpg",
    "pop": 4.7
   },
   {
@@ -454,19 +454,19 @@
    "pop": 0.2
   },
   {
-   "id": 1800641,
-   "title": "キセキの第九",
-   "original": "キセキの第九",
-   "date": "2026-12-12",
-   "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
-   "pop": 0.4
-  },
-  {
    "id": 1759805,
    "title": "走馬灯",
    "original": "走馬灯",
    "date": "2026-12-12",
    "poster": "/8Gs1ALPgqDQw9KWvODUSUBkwPfB.jpg",
+   "pop": 0.4
+  },
+  {
+   "id": 1800641,
+   "title": "キセキの第九",
+   "original": "キセキの第九",
+   "date": "2026-12-12",
+   "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
    "pop": 0.4
   },
   {
@@ -582,19 +582,19 @@
    "pop": 2.5
   },
   {
-   "id": 1620525,
-   "title": "妖怪、化物をひろう",
-   "original": "妖怪、化物をひろう",
-   "date": "2026-12-25",
-   "poster": "/ueMQ0ZeiAsP7O0zfjqJ6ISgjWnQ.jpg",
-   "pop": 1.5
-  },
-  {
    "id": 1757707,
    "title": "巨頭ｵ",
    "original": "巨頭ｵ",
    "date": "2026-12-25",
    "poster": "/sTeAfh4rVEFw1lrpD9bFjoarhtK.jpg",
+   "pop": 1.5
+  },
+  {
+   "id": 1620525,
+   "title": "妖怪、化物をひろう",
+   "original": "妖怪、化物をひろう",
+   "date": "2026-12-25",
+   "poster": "/ueMQ0ZeiAsP7O0zfjqJ6ISgjWnQ.jpg",
    "pop": 1.5
   },
   {
@@ -814,19 +814,19 @@
    "pop": 1.5
   },
   {
-   "id": 1774278,
-   "title": "劇場版 40までにしたい10のこと",
-   "original": "劇場版 40までにしたい10のこと",
-   "date": "2027-01-22",
-   "poster": "/5AXJPqBetQgYhD2vz4rgTxqP4O1.jpg",
-   "pop": 0.7
-  },
-  {
    "id": 1361054,
    "title": "ノルドコレアの恋",
    "original": "광장",
    "date": "2027-01-22",
    "poster": "/4jgPDvgeq24T2rVJYeu2rYmF7sK.jpg",
+   "pop": 0.7
+  },
+  {
+   "id": 1774278,
+   "title": "劇場版 40までにしたい10のこと",
+   "original": "劇場版 40までにしたい10のこと",
+   "date": "2027-01-22",
+   "poster": "/5AXJPqBetQgYhD2vz4rgTxqP4O1.jpg",
    "pop": 0.7
   },
   {
