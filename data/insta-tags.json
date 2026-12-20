@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "tags": {
     "1381071": {
       "tag": "ゴジラマイナスゼロ",
@@ -510,6 +510,24 @@
       "title": "リバイアサン",
       "source": "公式X @lev_movie（#生き残るのは一人 と併記。作品名タグを採用。公式Instagram @lev_movie の投稿キャプションは取得できず）",
       "checked": "2026-12-14"
+    },
+    "1440769": {
+      "tag": "ビーキーパー2",
+      "title": "ビーキーパー2",
+      "source": "公式X @moviebkp（公式Instagramは確認できず。公式サイト案内SNSは公式Xのみ）",
+      "checked": "2026-12-21"
+    },
+    "1878357": {
+      "tag": "舞台ハンター",
+      "title": "『HUNTER×HUNTER』THE STAGE 4 前編",
+      "source": "公式YouTube概要欄（「公式ハッシュタグ：#舞台ハンター」明記。公式Instagram @hunter_the_stage の投稿本文は取得できず）",
+      "checked": "2026-12-21"
+    },
+    "1772119": {
+      "tag": "ハッピーリスト",
+      "title": "ハッピーリスト",
+      "source": "公式YouTube概要欄（先頭タグ。公式Instagram @happylist_movie の投稿本文は取得できず）",
+      "checked": "2026-12-21"
     }
   }
 }
