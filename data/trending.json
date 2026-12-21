@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:52:00.064Z",
+ "updated": "2026-12-21T00:23:13.266Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1742.7128,
+   "pop": 1780.7001,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 406.9183,
+   "pop": 414.7741,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -61,7 +61,7 @@
     "overviewLang": "ja",
     "genres": [
      "サイエンスフィクション",
-     "アドベンチャー"
+     "ドラマ"
     ],
     "countries": [
      "US",
@@ -86,7 +86,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 89.3376,
+   "pop": 136.2251,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -127,7 +127,7 @@
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 43.6434,
+   "pop": 46.1604,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -161,12 +161,51 @@
    }
   },
   {
+   "id": 1260649,
+   "title": "ジュマンジ／オープンワールド",
+   "original": "Jumanji: Open World",
+   "date": "2026-12-25",
+   "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+   "pop": 41.5381,
+   "info": {
+    "id": 1260649,
+    "title": "ジュマンジ／オープンワールド",
+    "original": "Jumanji: Open World",
+    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+    "date": "2026-12-23",
+    "jpDate": "2026-12-25",
+    "runtime": 121,
+    "tagline": "",
+    "overview": "雪が舞い落ちるクリスマスの町に、ゲーム「ジュマンジ」のキャラクターや動物たちが現実世界に現れる。ゲームと現実の境界が崩壊し、町は大混乱に陥る。スペンサーは家族と協力し、暴走するジュマンジを元の世界に戻す方法を探し、平和なクリスマスを取り戻そうと奮闘する。",
+    "overviewLang": "ja",
+    "genres": [
+     "アドベンチャー",
+     "コメディ",
+     "ファンタジー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ジェイク・カスダン"
+    ],
+    "cast": [
+     "ドウェイン・ジョンソン",
+     "ケヴィン・ハート",
+     "ジャック・ブラック",
+     "カレン・ギラン",
+     "アレックス・ウルフ",
+     "モーガン・ターナー"
+    ]
+   }
+  },
+  {
    "id": 1538497,
    "title": "ビリーと魔法のはじまり",
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 42.2658,
+   "pop": 40.5328,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -204,78 +243,45 @@
    }
   },
   {
-   "id": 1260649,
-   "title": "ジュマンジ／オープンワールド",
-   "original": "Jumanji: Open World",
+   "id": 1117898,
+   "title": "キャット・イン・ザ・ハット",
+   "original": "The Cat in the Hat",
    "date": "2026-12-25",
-   "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 39.2142,
+   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+   "pop": 33.7473,
    "info": {
-    "id": 1260649,
-    "title": "ジュマンジ／オープンワールド",
-    "original": "Jumanji: Open World",
-    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-    "date": "2026-12-23",
+    "id": 1117898,
+    "title": "キャット・イン・ザ・ハット",
+    "original": "The Cat in the Hat",
+    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+    "date": "2026-10-31",
     "jpDate": "2026-12-25",
-    "runtime": 121,
+    "runtime": 108,
     "tagline": "",
-    "overview": "雪が舞い落ちるクリスマスの町に、ゲーム「ジュマンジ」のキャラクターや動物たちが現実世界に現れる。ゲームと現実の境界が崩壊し、町は大混乱に陥る。スペンサーは家族と協力し、暴走するジュマンジを元の世界に戻す方法を探し、平和なクリスマスを取り戻そうと奮闘する。",
+    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
     "overviewLang": "ja",
     "genres": [
+     "アニメーション",
+     "ファンタジー",
      "アドベンチャー",
-     "コメディ",
-     "ファンタジー"
+     "ファミリー",
+     "コメディ"
     ],
     "countries": [
+     "GB",
      "US"
     ],
     "directors": [
-     "ジェイク・カスダン"
+     "Erica Rivinoja",
+     "Alessandro Carloni"
     ],
     "cast": [
-     "ドウェイン・ジョンソン",
-     "ケヴィン・ハート",
-     "ジャック・ブラック",
-     "カレン・ギラン",
-     "アレックス・ウルフ",
-     "モーガン・ターナー"
-    ]
-   }
-  },
-  {
-   "id": 1400837,
-   "title": "アザー・マミー",
-   "original": "Other Mommy",
-   "date": "2026-11-20",
-   "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 32.6134,
-   "info": {
-    "id": 1400837,
-    "title": "アザー・マミー",
-    "original": "Other Mommy",
-    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-    "date": "2026-10-07",
-    "jpDate": "2026-11-20",
-    "runtime": 93,
-    "tagline": "",
-    "overview": "同じ顔。同じ声。でも、ママじゃない。 “それ”は、最も大切な人の姿で現れる―― 　 あなたはもう、自分の家族を信じられない アカデミー賞®受賞俳優 ジェシカ・チャステイン主演　鬼才ジェームズ・ワンが仕掛ける日常侵蝕ホラー 　夫婦関係に問題を抱える家庭で過ごす7歳の少女、ベラ。 ある日、彼女は自分の部屋のクローゼットから出てきた母親と全く同じ見た目の“何か”と出会う。ベラが「アザ―・マミー」と呼ぶその存在は、ある質問を繰り返し問いかけ、次第に彼女や家族を脅かす存在となってゆく―――。",
-    "overviewLang": "ja",
-    "genres": [
-     "ホラー"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ロブ・サヴェージ"
-    ],
-    "cast": [
-     "ジェシカ・チャステイン",
-     "ジェイ・デュプラス",
-     "Arabella Olivia Clark",
-     "カレン・アレン",
-     "アリアン・モーイエド",
-     "ディーチェン・ラックマン"
+     "ビル・ヘイダー",
+     "Xochitl Gomez",
+     "Tiago Martinez",
+     "マット・ベリー",
+     "キンタ・ブランソン",
+     "ボーウェン・ヤン"
     ]
    }
   },
@@ -285,7 +291,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 30.8388,
+   "pop": 31.2215,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -318,12 +324,49 @@
    }
   },
   {
+   "id": 1400837,
+   "title": "アザー・マミー",
+   "original": "Other Mommy",
+   "date": "2026-11-20",
+   "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
+   "pop": 30.8484,
+   "info": {
+    "id": 1400837,
+    "title": "アザー・マミー",
+    "original": "Other Mommy",
+    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
+    "date": "2026-10-07",
+    "jpDate": "2026-11-20",
+    "runtime": 93,
+    "tagline": "",
+    "overview": "同じ顔。同じ声。でも、ママじゃない。 “それ”は、最も大切な人の姿で現れる―― 　 あなたはもう、自分の家族を信じられない アカデミー賞®受賞俳優 ジェシカ・チャステイン主演　鬼才ジェームズ・ワンが仕掛ける日常侵蝕ホラー 　夫婦関係に問題を抱える家庭で過ごす7歳の少女、ベラ。 ある日、彼女は自分の部屋のクローゼットから出てきた母親と全く同じ見た目の“何か”と出会う。ベラが「アザ―・マミー」と呼ぶその存在は、ある質問を繰り返し問いかけ、次第に彼女や家族を脅かす存在となってゆく―――。",
+    "overviewLang": "ja",
+    "genres": [
+     "ホラー"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ロブ・サヴェージ"
+    ],
+    "cast": [
+     "ジェシカ・チャステイン",
+     "ジェイ・デュプラス",
+     "Arabella Olivia Clark",
+     "カレン・アレン",
+     "アリアン・モーイエド",
+     "ディーチェン・ラックマン"
+    ]
+   }
+  },
+  {
    "id": 1078446,
    "title": "バイオレント・ナイト2",
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 26.6763,
+   "pop": 25.1032,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
@@ -352,45 +395,6 @@
      "クリステン・ベル",
      "ジョー・パントリアーノ",
      "マクスウェル・ジェイコブ・フリードマン"
-    ]
-   }
-  },
-  {
-   "id": 1457866,
-   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "date": "2026-11-25",
-   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 24.561,
-   "info": {
-    "id": 1457866,
-    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-    "date": "2026-11-25",
-    "jpDate": "2026-11-25",
-    "runtime": 141,
-    "tagline": "",
-    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
-    "overviewLang": "ja",
-    "genres": [
-     "スリラー",
-     "犯罪",
-     "コメディ"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "デヴィッド・フィンチャー"
-    ],
-    "cast": [
-     "ブラッド・ピット",
-     "エリザベス・デビッキ",
-     "スコット・カーン",
-     "ヤーヤ・アブドゥル＝マティーン2世",
-     "カーラ・グギノ",
-     "ピーター・ウェラー"
     ]
    }
   }
