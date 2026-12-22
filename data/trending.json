@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T00:23:49.786Z",
+ "updated": "2026-12-22T02:40:54.514Z",
  "items": [
   {
    "id": 1003596,
@@ -7,13 +7,13 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1780.7001,
+   "pop": 1651.3494,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
     "original": "Avengers: Doomsday",
     "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "jpDate": "2026-12-18",
     "runtime": 165,
     "tagline": "",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 414.7741,
+   "pop": 400.5141,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -61,7 +61,8 @@
     "overviewLang": "ja",
     "genres": [
      "サイエンスフィクション",
-     "ドラマ"
+     "ドラマ",
+     "アクション"
     ],
     "countries": [
      "US",
@@ -86,7 +87,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 136.2251,
+   "pop": 177.1305,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -122,12 +123,55 @@
    }
   },
   {
+   "id": 1117898,
+   "title": "キャット・イン・ザ・ハット",
+   "original": "The Cat in the Hat",
+   "date": "2026-12-25",
+   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+   "pop": 59.5263,
+   "info": {
+    "id": 1117898,
+    "title": "キャット・イン・ザ・ハット",
+    "original": "The Cat in the Hat",
+    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+    "date": "2026-10-31",
+    "jpDate": "2026-12-25",
+    "runtime": 108,
+    "tagline": "",
+    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
+    "overviewLang": "ja",
+    "genres": [
+     "アニメーション",
+     "ファンタジー",
+     "アドベンチャー",
+     "ファミリー",
+     "コメディ"
+    ],
+    "countries": [
+     "GB",
+     "US"
+    ],
+    "directors": [
+     "Erica Rivinoja",
+     "Alessandro Carloni"
+    ],
+    "cast": [
+     "ビル・ヘイダー",
+     "Xochitl Gomez",
+     "Tiago Martinez",
+     "マット・ベリー",
+     "キンタ・ブランソン",
+     "ボーウェン・ヤン"
+    ]
+   }
+  },
+  {
    "id": 1567605,
    "title": "クリスマス・キャロル／3人のゴーストたち",
    "original": "Ebenezer",
    "date": "2026-11-13",
    "poster": "/zy5CBj2ZHOqPWCW124oE4a74dZE.jpg",
-   "pop": 46.1604,
+   "pop": 53.8192,
    "info": {
     "id": 1567605,
     "title": "クリスマス・キャロル／3人のゴーストたち",
@@ -166,7 +210,7 @@
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 41.5381,
+   "pop": 46.9361,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -205,7 +249,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 40.5328,
+   "pop": 38.4439,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -243,55 +287,12 @@
    }
   },
   {
-   "id": 1117898,
-   "title": "キャット・イン・ザ・ハット",
-   "original": "The Cat in the Hat",
-   "date": "2026-12-25",
-   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 33.7473,
-   "info": {
-    "id": 1117898,
-    "title": "キャット・イン・ザ・ハット",
-    "original": "The Cat in the Hat",
-    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-    "date": "2026-10-31",
-    "jpDate": "2026-12-25",
-    "runtime": 108,
-    "tagline": "",
-    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
-    "overviewLang": "ja",
-    "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "アドベンチャー",
-     "ファミリー",
-     "コメディ"
-    ],
-    "countries": [
-     "GB",
-     "US"
-    ],
-    "directors": [
-     "Erica Rivinoja",
-     "Alessandro Carloni"
-    ],
-    "cast": [
-     "ビル・ヘイダー",
-     "Xochitl Gomez",
-     "Tiago Martinez",
-     "マット・ベリー",
-     "キンタ・ブランソン",
-     "ボーウェン・ヤン"
-    ]
-   }
-  },
-  {
    "id": 1400336,
    "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 31.2215,
+   "pop": 31.8604,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -315,8 +316,8 @@
     ],
     "cast": [
      "ベン・スティラー",
-     "ロバート・デ・ニーロ",
      "アリアナ・グランデ",
+     "ロバート・デ・ニーロ",
      "スカイラー・ギソンド",
      "テリー・ポロ",
      "ビーニー・フェルドスタイン"
@@ -329,7 +330,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 30.8484,
+   "pop": 30.7535,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -361,40 +362,41 @@
    }
   },
   {
-   "id": 1078446,
-   "title": "バイオレント・ナイト2",
-   "original": "Violent Night 2",
-   "date": "2026-12-11",
-   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 25.1032,
+   "id": 1457866,
+   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "date": "2026-11-25",
+   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+   "pop": 26.9047,
    "info": {
-    "id": 1078446,
-    "title": "バイオレント・ナイト2",
-    "original": "Violent Night 2",
-    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-11",
-    "runtime": 110,
+    "id": 1457866,
+    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+    "date": "2026-11-25",
+    "jpDate": "2026-11-25",
+    "runtime": 141,
     "tagline": "",
-    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
+    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
     "overviewLang": "ja",
     "genres": [
-     "アクション",
-     "コメディ"
+     "スリラー",
+     "コメディ",
+     "ドラマ"
     ],
     "countries": [
      "US"
     ],
     "directors": [
-     "トミー・ウィルコラ"
+     "デヴィッド・フィンチャー"
     ],
     "cast": [
-     "デヴィッド・ハーバー",
-     "ジャレッド・ハリス",
-     "ダニエラ・メルキオール",
-     "クリステン・ベル",
-     "ジョー・パントリアーノ",
-     "マクスウェル・ジェイコブ・フリードマン"
+     "ブラッド・ピット",
+     "エリザベス・デビッキ",
+     "スコット・カーン",
+     "ヤーヤ・アブドゥル＝マティーン2世",
+     "カーラ・グギノ",
+     "ピーター・ウェラー"
     ]
    }
   }
