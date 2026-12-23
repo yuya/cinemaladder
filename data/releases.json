@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22T02:41:00.720Z",
- "today": "2026-12-22",
+ "updated": "2026-12-23T01:24:34.117Z",
+ "today": "2026-12-23",
  "anchor": "2026-12-18",
- "from": "2026-11-22",
- "to": "2027-02-22",
+ "from": "2026-11-23",
+ "to": "2027-02-23",
  "items": [
   {
    "id": 1730207,
@@ -19,7 +19,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 26.9
+   "pop": 28.3
   },
   {
    "id": 1368166,
@@ -27,7 +27,7 @@
    "original": "The Housemaid",
    "date": "2026-11-27",
    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 24.1
+   "pop": 24.2
   },
   {
    "id": 1302904,
@@ -35,7 +35,7 @@
    "original": "Practical Magic 2",
    "date": "2026-11-27",
    "poster": "/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
-   "pop": 17.1
+   "pop": 16.2
   },
   {
    "id": 1381027,
@@ -43,7 +43,7 @@
    "original": "Good Boy",
    "date": "2026-11-27",
    "poster": "/d3EhDr1vCtXD67Yc3I5Ln1JBSbz.jpg",
-   "pop": 7
+   "pop": 6.9
   },
   {
    "id": 1700953,
@@ -51,7 +51,7 @@
    "original": "映画『タコピーの原罪 -ありがとう、また明日-』",
    "date": "2026-11-27",
    "poster": "/dM9eKAo5g5XiQcgEynX02WxTWr4.jpg",
-   "pop": 4.2
+   "pop": 4.4
   },
   {
    "id": 1807509,
@@ -59,7 +59,7 @@
    "original": "三代目 J SOUL BROTHERS 15TH ANNIVERSARY STADIUM LIVE  \"JSB FOREVER ～ONE～\" THE MOVIE",
    "date": "2026-11-27",
    "poster": "/aaqZDqgV6BUUJPhjd1JErd2hqyG.jpg",
-   "pop": 4.2
+   "pop": 3.8
   },
   {
    "id": 1660754,
@@ -67,15 +67,7 @@
    "original": "このごにおよんで愛など",
    "date": "2026-11-27",
    "poster": "/w95RcyBbq2KwNu2juW60t1LrFZp.jpg",
-   "pop": 1.8
-  },
-  {
-   "id": 1115085,
-   "title": "ブルース・リーと101匹ドラゴン大行進!",
-   "original": "Enter the Clones of Bruce",
-   "date": "2026-11-27",
-   "poster": "/fK0vCpD0Jm0KqZVIG8WQ5aM6rUm.jpg",
-   "pop": 1.5
+   "pop": 1.7
   },
   {
    "id": 1807529,
@@ -83,7 +75,7 @@
    "original": "つりこまち",
    "date": "2026-11-27",
    "poster": "/tvtdgpfZJGVaC6cOE0pP0n1fxkH.jpg",
-   "pop": 1.3
+   "pop": 1.5
   },
   {
    "id": 1739765,
@@ -91,6 +83,14 @@
    "original": "君の話",
    "date": "2026-11-27",
    "poster": "/8H0YN4J0iuPyC4SjtU5fdooLciH.jpg",
+   "pop": 1.4
+  },
+  {
+   "id": 1115085,
+   "title": "ブルース・リーと101匹ドラゴン大行進!",
+   "original": "Enter the Clones of Bruce",
+   "date": "2026-11-27",
+   "poster": "/fK0vCpD0Jm0KqZVIG8WQ5aM6rUm.jpg",
    "pop": 1.2
   },
   {
@@ -99,7 +99,7 @@
    "original": "ワンダンス",
    "date": "2026-11-27",
    "poster": "/vJTfvarGK1eSF3WY8uJRMqTxNpt.jpg",
-   "pop": 1.1
+   "pop": 1.2
   },
   {
    "id": 1807521,
@@ -115,7 +115,7 @@
    "original": "恋傷",
    "date": "2026-11-27",
    "poster": "/sfoqIttN2z8YXAneT0xfQPzfhw4.jpg",
-   "pop": 1
+   "pop": 1.1
   },
   {
    "id": 1774734,
@@ -123,7 +123,7 @@
    "original": "うみねこのなく頃に～Stage of the golden Witch～Episode 8 EVE",
    "date": "2026-11-28",
    "poster": "/tJ37nfj8hx775m7hOHKY9G37JlG.jpg",
-   "pop": 3.6
+   "pop": 3.5
   },
   {
    "id": 1552998,
@@ -131,7 +131,7 @@
    "original": "Inside Gaza",
    "date": "2026-11-28",
    "poster": "/9CfYPVwuhQSOysvcy8vYWOIBz8t.jpg",
-   "pop": 1.9
+   "pop": 1.8
   },
   {
    "id": 1820865,
@@ -155,7 +155,7 @@
    "original": "L'éternel de Takada",
    "date": "2026-11-29",
    "poster": "/3SlP4KqFi839AOAnREZHmexpfp3.jpg",
-   "pop": 0.2
+   "pop": 0.3
   },
   {
    "id": 940009,
@@ -163,7 +163,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 177.1
+   "pop": 192.8
   },
   {
    "id": 1538497,
@@ -171,15 +171,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 38.4
-  },
-  {
-   "id": 1653140,
-   "title": "VIVANT",
-   "original": "VIVANT",
-   "date": "2026-12-04",
-   "poster": "/6OJ7DfMwC7FbibWO8zIniBwv6Ox.jpg",
-   "pop": 5.5
+   "pop": 37.3
   },
   {
    "id": 1720486,
@@ -187,15 +179,15 @@
    "original": "Lilo & Scratch",
    "date": "2026-12-04",
    "poster": "/du0AkzAcRRQlacAfuQcBg2xPcJG.jpg",
-   "pop": 4.9
+   "pop": 5.5
   },
   {
-   "id": 1168719,
-   "title": "静かな友人",
-   "original": "Silent Friend",
+   "id": 1653140,
+   "title": "VIVANT",
+   "original": "VIVANT",
    "date": "2026-12-04",
-   "poster": "/hHUN0a4sswgPTmM4TogFrl3OSgR.jpg",
-   "pop": 4.2
+   "poster": "/6OJ7DfMwC7FbibWO8zIniBwv6Ox.jpg",
+   "pop": 5.3
   },
   {
    "id": 1287141,
@@ -203,7 +195,15 @@
    "original": "Pillion",
    "date": "2026-12-04",
    "poster": "/13nQH3LSqpBfebD2tPOWFToqgmS.jpg",
-   "pop": 4
+   "pop": 4.2
+  },
+  {
+   "id": 1168719,
+   "title": "静かな友人",
+   "original": "Silent Friend",
+   "date": "2026-12-04",
+   "poster": "/hHUN0a4sswgPTmM4TogFrl3OSgR.jpg",
+   "pop": 3.9
   },
   {
    "id": 1827408,
@@ -211,7 +211,7 @@
    "original": "彼女にあったら、よろしくと",
    "date": "2026-12-04",
    "poster": "/emWtTS0pwsbk9G0RjP89wgM7e9p.jpg",
-   "pop": 2.8
+   "pop": 2.7
   },
   {
    "id": 1740230,
@@ -227,7 +227,15 @@
    "original": "お姉ちゃんの翠くん",
    "date": "2026-12-04",
    "poster": "/wiArziJ4S5L7cXWkYqvUtZe0Ipy.jpg",
-   "pop": 0.8
+   "pop": 1
+  },
+  {
+   "id": 1875118,
+   "title": "或る女たらしの死",
+   "original": "或る女たらしの死",
+   "date": "2026-12-04",
+   "poster": "/1dG2XwqvEX9SdZJaxfqWAkoNWx6.jpg",
+   "pop": 0.3
   },
   {
    "id": 1782930,
@@ -235,7 +243,7 @@
    "original": "超塑性変形",
    "date": "2026-12-05",
    "poster": "/z7rIXho9Ts5zrOgYnwcHlxDVrHX.jpg",
-   "pop": 1.6
+   "pop": 1.5
   },
   {
    "id": 1816698,
@@ -243,7 +251,7 @@
    "original": "THE COVER GIRL",
    "date": "2026-12-05",
    "poster": "/qP8e5aJAru5E14aC5Lbmm3muDD9.jpg",
-   "pop": 0.2
+   "pop": 0.3
   },
   {
    "id": 1794649,
@@ -251,7 +259,7 @@
    "original": "コール＆レスポンス",
    "date": "2026-12-05",
    "poster": "/bHMMZuEzFWDfmicQ0KtU4hJ43wy.jpg",
-   "pop": 0.1
+   "pop": 0.2
   },
   {
    "id": 1078446,
@@ -259,7 +267,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 24.4
+   "pop": 22.4
   },
   {
    "id": 1566920,
@@ -267,7 +275,7 @@
    "original": "劇場版 薬屋のひとりごと 亡妃の秘宝",
    "date": "2026-12-11",
    "poster": "/jGj3GcsFCG9vCEQMk3K1NVz6bgX.jpg",
-   "pop": 12.4
+   "pop": 11.2
   },
   {
    "id": 1242332,
@@ -275,15 +283,15 @@
    "original": "Normal",
    "date": "2026-12-11",
    "poster": "/6h95Lz0M9G4t7B3IMpXtWOXLblP.jpg",
-   "pop": 7.8
+   "pop": 8.4
   },
   {
-   "id": 1317512,
-   "title": "ジュインはリンゴが嫌い",
-   "original": "세계의 주인",
+   "id": 1875670,
+   "title": "薬屋のひとりごと 偽りの妃と最後の舞台",
+   "original": "薬屋のひとりごと 偽りの妃と最後の舞台",
    "date": "2026-12-11",
-   "poster": "/A3yTrZi1hSGTYcAEqEPXd3FO2sG.jpg",
-   "pop": 2.6
+   "poster": "/tHBwS4Xt9odNoYo3HywaXjWWdPh.jpg",
+   "pop": 7.3
   },
   {
    "id": 478798,
@@ -291,7 +299,15 @@
    "original": "風林火山",
    "date": "2026-12-11",
    "poster": "/DGcFoTyyHNftOMufyLo5PoWnB4.jpg",
-   "pop": 2.3
+   "pop": 2.5
+  },
+  {
+   "id": 1317512,
+   "title": "ジュインはリンゴが嫌い",
+   "original": "세계의 주인",
+   "date": "2026-12-11",
+   "poster": "/A3yTrZi1hSGTYcAEqEPXd3FO2sG.jpg",
+   "pop": 2.2
   },
   {
    "id": 1848569,
@@ -299,7 +315,7 @@
    "original": "劇場版 ブルーインパルスの空へ",
    "date": "2026-12-11",
    "poster": null,
-   "pop": 1.8
+   "pop": 1.7
   },
   {
    "id": 1785664,
@@ -307,14 +323,14 @@
    "original": "羊の皮を着たケモノ",
    "date": "2026-12-11",
    "poster": "/gqGz9hj8T8p7M5XeFnb5BtKZrHU.jpg",
-   "pop": 1.2
+   "pop": 1.5
   },
   {
-   "id": 1741752,
-   "title": "超宇宙刑事ギャバン インフィニティVSライヤ",
-   "original": "超宇宙刑事ギャバン インフィニティVSライヤ",
+   "id": 1785714,
+   "title": "恋する地球人 -劇場特別版-",
+   "original": "恋する地球人 -劇場特別版-",
    "date": "2026-12-11",
-   "poster": "/vqExTP9KJhier7emmYKTDyEmCaw.jpg",
+   "poster": "/lC4YEgGjMy8PMS3z2zYI5JYIDRD.jpg",
    "pop": 0.9
   },
   {
@@ -323,14 +339,14 @@
    "original": "薔薇の鎖",
    "date": "2026-12-11",
    "poster": "/3GEEYed1H1QnrBwUE1olUQb4JaK.jpg",
-   "pop": 0.9
+   "pop": 0.8
   },
   {
-   "id": 1785714,
-   "title": "恋する地球人 -劇場特別版-",
-   "original": "恋する地球人 -劇場特別版-",
+   "id": 1741752,
+   "title": "超宇宙刑事ギャバン インフィニティVSライヤ",
+   "original": "超宇宙刑事ギャバン インフィニティVSライヤ",
    "date": "2026-12-11",
-   "poster": "/lC4YEgGjMy8PMS3z2zYI5JYIDRD.jpg",
+   "poster": "/vqExTP9KJhier7emmYKTDyEmCaw.jpg",
    "pop": 0.8
   },
   {
@@ -339,7 +355,7 @@
    "original": "雷電",
    "date": "2026-12-11",
    "poster": "/teZDCOnHBRpxNDrHQtqNQA2FBMT.jpg",
-   "pop": 0.2
+   "pop": 0.4
   },
   {
    "id": 1800641,
@@ -347,7 +363,7 @@
    "original": "キセキの第九",
    "date": "2026-12-12",
    "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
-   "pop": 0.3
+   "pop": 0.4
   },
   {
    "id": 1759805,
@@ -363,7 +379,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1651.3
+   "pop": 1570.8
   },
   {
    "id": 1170608,
@@ -371,7 +387,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 400.5
+   "pop": 399.4
   },
   {
    "id": 1220564,
@@ -379,7 +395,7 @@
    "original": "O Agente Secreto",
    "date": "2026-12-18",
    "poster": "/j4uObYUBht95uiIxGy8VqVmHwet.jpg",
-   "pop": 6.7
+   "pop": 7.1
   },
   {
    "id": 1790602,
@@ -387,7 +403,7 @@
    "original": "人生を変えたコント",
    "date": "2026-12-18",
    "poster": "/v8m5wCfmr5nFpsSQwN4LvfdP3X6.jpg",
-   "pop": 1.6
+   "pop": 1.8
   },
   {
    "id": 1259435,
@@ -403,15 +419,7 @@
    "original": "イン・ユア・ブラッド《簠簋内伝》",
    "date": "2026-12-18",
    "poster": "/80D3MJRtMPIxWtnbwAPV21scb6G.jpg",
-   "pop": 0.5
-  },
-  {
-   "id": 1887119,
-   "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
-   "original": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
-   "date": "2026-12-18",
-   "poster": null,
-   "pop": 0.1
+   "pop": 0.6
   },
   {
    "id": 1887122,
@@ -419,7 +427,15 @@
    "original": "HAWKS THE MOVIE 2026",
    "date": "2026-12-18",
    "poster": null,
-   "pop": 0
+   "pop": 0.4
+  },
+  {
+   "id": 1887119,
+   "title": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
+   "original": "阪神タイガース THE OFFICIAL MOVIE 2026 ―熱覇の記憶―",
+   "date": "2026-12-18",
+   "poster": null,
+   "pop": 0.2
   },
   {
    "id": 1117898,
@@ -427,7 +443,7 @@
    "original": "The Cat in the Hat",
    "date": "2026-12-25",
    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 73.1
+   "pop": 80.2
   },
   {
    "id": 1260649,
@@ -435,7 +451,7 @@
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 55.4
+   "pop": 67.6
   },
   {
    "id": 1657317,
@@ -443,7 +459,15 @@
    "original": "BYE BYE LOVE 探偵はBARにいる",
    "date": "2026-12-25",
    "poster": "/dfvluW2GfSHcZUIOteBuQnohHE5.jpg",
-   "pop": 4.3
+   "pop": 4.4
+  },
+  {
+   "id": 1284016,
+   "title": "きみに贈る最強のうた",
+   "original": "Power Ballad",
+   "date": "2026-12-25",
+   "poster": "/q35pPgKa3wiyd2OX9YgrAdqSjO9.jpg",
+   "pop": 3.9
   },
   {
    "id": 1621673,
@@ -454,12 +478,12 @@
    "pop": 3.5
   },
   {
-   "id": 1284016,
-   "title": "きみに贈る最強のうた",
-   "original": "Power Ballad",
+   "id": 1094274,
+   "title": "Y2K",
+   "original": "Y2K",
    "date": "2026-12-25",
-   "poster": "/q35pPgKa3wiyd2OX9YgrAdqSjO9.jpg",
-   "pop": 3.4
+   "poster": "/vWigdAG9Q4xrlbcWcBOYkIJZ4sb.jpg",
+   "pop": 3.3
   },
   {
    "id": 1397364,
@@ -467,15 +491,7 @@
    "original": "La grazia",
    "date": "2026-12-25",
    "poster": "/u0T49BdcduXtpQeUywCYt04QjOc.jpg",
-   "pop": 2.7
-  },
-  {
-   "id": 1094274,
-   "title": "Y2K",
-   "original": "Y2K",
-   "date": "2026-12-25",
-   "poster": "/vWigdAG9Q4xrlbcWcBOYkIJZ4sb.jpg",
-   "pop": 2.5
+   "pop": 2.9
   },
   {
    "id": 1825680,
@@ -491,7 +507,7 @@
    "original": "巨頭ｵ",
    "date": "2026-12-25",
    "poster": "/sTeAfh4rVEFw1lrpD9bFjoarhtK.jpg",
-   "pop": 1.4
+   "pop": 1.3
   },
   {
    "id": 1620525,
@@ -523,7 +539,7 @@
    "original": "군체",
    "date": "2027-01-01",
    "poster": "/zrYz4XEfT4Rx6Div0wPFfQwyFqK.jpg",
-   "pop": 16.4
+   "pop": 16
   },
   {
    "id": 840464,
@@ -531,7 +547,7 @@
    "original": "Greenland 2: Migration",
    "date": "2027-01-01",
    "poster": "/z2tqCJLsw6uEJ8nJV8BsQXGa3dr.jpg",
-   "pop": 8.6
+   "pop": 8.9
   },
   {
    "id": 1167307,
@@ -547,7 +563,7 @@
    "original": "陽光女子合唱團",
    "date": "2027-01-01",
    "poster": "/ryCanTADyAo7bqRr1aca2ThuTeE.jpg",
-   "pop": 2.4
+   "pop": 3.2
   },
   {
    "id": 1887136,
@@ -555,7 +571,7 @@
    "original": "映画 ノーマン・ザ・スノーマン ～こどもたちのひとつ星～",
    "date": "2027-01-01",
    "poster": null,
-   "pop": 0.1
+   "pop": 0.2
   },
   {
    "id": 1887135,
@@ -563,15 +579,15 @@
    "original": "あぶない刑事ドキュメンタリー 共犯",
    "date": "2027-01-01",
    "poster": null,
-   "pop": 0.1
+   "pop": 0.2
   },
   {
    "id": 1887137,
    "title": "女たちのミュニシパリズム",
    "original": "女たちのミュニシパリズム",
    "date": "2027-01-02",
-   "poster": null,
-   "pop": 0.1
+   "poster": "/3yREtnPhsVcqgeydLECjQr5pXvU.jpg",
+   "pop": 0.3
   },
   {
    "id": 1400336,
@@ -579,7 +595,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 30.6
+   "pop": 29.9
   },
   {
    "id": 1284465,
@@ -587,7 +603,7 @@
    "original": "The Death of Robin Hood",
    "date": "2027-01-08",
    "poster": "/zxH5rmJQuJMfCKzuEmIncFVySd1.jpg",
-   "pop": 11.9
+   "pop": 11.4
   },
   {
    "id": 1153714,
@@ -595,7 +611,7 @@
    "original": "Death of a Unicorn",
    "date": "2027-01-08",
    "poster": "/gXKK70iltV8zMUlAFeZMNCGAveZ.jpg",
-   "pop": 5.6
+   "pop": 6
   },
   {
    "id": 1321179,
@@ -603,7 +619,7 @@
    "original": "왕과 사는 남자",
    "date": "2027-01-08",
    "poster": "/p7DknPO3chBXfFkCSE5NyLiMnx0.jpg",
-   "pop": 4.1
+   "pop": 4.3
   },
   {
    "id": 1740088,
@@ -611,7 +627,7 @@
    "original": "映画 九条の大罪",
    "date": "2027-01-08",
    "poster": "/8pnSSn2544SgEz4MECLXIy2Rhe0.jpg",
-   "pop": 2.1
+   "pop": 2.2
   },
   {
    "id": 1628271,
@@ -619,7 +635,7 @@
    "original": "高校生家族",
    "date": "2027-01-08",
    "poster": "/jc5tri93P05ydZEF1PbuM7VVNBw.jpg",
-   "pop": 1.8
+   "pop": 1.7
   },
   {
    "id": 1520395,
@@ -627,7 +643,7 @@
    "original": "メイメイ",
    "date": "2027-01-08",
    "poster": "/yzIEeq7xsbPUCdxQIKcZiVvVBxO.jpg",
-   "pop": 1.2
+   "pop": 1.3
   },
   {
    "id": 1725084,
@@ -635,7 +651,7 @@
    "original": "とびらをあけたら",
    "date": "2027-01-08",
    "poster": "/eixf47T7oeV7fkpsJM1fEibcnuR.jpg",
-   "pop": 0.6
+   "pop": 0.7
   },
   {
    "id": 1820676,
@@ -643,7 +659,7 @@
    "original": "浜田省吾『ON THE ROAD 1988』",
    "date": "2027-01-08",
    "poster": "/acgVatOvx7oGoUrjdqNgokJpSA6.jpg",
-   "pop": 0.4
+   "pop": 0.3
   },
   {
    "id": 1887140,
@@ -662,6 +678,14 @@
    "pop": 0.6
   },
   {
+   "id": 1887141,
+   "title": "こんな映画は作らずに済むのにな",
+   "original": "こんな映画は作らずに済むのにな",
+   "date": "2027-01-09",
+   "poster": null,
+   "pop": 0.3
+  },
+  {
    "id": 1820368,
    "title": "館長、最後の日",
    "original": "館長、最後の日",
@@ -670,20 +694,12 @@
    "pop": 0.2
   },
   {
-   "id": 1887141,
-   "title": "こんな映画は作らずに済むのにな",
-   "original": "こんな映画は作らずに済むのにな",
-   "date": "2027-01-09",
-   "poster": null,
-   "pop": 0.2
-  },
-  {
    "id": 1887178,
    "title": "真中つぐ かまって！つぐ先生",
    "original": "真中つぐ かまって！つぐ先生",
    "date": "2027-01-10",
    "poster": "/f4OdhZuGXP8EuSDQdWbf4kDGJln.jpg",
-   "pop": 0.1
+   "pop": 0.2
   },
   {
    "id": 1440769,
@@ -691,7 +707,7 @@
    "original": "The Beekeeper 2",
    "date": "2027-01-15",
    "poster": "/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg",
-   "pop": 15.3
+   "pop": 16.1
   },
   {
    "id": 1214931,
@@ -699,7 +715,7 @@
    "original": "Nuremberg",
    "date": "2027-01-15",
    "poster": "/xthXNYltOOm80vW5Kxjzxx5gvQ6.jpg",
-   "pop": 9.1
+   "pop": 9.7
   },
   {
    "id": 1695893,
@@ -707,7 +723,7 @@
    "original": "機動戦士ガンダムSEED FREEDOM ZERO",
    "date": "2027-01-15",
    "poster": "/oaVT7ZdNgZnBmq1Hncb072qJ5dD.jpg",
-   "pop": 5.1
+   "pop": 5
   },
   {
    "id": 1388805,
@@ -739,7 +755,7 @@
    "original": "ひとりで死ぬのはイヤだから",
    "date": "2027-01-16",
    "poster": "/gmZkCDwBQfiYX9llE9BBDYYggK4.jpg",
-   "pop": 0.5
+   "pop": 0.7
   },
   {
    "id": 1300926,
@@ -747,7 +763,7 @@
    "original": "The Angry Birds Movie 3",
    "date": "2027-01-22",
    "poster": "/tCu74x8KMTJ9UZreG7wQkm68Qs5.jpg",
-   "pop": 31.5
+   "pop": 36.2
   },
   {
    "id": 1375441,
@@ -755,7 +771,7 @@
    "original": "Primetime",
    "date": "2027-01-22",
    "poster": "/wqzFMOXLvt9EF5EkNGeI4QLaALE.jpg",
-   "pop": 21.6
+   "pop": 21.4
   },
   {
    "id": 1233199,
@@ -763,7 +779,7 @@
    "original": "퇴마록",
    "date": "2027-01-22",
    "poster": "/gwCkxybuaslQpdlSfKax172meB8.jpg",
-   "pop": 1.4
+   "pop": 1.6
   },
   {
    "id": 1560316,
@@ -771,7 +787,7 @@
    "original": "あきらめません！",
    "date": "2027-01-22",
    "poster": "/vJ5dpcqly5KjRhFK73WwjLAjWtu.jpg",
-   "pop": 1.3
+   "pop": 1.2
   },
   {
    "id": 1774278,
@@ -794,7 +810,7 @@
    "title": "アイカツスターズ！～星々のProgress～",
    "original": "アイカツスターズ！～星々のProgress～",
    "date": "2027-01-22",
-   "poster": null,
+   "poster": "/kqQjhsnY4oSCZ5RCw29rvabYeOy.jpg",
    "pop": 0.4
   },
   {
@@ -803,7 +819,7 @@
    "original": "Tamala 2030: A Punk Cat in Dark",
    "date": "2027-01-22",
    "poster": "/sHnbbkUAArhDgHA8ax4rvT0PlzM.jpg",
-   "pop": 0.3
+   "pop": 0.4
   },
   {
    "id": 1887143,
@@ -811,7 +827,7 @@
    "original": "リブートメン2 ～コンカフェ探偵 今度は戦争だ！～",
    "date": "2027-01-22",
    "poster": null,
-   "pop": 0.3
+   "pop": 0.2
   },
   {
    "id": 1878357,
@@ -827,7 +843,7 @@
    "original": "火遮眼",
    "date": "2027-01-29",
    "poster": "/aZfUsZjBRa9WSXeIlxaH6jO1Srj.jpg",
-   "pop": 24.3
+   "pop": 26.3
   },
   {
    "id": 891621,
@@ -835,7 +851,7 @@
    "original": "Wild Horse Nine",
    "date": "2027-01-29",
    "poster": "/ic83Sukgjq7sj0lYDqlQgLQkkiq.jpg",
-   "pop": 16.9
+   "pop": 17.4
   },
   {
    "id": 1000843,
@@ -843,7 +859,7 @@
    "original": "Titanic Ocean",
    "date": "2027-01-29",
    "poster": "/5EEyem9lwkegy1QKrxjZLaioCzX.jpg",
-   "pop": 4.3
+   "pop": 4.7
   },
   {
    "id": 1711861,
@@ -851,7 +867,7 @@
    "original": "カイジ 人生リベンジゲーム",
    "date": "2027-01-29",
    "poster": "/8uAmlY27QuIb9Cp84Af4bhiMS1.jpg",
-   "pop": 2
+   "pop": 1.9
   },
   {
    "id": 1320392,
@@ -859,7 +875,7 @@
    "original": "One to One: John & Yoko",
    "date": "2027-01-29",
    "poster": "/7jv9DMLnYVCux6Q0FFWZCjdo5XF.jpg",
-   "pop": 1.7
+   "pop": 1.4
   },
   {
    "id": 1739413,
@@ -867,7 +883,7 @@
    "original": "無用の人",
    "date": "2027-01-29",
    "poster": "/bgapSeASBoacEvypu6lp7yIqubP.jpg",
-   "pop": 1.4
+   "pop": 1.2
   },
   {
    "id": 1887144,
@@ -883,7 +899,7 @@
    "original": "ReBEAST ～ウメハラ、1/60秒に賭けた人生～",
    "date": "2027-01-29",
    "poster": null,
-   "pop": 0.3
+   "pop": 0.2
   },
   {
    "id": 1596332,
@@ -891,7 +907,7 @@
    "original": "American Doctor",
    "date": "2027-01-30",
    "poster": "/utB53TTi7IiVTMADKchYpu3Kn3m.jpg",
-   "pop": 2.8
+   "pop": 3
   },
   {
    "id": 1620278,
@@ -915,7 +931,7 @@
    "original": "INANE FECIT",
    "date": "2027-02-02",
    "poster": "/xsJgjfGTn9ygX7WdpJnegMeB22D.jpg",
-   "pop": 1.2
+   "pop": 1.3
   },
   {
    "id": 1657503,
@@ -923,15 +939,7 @@
    "original": "存在のすべてを",
    "date": "2027-02-05",
    "poster": "/s95nSQz4JPtREn9CvZELQ3wezfp.jpg",
-   "pop": 2.5
-  },
-  {
-   "id": 1772119,
-   "title": "ハッピーリスト",
-   "original": "ハッピーリスト",
-   "date": "2027-02-05",
-   "poster": "/zAUJGsVtZlAl788lEp3dmJYSdto.jpg",
-   "pop": 1.9
+   "pop": 2.3
   },
   {
    "id": 863149,
@@ -939,7 +947,15 @@
    "original": "하트맨",
    "date": "2027-02-05",
    "poster": "/eBZMZKXuH0ir3pGd7wFx31IHmk8.jpg",
-   "pop": 1.6
+   "pop": 1.8
+  },
+  {
+   "id": 1772119,
+   "title": "ハッピーリスト",
+   "original": "ハッピーリスト",
+   "date": "2027-02-05",
+   "poster": "/zAUJGsVtZlAl788lEp3dmJYSdto.jpg",
+   "pop": 1.7
   },
   {
    "id": 1765989,
@@ -947,7 +963,7 @@
    "original": "過怠",
    "date": "2027-02-05",
    "poster": "/zWE9VQq8Y2K0G2Db8HuhKkO5f8b.jpg",
-   "pop": 1.5
+   "pop": 1.6
   },
   {
    "id": 1798422,
@@ -955,7 +971,7 @@
    "original": "認知症世界の歩き方",
    "date": "2027-02-05",
    "poster": "/uBFPb9o9lUd6ijeKHEAYzfqlMZQ.jpg",
-   "pop": 1.3
+   "pop": 1.2
   },
   {
    "id": 1154801,
@@ -963,7 +979,7 @@
    "original": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第3章",
    "date": "2027-02-05",
    "poster": "/niXHHjno39Znek38TgXkaLyfVPg.jpg",
-   "pop": 0.7
+   "pop": 0.6
   },
   {
    "id": 1535977,
@@ -971,7 +987,7 @@
    "original": "미스터김, 영화관에 가다",
    "date": "2027-02-06",
    "poster": "/4Yqz9Feljs6sB6uXKVsFG4ksvPH.jpg",
-   "pop": 0.9
+   "pop": 1
   },
   {
    "id": 1147572,
@@ -979,7 +995,7 @@
    "original": "Narnia: The Magician's Nephew",
    "date": "2027-02-11",
    "poster": "/DuNa7LRXtUKaokpMUYTQX77lE7.jpg",
-   "pop": 18
+   "pop": 16
   },
   {
    "id": 1329016,
@@ -987,7 +1003,7 @@
    "original": "Tony",
    "date": "2027-02-11",
    "poster": "/9K3oAdknMn2uy3NwNmbRLQsPGJ8.jpg",
-   "pop": 7.5
+   "pop": 8.5
   },
   {
    "id": 1425859,
@@ -995,7 +1011,7 @@
    "original": "Remain",
    "date": "2027-02-11",
    "poster": "/3E02ajvUPWetsMvVLbH3g4X1JCx.jpg",
-   "pop": 7
+   "pop": 7.3
   },
   {
    "id": 1495141,
@@ -1003,7 +1019,7 @@
    "original": "ghost／夜の果て",
    "date": "2027-02-11",
    "poster": "/3Cuy9DrnZN7bgGSYdmowHGMec00.jpg",
-   "pop": 3.4
+   "pop": 3.2
   },
   {
    "id": 1752217,
@@ -1011,7 +1027,7 @@
    "original": "リバイアサン",
    "date": "2027-02-11",
    "poster": "/4FSykWbyUEj2kMcD7DbembrHCDH.jpg",
-   "pop": 2.4
+   "pop": 2.1
   },
   {
    "id": 1294380,
@@ -1019,7 +1035,7 @@
    "original": "실연당한 사람들을 위한 일곱 시 조찬모임",
    "date": "2027-02-11",
    "poster": "/xvPMovU41v7jLpAFxsbRnPDPpsA.jpg",
-   "pop": 1.7
+   "pop": 2
   },
   {
    "id": 1765609,
@@ -1035,7 +1051,7 @@
    "original": "Central do Brasil",
    "date": "2027-02-12",
    "poster": "/pL1Oc01uCmKytbwYyRY9CtnhaDC.jpg",
-   "pop": 3.7
+   "pop": 3.6
   },
   {
    "id": 1400501,
@@ -1043,7 +1059,7 @@
    "original": "윗집 사람들",
    "date": "2027-02-12",
    "poster": "/7FJTNAJEC8Y41RhlLtbJ5xeFKSO.jpg",
-   "pop": 0.8
+   "pop": 0.9
   },
   {
    "id": 1825690,
@@ -1067,7 +1083,7 @@
    "original": "Fjord",
    "date": "2027-02-19",
    "poster": "/we14mjAU7DT8pKgO6nZrJHLYTow.jpg",
-   "pop": 25
+   "pop": 25.6
   },
   {
    "id": 1619315,
@@ -1075,7 +1091,7 @@
    "original": "メダリスト",
    "date": "2027-02-19",
    "poster": "/AgAzS5ICvdkqNatvInSbPm1YtHC.jpg",
-   "pop": 2.3
+   "pop": 2.5
   },
   {
    "id": 1677235,
@@ -1083,7 +1099,7 @@
    "original": "殺人の門",
    "date": "2027-02-19",
    "poster": "/reKfPJre09EH3ori1G7hmIK62cV.jpg",
-   "pop": 1.8
+   "pop": 1.6
   },
   {
    "id": 1788769,
@@ -1091,7 +1107,7 @@
    "original": "ガチャ-廻世界-",
    "date": "2027-02-19",
    "poster": "/7mK027tqpxMLoyzwaAVy8sy63vg.jpg",
-   "pop": 1.4
+   "pop": 1.1
   },
   {
    "id": 1880595,
@@ -1100,6 +1116,22 @@
    "date": "2027-02-19",
    "poster": "/eksyVqE22zAa7NPTr7oOJjIbXf.jpg",
    "pop": 0.3
+  },
+  {
+   "id": 1844992,
+   "title": "劇場版ウルトラマンテオ 逆襲のメネシアス",
+   "original": "劇場版ウルトラマンテオ 逆襲のメネシアス",
+   "date": "2027-02-23",
+   "poster": "/9u6K3vwc4a5JRKoGu6JiwqrdaiM.jpg",
+   "pop": 3.2
+  },
+  {
+   "id": 1886408,
+   "title": "劇場版ウルトラマンテオ 逆襲のメネシアス",
+   "original": "劇場版ウルトラマンテオ 逆襲のメネシアス",
+   "date": "2027-02-23",
+   "poster": "/2zaVazu8KaZNiX038WRdH5kRWNc.jpg",
+   "pop": 0.8
   }
  ]
 }
