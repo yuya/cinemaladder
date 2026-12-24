@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T01:23:37.834Z",
+ "updated": "2026-12-24T01:28:56.657Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1651.3494,
+   "pop": 1570.7845,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 400.5141,
+   "pop": 399.3686,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -87,7 +87,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 177.1305,
+   "pop": 192.8071,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -128,7 +128,7 @@
    "original": "The Cat in the Hat",
    "date": "2026-12-25",
    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 73.1062,
+   "pop": 80.1914,
    "info": {
     "id": 1117898,
     "title": "キャット・イン・ザ・ハット",
@@ -171,7 +171,7 @@
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 55.4184,
+   "pop": 67.62,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -211,7 +211,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 38.4439,
+   "pop": 37.2905,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -254,7 +254,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 30.7535,
+   "pop": 30.5334,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -291,7 +291,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 30.5863,
+   "pop": 30.421,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -329,7 +329,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 26.9047,
+   "pop": 28.3103,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -363,40 +363,40 @@
    }
   },
   {
-   "id": 1078446,
-   "title": "バイオレント・ナイト2",
-   "original": "Violent Night 2",
-   "date": "2026-12-11",
-   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 24.3994,
+   "id": 1368166,
+   "title": "ハウスメイド",
+   "original": "The Housemaid",
+   "date": "2026-11-27",
+   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+   "pop": 24.1876,
    "info": {
-    "id": 1078446,
-    "title": "バイオレント・ナイト2",
-    "original": "Violent Night 2",
-    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-    "date": "2026-12-02",
-    "jpDate": "2026-12-11",
-    "runtime": 110,
+    "id": 1368166,
+    "title": "ハウスメイド",
+    "original": "The Housemaid",
+    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
+    "date": "2025-12-18",
+    "jpDate": "2026-11-27",
+    "runtime": 131,
     "tagline": "",
-    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
+    "overview": "裕福なウィンチェスター家の住み込み家政婦として雇われたミリーは、理想の仕事に就いたと思っていたが、邸内にはどこか不穏な空気が漂っていた。妻のニーナから理不尽な要求を突きつけられ、生意気な娘のセシリアや寡黙な庭師のエンツォからも冷たい視線を向けられるなか、夫のアンドリューだけが彼女に優しく接してくれていた。やがて、ミリーが感じていた違和感はある秘密につながっていく。",
     "overviewLang": "ja",
     "genres": [
-     "アクション",
-     "コメディ"
+     "ミステリー",
+     "スリラー"
     ],
     "countries": [
      "US"
     ],
     "directors": [
-     "トミー・ウィルコラ"
+     "ポール・フェイグ"
     ],
     "cast": [
-     "デヴィッド・ハーバー",
-     "ジャレッド・ハリス",
-     "ダニエラ・メルキオール",
-     "クリステン・ベル",
-     "ジョー・パントリアーノ",
-     "マクスウェル・ジェイコブ・フリードマン"
+     "シドニー・スウィーニー",
+     "アマンダ・サイフリッド",
+     "ブランドン・スクレナー",
+     "Michele Morrone",
+     "Indiana Elle",
+     "サラ・クーパー"
     ]
    }
   }
