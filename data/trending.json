@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T01:20:06.171Z",
+ "updated": "2026-12-26T01:10:55.138Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1389.5947,
+   "pop": 1204.1995,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 372.0352,
+   "pop": 344.6319,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -87,7 +87,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 193.9487,
+   "pop": 192.263,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -128,7 +128,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 141.8471,
+   "pop": 179.4753,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -136,14 +136,14 @@
     "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
     "date": "2026-11-24",
     "jpDate": "2026-11-25",
-    "runtime": 141,
+    "runtime": 143,
     "tagline": "",
     "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
     "overviewLang": "ja",
     "genres": [
-     "スリラー",
      "コメディ",
-     "ドラマ"
+     "ドラマ",
+     "犯罪"
     ],
     "countries": [
      "US"
@@ -162,12 +162,52 @@
    }
   },
   {
+   "id": 1260649,
+   "title": "ジュマンジ／オープンワールド",
+   "original": "Jumanji: Open World",
+   "date": "2026-12-25",
+   "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+   "pop": 92.6767,
+   "info": {
+    "id": 1260649,
+    "title": "ジュマンジ／オープンワールド",
+    "original": "Jumanji: Open World",
+    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+    "date": "2026-12-23",
+    "jpDate": "2026-12-25",
+    "runtime": 121,
+    "tagline": "",
+    "overview": "雪が舞い落ちるクリスマスの町に、ゲーム「ジュマンジ」のキャラクターや動物たちが現実世界に現れる。ゲームと現実の境界が崩壊し、町は大混乱に陥る。スペンサーは家族と協力し、暴走するジュマンジを元の世界に戻す方法を探し、平和なクリスマスを取り戻そうと奮闘する。",
+    "overviewLang": "ja",
+    "genres": [
+     "アドベンチャー",
+     "コメディ",
+     "ファンタジー",
+     "アクション"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "ジェイク・カスダン"
+    ],
+    "cast": [
+     "ドウェイン・ジョンソン",
+     "ケヴィン・ハート",
+     "ジャック・ブラック",
+     "カレン・ギラン",
+     "アレックス・ウルフ",
+     "モーガン・ターナー"
+    ]
+   }
+  },
+  {
    "id": 1117898,
    "title": "キャット・イン・ザ・ハット",
    "original": "The Cat in the Hat",
    "date": "2026-12-25",
    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 81.2394,
+   "pop": 82.912,
    "info": {
     "id": 1117898,
     "title": "キャット・イン・ザ・ハット",
@@ -205,52 +245,12 @@
    }
   },
   {
-   "id": 1260649,
-   "title": "ジュマンジ／オープンワールド",
-   "original": "Jumanji: Open World",
-   "date": "2026-12-25",
-   "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 80.6963,
-   "info": {
-    "id": 1260649,
-    "title": "ジュマンジ／オープンワールド",
-    "original": "Jumanji: Open World",
-    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-    "date": "2026-12-23",
-    "jpDate": "2026-12-25",
-    "runtime": 121,
-    "tagline": "",
-    "overview": "雪が舞い落ちるクリスマスの町に、ゲーム「ジュマンジ」のキャラクターや動物たちが現実世界に現れる。ゲームと現実の境界が崩壊し、町は大混乱に陥る。スペンサーは家族と協力し、暴走するジュマンジを元の世界に戻す方法を探し、平和なクリスマスを取り戻そうと奮闘する。",
-    "overviewLang": "ja",
-    "genres": [
-     "アドベンチャー",
-     "コメディ",
-     "ファンタジー",
-     "アクション"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ジェイク・カスダン"
-    ],
-    "cast": [
-     "ドウェイン・ジョンソン",
-     "ケヴィン・ハート",
-     "ジャック・ブラック",
-     "カレン・ギラン",
-     "アレックス・ウルフ",
-     "モーガン・ターナー"
-    ]
-   }
-  },
-  {
    "id": 1538497,
    "title": "ビリーと魔法のはじまり",
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 36.9796,
+   "pop": 38.7877,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -293,7 +293,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 30.421,
+   "pop": 31.665,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -331,7 +331,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 29.5349,
+   "pop": 29.2229,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -363,40 +363,40 @@
    }
   },
   {
-   "id": 1368166,
-   "title": "ハウスメイド",
-   "original": "The Housemaid",
-   "date": "2026-11-27",
-   "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-   "pop": 25.1396,
+   "id": 1078446,
+   "title": "バイオレント・ナイト2",
+   "original": "Violent Night 2",
+   "date": "2026-12-11",
+   "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+   "pop": 25.1181,
    "info": {
-    "id": 1368166,
-    "title": "ハウスメイド",
-    "original": "The Housemaid",
-    "poster": "/1bhR7OMdCvBYiEmqvwesfcN5qKT.jpg",
-    "date": "2025-12-18",
-    "jpDate": "2026-11-27",
-    "runtime": 131,
+    "id": 1078446,
+    "title": "バイオレント・ナイト2",
+    "original": "Violent Night 2",
+    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
+    "date": "2026-12-02",
+    "jpDate": "2026-12-11",
+    "runtime": 110,
     "tagline": "",
-    "overview": "裕福なウィンチェスター家の住み込み家政婦として雇われたミリーは、理想の仕事に就いたと思っていたが、邸内にはどこか不穏な空気が漂っていた。妻のニーナから理不尽な要求を突きつけられ、生意気な娘のセシリアや寡黙な庭師のエンツォからも冷たい視線を向けられるなか、夫のアンドリューだけが彼女に優しく接してくれていた。やがて、ミリーが感じていた違和感はある秘密につながっていく。",
+    "overview": "クリスマスの本当の意味を見失ったサンタクロースが、魔法の力を失い、ただのおじさんとしてショッピングモールを支配するギャングに立ち向かう。",
     "overviewLang": "ja",
     "genres": [
-     "ミステリー",
-     "スリラー"
+     "アクション",
+     "コメディ"
     ],
     "countries": [
      "US"
     ],
     "directors": [
-     "ポール・フェイグ"
+     "トミー・ウィルコラ"
     ],
     "cast": [
-     "シドニー・スウィーニー",
-     "アマンダ・サイフリッド",
-     "ブランドン・スクレナー",
-     "Michele Morrone",
-     "Indiana Elle",
-     "サラ・クーパー"
+     "デヴィッド・ハーバー",
+     "ジャレッド・ハリス",
+     "ダニエラ・メルキオール",
+     "クリステン・ベル",
+     "ジョー・パントリアーノ",
+     "マクスウェル・ジェイコブ・フリードマン"
     ]
    }
   }
