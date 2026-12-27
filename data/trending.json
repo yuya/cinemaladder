@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:10:55.138Z",
+ "updated": "2026-12-27T00:47:02.148Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 1204.1995,
+   "pop": 1120.0965,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 344.6319,
+   "pop": 329.9397,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -82,12 +82,50 @@
    }
   },
   {
+   "id": 1457866,
+   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "date": "2026-11-25",
+   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+   "pop": 196.8853,
+   "info": {
+    "id": 1457866,
+    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+    "date": "2026-11-24",
+    "jpDate": "2026-11-25",
+    "runtime": 143,
+    "tagline": "",
+    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
+    "overviewLang": "ja",
+    "genres": [
+     "コメディ",
+     "犯罪"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "デヴィッド・フィンチャー"
+    ],
+    "cast": [
+     "ブラッド・ピット",
+     "エリザベス・デビッキ",
+     "スコット・カーン",
+     "ヤーヤ・アブドゥル＝マティーン2世",
+     "カーラ・グギノ",
+     "ピーター・ウェラー"
+    ]
+   }
+  },
+  {
    "id": 940009,
    "title": "レイ・ガン",
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 192.263,
+   "pop": 179.6299,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -123,51 +161,12 @@
    }
   },
   {
-   "id": 1457866,
-   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "date": "2026-11-25",
-   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 179.4753,
-   "info": {
-    "id": 1457866,
-    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-    "date": "2026-11-24",
-    "jpDate": "2026-11-25",
-    "runtime": 143,
-    "tagline": "",
-    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
-    "overviewLang": "ja",
-    "genres": [
-     "コメディ",
-     "ドラマ",
-     "犯罪"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "デヴィッド・フィンチャー"
-    ],
-    "cast": [
-     "ブラッド・ピット",
-     "エリザベス・デビッキ",
-     "スコット・カーン",
-     "ヤーヤ・アブドゥル＝マティーン2世",
-     "カーラ・グギノ",
-     "ピーター・ウェラー"
-    ]
-   }
-  },
-  {
    "id": 1260649,
    "title": "ジュマンジ／オープンワールド",
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 92.6767,
+   "pop": 131.7209,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -207,7 +206,7 @@
    "original": "The Cat in the Hat",
    "date": "2026-12-25",
    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 82.912,
+   "pop": 83.5104,
    "info": {
     "id": 1117898,
     "title": "キャット・イン・ザ・ハット",
@@ -250,7 +249,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 38.7877,
+   "pop": 40.3801,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -293,7 +292,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg",
-   "pop": 31.665,
+   "pop": 34.0723,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -331,7 +330,7 @@
    "original": "Other Mommy",
    "date": "2026-11-20",
    "poster": "/qs0kHXbRadmtDIH5EmIoiqV0rX1.jpg",
-   "pop": 29.2229,
+   "pop": 29.7703,
    "info": {
     "id": 1400837,
     "title": "アザー・マミー",
@@ -368,7 +367,7 @@
    "original": "Violent Night 2",
    "date": "2026-12-11",
    "poster": "/bew9Mt8o1jgijcG5TptQOWMfz0g.jpg",
-   "pop": 25.1181,
+   "pop": 26.6387,
    "info": {
     "id": 1078446,
     "title": "バイオレント・ナイト2",
