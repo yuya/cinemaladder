@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "tags": {
     "1381071": {
       "tag": "ゴジラマイナスゼロ",
@@ -528,6 +528,42 @@
       "title": "ハッピーリスト",
       "source": "公式YouTube概要欄（先頭タグ。公式Instagram @happylist_movie の投稿本文は取得できず）",
       "checked": "2026-12-21"
+    },
+    "656908": {
+      "tag": "ラーマーヤナ伝説誕生",
+      "title": "ラーマーヤナ　伝説誕生",
+      "source": "公式X @SonyPicsEiga（公式Instagram @sonypicseiga の投稿は確認できず）",
+      "checked": "2026-12-28"
+    },
+    "1102883": {
+      "tag": "マザーメアリーは二度生まれる",
+      "title": "マザー・メアリーは二度生まれる",
+      "source": "配給プレスリリース（PR TIMES配信、公式X・Instagram @mothermary_jp 案内と併記。公式表記は「マザー・メアリーは二度生まれる」だが、Instagramのハッシュタグでは「・」が使えないため除去）",
+      "checked": "2026-12-28"
+    },
+    "1287141": {
+      "tag": "ピリオン",
+      "title": "ピリオン",
+      "source": "公式X @pillion_jp（公式Instagramは確認できず）",
+      "checked": "2026-12-28"
+    },
+    "1294380": {
+      "tag": "恋なな",
+      "title": "恋のあと、午前7時の朝食会",
+      "source": "配給プレスリリース転載記事（公式X・Instagram・TikTok @koinana_jp 案内と併記）。配給公式YouTube概要欄でも #恋なな",
+      "checked": "2026-12-28"
+    },
+    "1825680": {
+      "tag": "キミノオト",
+      "title": "キミノオト",
+      "source": "配給NAKACHIKA PICTURES公式YouTube（公式Instagram @kiminooto_movie の投稿本文は取得できず）",
+      "checked": "2026-12-28"
+    },
+    "1740088": {
+      "tag": "九条の大罪",
+      "title": "映画 九条の大罪",
+      "source": "公式X @sinsofkujo_mov（公式Instagram @sinsofkujo_movie の投稿本文は取得できず）",
+      "checked": "2026-12-28"
     }
   }
 }
