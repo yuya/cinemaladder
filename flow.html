@@ -59,9 +59,11 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #fd form{display:flex;gap:8px}#fd input{flex:1;height:50px;border:0;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px;font-size:16px;-webkit-user-select:text;user-select:text}
 #res{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;align-content:start}
 #res button{text-align:left;font-size:13px;line-height:1.3}#res img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#33333d;display:block;margin-bottom:4px}
-#yr{position:relative;z-index:3;width:min(100%,600px);margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);padding:0 10px}
-#yr button{height:36px;font:900 13px/1 var(--en);color:#fff;opacity:.6;position:relative}#yr button[aria-current=true]{opacity:1;font-size:19px}
-@media(max-height:640px){.ti{min-height:46px}#tt{-webkit-line-clamp:1;font-size:16px}}
+/* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
+#yr{position:relative;z-index:3;width:min(100%,680px);height:78px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
+#yr canvas{display:block;width:100%;height:100%}
+#wk{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--cream);color:var(--ink);padding:7px 12px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 #0003}
+@media(max-height:640px){#yr{height:58px}.ti{min-height:46px}#tt{-webkit-line-clamp:1;font-size:16px}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -70,7 +72,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <div id="mo" aria-hidden="true"></div>
   <div id="cf"></div>
   <div class="ti" aria-live="polite"><p id="tt"></p><p id="dt"></p></div>
-  <nav id="yr" aria-label="公開月"></nav>
+  <div id="yr" role="slider" tabindex="0" aria-label="公開された週" aria-valuemin="1"><canvas></canvas><div id="wk" hidden></div></div>
 </div>
 <div id="film" aria-label="選んだ作品"></div>
 <div id="dk">
@@ -116,9 +118,8 @@ let ready=false;
 function label(dir){const m=list[cur];if(!m)return;$("#tt").textContent=m.title;
   $("#dt").textContent=mode==="rank"?"":m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
   if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
-  const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();
-    [...$("#yr").children].forEach((x,i)=>x.setAttribute("aria-current",i+1===v))}
-  $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film()}
+  const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
+  $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks()}
 function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"外す":"選ぶ";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
@@ -128,7 +129,7 @@ function loop(t){const dt=Math.min(.04,(t-last)/1e3||.016);last=t;let on=held>=0
   else if(drag)vel*=.9;
   carry();$("#rl").style.transform=`rotate(${rot}deg)`;draw();raf=on?requestAnimationFrame(loop):0}
 const run=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
-function to(l,k=7){l=clamp(Math.round(l),0,max());if(RM){rot+=(l-pos)*STEP;pos=l;coast=null}else coast={a:pos,l,k,t:0};run()}
+function to(l,k=7){l=clamp(Math.round(l),0,max());if(Math.abs(l-pos)>24)pos=l-Math.sign(l-pos)*18;if(RM){rot+=(l-pos)*STEP;pos=l;coast=null}else coast={a:pos,l,k,t:0};run()}
 function fling(v){const l=clamp(Math.round(pos+v/3),0,max()),d=l-pos;coast={a:pos,l,k:Math.abs(d)<.5?10:clamp(Math.abs(v/d),2.2,9),t:0};run()}
 const edge=p=>p<0?p*.35:p>max()?max()+(p-max())*.35:p;
 /* リール：指の角度にぴったり付いてくる。速く回すほど遠くへ送る */
@@ -150,7 +151,7 @@ function say(t){const s=$("#say");s.textContent=t;s.getAnimations().forEach(a=>a
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick.map(({id,title,date,poster})=>({id,title,date,poster}))))}catch{}};
 const front=()=>pool.find(o=>o.k&&+o.e.dataset.i===cur)?.e;
 function film(){const f=$("#film");if(!f.children.length)f.innerHTML=Array.from({length:MAX},(_,i)=>`<button data-n="${i}"></button>`).join("");[...f.children].forEach((b,i)=>{const m=pick[i];b.className=(m?"f":"")+(m&&list[cur]?.id===m.id?" cur":"");b.style.backgroundImage=m?`url("${src(m)}")`:"";b.textContent=i+1;b.disabled=!m;b.setAttribute("aria-label",m?`${i+1} ${m.title}`:`${i+1} 空き`)});
-  const n=$("#next");n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX)}
+  const n=$("#next");weeks();n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX)}
 $("#film").onclick=e=>{const b=e.target.closest("button");if(!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
 function press(){if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(mode==="rank")return grab();const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
   if(at>=0){pick.splice(at,1);save();tone(300,140,.16,.16);draw();okLabel();film();return say("外しました")}
@@ -169,8 +170,29 @@ function carry(){if(held<0)return;const n=clamp(Math.round(pos),0,max());if(n===
 function go(m){mode=m;held=-1;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);$("#back").hidden=m==="pick";$("#yr").style.visibility=m==="pick"?"":"hidden";$("#mo").replaceChildren();if(m==="rank"){list=[...pick];pos=max();say("つかんで、回して、置く");ready=true;draw();to(0,3.4)}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw()}$("#wh").setAttribute("aria-valuemax",list.length);run()}
 $("#next").onclick=()=>{if(mode==="pick")return go("rank");save();rot+=1080;$("#rl").style.transition="transform .7s cubic-bezier(.5,0,.8,.4)";$("#rl").style.transform=`rotate(${rot}deg)`;tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
 $("#back").onclick=()=>go("pick");
-$("#yr").innerHTML=Array.from({length:12},(_,i)=>`<button aria-label="${i+1}月へ">${i+1}</button>`).join("");
-$("#yr").onclick=e=>{const i=[...$("#yr").children].indexOf(e.target.closest("button"));if(i<0)return;const p=`2026-${String(i+1).padStart(2,"0")}`,n=all.findIndex(m=>m.date.startsWith(p));if(n>=0)to(n,3.6)};
+/* ===== 週のバー：なぞるとその週でいちばん話題の作品へ。選んだ作品の点には灯りがともる ===== */
+const yr=$("#yr"),cv=$("#yr canvas"),DAY=864e5,Y0=Date.UTC(2026,0,1),OFF=(new Date(Y0).getUTCDay()+2)%7,NW=Math.floor((364+OFF)/7)+1;
+const wkOf=m=>m.date?.startsWith("2026")?Math.floor(((Date.parse(m.date)-Y0)/DAY+OFF)/7):-1,wkDay=w=>new Date(Math.max(Y0,Y0+(w*7-OFF)*DAY));
+let W=[],WN=0;
+function group(){W=Array.from({length:NW},()=>[]);all.forEach((m,i)=>W[wkOf(m)]?.push(i));WN=all.length}
+function weeks(){if(mode!=="pick"||!all.length)return;if(WN!==all.length)group();
+  const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(3,devicePixelRatio||1),x=cv.getContext("2d");if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
+  x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);const cw=w/NW,base=h-20,ph=Math.min(cw,6.4),rows=Math.floor((base-6)/ph),per=Math.max(1,Math.ceil(Math.max(...W.map(a=>a.length))/rows)),now=wkOf(all[cur]||{});
+  const dot=(cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
+  if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();x.roundRect(now*cw-1,0,cw+2,base+2,3);x.fill()}
+  const top=[];W.forEach((a,k)=>{const cx=(k+.5)*cw;for(let j=0;j*per<a.length;j++){const g=a.slice(j*per,j*per+per),cy=base-ph*(j+.5);dot(cx,cy,ph*.31,k===now?"#fff":"#ffffff80");if(g.some(i=>isIn(all[i])))top.push([cx,cy,ph*.55,"#ffd23f"]);if(g.includes(cur))top.push([cx,cy,ph*.75,"#ffffff55"],[cx,cy,ph*.46,g.some(i=>isIn(all[i]))?"#ffd23f":"#fff"])}});
+  top.forEach(d=>dot(...d));
+  x.font='900 12px Urbanist,sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
+  for(let i=1;i<=12;i++){const mid=(Date.UTC(2026,i-1,15)-Y0)/DAY;x.fillStyle=i===mo?"#fff":"#ffffffa6";x.fillText(i,((mid+OFF)/7)*cw,h-4)}
+  yr.setAttribute("aria-valuemax",NW);yr.setAttribute("aria-valuenow",now+1);if(now>=0)yr.setAttribute("aria-valuetext",wkText(now))}
+const wkText=w=>{const d=wkDay(w);return`${d.getUTCMonth()+1}月${d.getUTCDate()}日からの週・${W[w].length}本`};
+function toWeek(w,k){const a=W[w];if(!a?.length)return;to(a.reduce((b,i)=>(all[i].s||0)>(all[b].s||0)?i:b,a[0]),k)}
+let ws=-1;
+const scrub=e=>{const b=cv.getBoundingClientRect(),want=clamp(Math.floor((e.clientX-b.left)/b.width*NW),0,NW-1);let w=-1;for(let i=0;i<NW;i++)if(W[i].length&&(w<0||Math.abs(i-want)<Math.abs(w-want)))w=i;
+  if(w<0||w===ws)return;ws=w;toWeek(w,13);buzz(6);const t=$("#wk"),p=yr.getBoundingClientRect();t.textContent=wkText(w);t.hidden=false;t.style.left=clamp(b.left-p.left+(w+.5)/NW*b.width-t.offsetWidth/2,8,p.width-t.offsetWidth-8)+"px"};
+yr.onpointerdown=e=>{if(e.button||mode!=="pick")return;yr.setPointerCapture(e.pointerId);ws=-1;yr.on=true;scrub(e)};
+yr.onpointermove=e=>{if(yr.on)scrub(e)};yr.onpointerup=yr.onpointercancel=()=>{yr.on=false;$("#wk").hidden=true};
+yr.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!s)return;e.preventDefault();e.stopPropagation();let w=wkOf(all[cur])+s;while(W[w]&&!W[w].length)w+=s;toWeek(w,9)};
 /* ===== さがす：一覧にない作品も足せる ===== */
 const norm=s=>(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s\p{P}\p{S}]/gu,"");let found=[],sq=0,qt;
 const shut=()=>{$("#fd").hidden=true;$("#find").focus()};
@@ -182,6 +204,6 @@ $("#res").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const m=
 (async()=>{all=await fetch("/data/year-2026.json").then(r=>r.json());try{pick=(JSON.parse(localStorage.getItem(KEY))||[]).slice(0,MAX)}catch{}
   for(const p of pick)if(!all.some(m=>m.id===p.id)){const i=all.findIndex(m=>m.date>(p.date||""));all.splice(i<0?all.length:i,0,p)}
   list=all;wh.setAttribute("aria-valuemin",1);wh.setAttribute("aria-valuemax",list.length);pos=RM?0:Math.min(26,max());draw();ready=true;to(0,1.9);say("回して、押して、選ぶ")})();
-addEventListener("resize",draw);
+addEventListener("resize",()=>{draw();weeks()});document.fonts?.ready.then(()=>weeks());
 </script>
 </html>

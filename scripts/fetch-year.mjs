@@ -74,7 +74,7 @@ const out = items;
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });
-await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify(m)).join(",\n") + "\n]\n");
+await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify({ ...m, s: Math.round(score * 10) / 10 })).join(",\n") + "\n]\n");
 const per = {};
 for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
 console.log(`${YEAR}年：${out.length}本`, per);
