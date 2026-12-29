@@ -352,7 +352,7 @@ fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").oute
 (async () => {
   await load();
   const ids = [...new Set((P.get("f") || "").split("-").filter((s) => /^\d{1,9}$/.test(s)).map(Number))].slice(0, MAX);
-  if (!ids.length) { restore(); draw(); return show("edit"); }
+  if (!ids.length) { restore(); draw(); show("edit"); if (location.hash === "#make" && list.length >= 3) { history.replaceState(null, "", "/best"); $("#make").click(); } return; } // #make：flow.html（リールで選ぶ画面）から来たとき
   if (P.get("embed")) document.documentElement.classList.add("embed");
   const v = (await Promise.all(ids.map(film))).filter(Boolean);
   document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = "/best?y=" + y;

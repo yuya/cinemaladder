@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2026年の映画をまわす - Cinemaladder（モック）</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Sans+JP:wght@400;700&family=Urbanist:wght@800;900&display=swap">
+<!-- 動くモック。リールを回して作品を流し、真ん中を押して選ぶ。順位決めも同じ操作（つかむ→回す→置く） -->
+<style>
+:root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"IBM Plex Sans JP","Hiragino Sans",sans-serif;--en:"Urbanist",var(--jp);--big:"Dela Gothic One","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:var(--pink);color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* 上：作品の色に染まる舞台 */
+#st{flex:1;position:relative;overflow:hidden;color:#fff;background:#3a2030;transition:background-color .5s;padding-top:var(--sat);display:flex;flex-direction:column}
+#st::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 1.2px,#0002 1.4px) 0 0/5px 5px,linear-gradient(#0000 55%,#0007);pointer-events:none}
+.hd{position:relative;z-index:3;display:flex;align-items:center;padding:4px 8px 0 150px}
+.logo{flex:1;text-align:right;padding-right:6px;font:900 15px/44px var(--en);color:#fff;text-decoration:none}
+.ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
+#mo{position:absolute;z-index:3;left:14px;width:170px;top:calc(var(--sat) + 4px);height:74px;overflow:hidden;font:400 66px/74px var(--big);letter-spacing:-.05em;color:#fff;pointer-events:none}
+#mo span{position:absolute;inset:0;white-space:nowrap}#mo small{font-size:.42em;letter-spacing:0;margin-left:.12em}
+#cf{flex:1;position:relative;z-index:2;perspective:820px;touch-action:none;cursor:grab}
+.c{position:absolute;left:50%;top:50%;height:min(82%,100vw);aspect-ratio:2/3;transform-style:preserve-3d;will-change:transform;-webkit-box-reflect:below 3px linear-gradient(#0000 78%,#0006)}
+.c>div{position:absolute;inset:0;border-radius:5px;overflow:hidden;background:#2a2a32;box-shadow:0 0 0 1px #fff3,0 10px 26px #0006;display:grid;place-items:center;padding:8px;text-align:center;font-weight:700;font-size:13px}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;right:-9%;top:-5%;width:44%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px double var(--cream);background:#d3163a;color:var(--cream);font:400 min(5.5vw,20px)/1.1 var(--big);transform:rotate(-14deg);opacity:0;pointer-events:none}
+.c.in .seal{opacity:1}
+.ti{position:relative;z-index:3;min-height:62px;padding:0 20px 4px;text-align:center}
+#tt{margin:0;font:700 18px/1.3 var(--jp);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+#dt{margin:2px 0 0;font-size:13px;opacity:.85}
+/* フィルム：選んだ10本 */
+#film{position:relative;z-index:4;background:#17171c;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background-image:radial-gradient(circle,#0000 0,#0000 0),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:auto,100% 4px,100% 4px;background-position:0 0,3px 3px,3px calc(100% - 3px);background-repeat:no-repeat}
+#film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:900 14px/1 var(--en);position:relative;overflow:hidden}
+#film button.f{color:#0000}#film button.cur{box-shadow:0 0 0 3px var(--pink)}
+#film.done{overflow:clip}#film.done::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#ffd27acc 48%,#fff 52%,#0000 70%);animation:leak 1.1s ease-out both;pointer-events:none}
+@keyframes leak{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* 下：リール */
+#dk{flex:none;position:relative;display:grid;place-items:center;padding:14px 0 calc(14px + var(--sab));background:var(--pink)}
+#wh{position:relative;width:min(52vw,29vh,300px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;background:#fff;box-shadow:0 7px 0 #b43c56,0 14px 24px #7a1f3466}
+#wh:active{cursor:grabbing}
+#rl{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#ok{position:absolute;inset:33%;border-radius:50%;background:var(--ink);color:#fff;font:700 18px/1.1 var(--jp);box-shadow:0 5px 0 #000,0 0 0 6px #fff;transition:transform .09s,box-shadow .09s,background .2s;z-index:2}
+#ok:active,#ok.dn{transform:translateY(4px);box-shadow:0 1px 0 #000,0 0 0 6px #fff}
+#ok.off{background:#6d6d79}#ok.grab{background:#d3163a}
+.sd{position:absolute;bottom:calc(18px + var(--sab));min-width:64px;min-height:52px;padding:0 12px;border-radius:16px;background:#fff;font-weight:700;font-size:14px;line-height:1.2;box-shadow:0 5px 0 #b43c56;transition:transform .09s,box-shadow .09s}
+.sd:active{transform:translateY(4px);box-shadow:0 1px 0 #b43c56}.sd:disabled{opacity:.45;cursor:default}
+#next{right:14px}#back{left:14px}
+#next.go{background:var(--ink);color:#fff;box-shadow:0 5px 0 #000;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{rotate:0deg}78%{rotate:-4deg}86%{rotate:4deg}}
+#ms{position:absolute;left:0;right:0;top:-2px;z-index:3;display:none}
+/* ひとこと・さがす */
+#say{position:absolute;z-index:6;left:50%;top:-20px;translate:-50% 0;background:var(--cream);color:var(--ink);padding:9px 16px;border-radius:20px;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 #0003;pointer-events:none;opacity:0}
+#fd{position:fixed;inset:0;z-index:20;background:#17171cf5;color:#fff;padding:calc(12px + var(--sat)) 16px 16px;display:flex;flex-direction:column;gap:12px}
+#fd form{display:flex;gap:8px}#fd input{flex:1;height:50px;border:0;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px;font-size:16px;-webkit-user-select:text;user-select:text}
+#res{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;align-content:start}
+#res button{text-align:left;font-size:13px;line-height:1.3}#res img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#33333d;display:block;margin-bottom:4px}
+#yr{position:relative;z-index:3;width:min(100%,600px);margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);padding:0 10px}
+#yr button{height:36px;font:900 13px/1 var(--en);color:#fff;opacity:.6;position:relative}#yr button[aria-current=true]{opacity:1;font-size:19px}
+@media(max-height:640px){.ti{min-height:46px}#tt{-webkit-line-clamp:1;font-size:16px}}
+@media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div id="st">
+  <div class="hd"><a class="logo" href="/">Cinemaladder</a><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+  <div id="mo" aria-hidden="true"></div>
+  <div id="cf"></div>
+  <div class="ti" aria-live="polite"><p id="tt"></p><p id="dt"></p></div>
+  <nav id="yr" aria-label="公開月"></nav>
+</div>
+<div id="film" aria-label="選んだ作品"></div>
+<div id="dk">
+  <div id="say" role="status"></div>
+  <button class="sd" id="back" hidden>選びなおす</button>
+  <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選ぶ"><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><button id="ok"></button></div>
+  <button class="sd" id="next"></button>
+</div>
+<div id="fd" hidden><form><input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search"><button type="button" class="ic" id="fx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="res"></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,KEY="cl_best_2026",STEP=24,MAX=10;
+const wa=(el,kf,o)=>RM?null:el.animate(kf,{easing:"cubic-bezier(.3,1.5,.5,1)",...o});
+let all=[],list=[],pick=[],pos=0,vel=0,mode="pick",held=-1,cur=-1,month=0;
+/* ===== 音：回すとカチカチ、選ぶとドン。端末の消音に従う ===== */
+let ac=null,sound=true;
+const wake=()=>{if(sound){try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=="running")ac.resume()}catch{sound=false}}};
+const env=(n,d,g,f=0)=>{const v=ac.createGain(),t=ac.currentTime;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(v).connect(ac.destination);n.start(t);n.stop(t+d)};
+const tone=(a,b,d,g,type="triangle",late=0)=>{if(!sound||!ac)return;if(late)return setTimeout(()=>tone(a,b,d,g,type),late);const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(a,ac.currentTime);o.frequency.exponentialRampToValueAtTime(b,ac.currentTime+d);env(o,d,g)};
+const click=s=>tone(1900+s*500,700,.018,.09,"square");
+const buzz=v=>{try{navigator.vibrate?.(v)}catch{}};
+$("#snd").onclick=e=>{sound=!sound;e.currentTarget.setAttribute("aria-pressed",sound);wake();tone(520,780,.12,.12)};
+addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
+/* ===== リールの絵：穴と目盛りがあるので、回っているのが見える ===== */
+$("#rl").innerHTML='<circle r="98" fill="#fff"/><circle r="98" fill="none" stroke="#f3c3cd" stroke-width="3"/>'+[0,1,2,3,4].map(i=>`<g transform="rotate(${i*72})"><circle cy="-66" r="20" fill="#e8607a"/><path d="M-20 -66a20 20 0 0 1 40 0a22 22 0 0 0-40 0" fill="#b43c56"/></g>`).join("")+Array.from({length:30},(_,i)=>`<path d="M0-97v7" stroke="#17171c" stroke-width="${i%5?1.5:3}" transform="rotate(${i*12})"/>`).join("");
+/* ===== カバーフロー：見えている11枚だけを使い回す ===== */
+const pool=Array.from({length:11},()=>{const e=document.createElement("div");e.className="c";$("#cf").append(e);return{e,k:null}});
+const src=m=>m.poster?"/og"+m.poster:"",isIn=m=>pick.some(p=>p.id===m.id);
+const color=new Map();
+function tint(m,img){if(color.has(m.id))return;try{const c=document.createElement("canvas");c.width=10;c.height=15;const x=c.getContext("2d");x.drawImage(img,0,0,10,15);const d=x.getImageData(0,0,10,15).data,b=new Float32Array(12),hs=new Float32Array(12);
+  for(let i=0;i<d.length;i+=4){const[r,g,l]=[d[i]/255,d[i+1]/255,d[i+2]/255],M=Math.max(r,g,l),n=Math.min(r,g,l),s=M-n;if(s<.08)continue;let h=M===r?(g-l)/s%6:M===g?(l-r)/s+2:(r-g)/s+4;h=(h*60+360)%360;const k=h/30|0;b[k]+=s*s;hs[k]+=h*s*s}
+  const k=b.indexOf(Math.max(...b));color.set(m.id,b[k]>.05?`hsl(${hs[k]/b[k]} 58% 30%)`:"#34343f")}catch{color.set(m.id,"#34343f")}if(list[Math.round(pos)]?.id===m.id)$("#st").style.backgroundColor=color.get(m.id)}
+let shown=0;
+const detent=p=>{if(!drag)return p;const n=Math.round(p),f=p-n;return n+Math.sign(f)*Math.pow(Math.abs(f)*2,1.7)/2};   // 指で回している間は、1本ごとに引っかかる
+function draw(){shown=detent(pos);const n=Math.round(shown),w=pool[0].e.offsetWidth||200,g=Math.min(w*.76,innerWidth*.38),sp=clamp(Math.abs(vel)/30,0,1);
+  for(let j=0;j<11;j++){const i=n-5+j,o=pool[((i%11)+11)%11],m=list[i];if(!m){o.e.style.display="none";o.k=null;continue}
+    const key=m.id+":"+isIn(m);if(o.k!==key){const same=o.k?.split(":")[0]===String(m.id);if(!same){o.e.innerHTML=`<div>${esc(m.title)}<img src="${src(m)}" alt="" draggable="false"></div><span class="seal">入選</span>`;const im=o.e.querySelector("img");im.onload=()=>tint(m,im);im.onerror=()=>im.remove();if(im.complete&&im.naturalWidth)tint(m,im)}o.e.classList.toggle("in",mode==="pick"&&isIn(m));o.e.dataset.i=i;o.k=key}o.e.dataset.i=i;
+    const d=i-shown,a=Math.min(Math.abs(d),1),s=Math.sign(d),up=held>=0&&i===held;
+    o.e.style.display="";o.e.style.zIndex=100-Math.round(Math.abs(d)*10)+(up?50:0);
+    o.e.style.transform=`translate(-50%,-50%) translate3d(${s*(a*g+Math.max(Math.abs(d)-1,0)*w*((innerWidth>700?.46:.3)+sp*.12))}px,${up?-16:0}px,${-a*130+(up?70:0)}px) rotateY(${-s*a*(56+sp*10)}deg) rotateZ(${up?Math.sin(performance.now()/90)*1.6:0}deg)`}
+  if(n!==cur){const dir=n>cur?1:-1;cur=n;if(ready){click(clamp(Math.abs(vel)/20,0,1));buzz(4)}label(dir)}}
+let ready=false;
+function label(dir){const m=list[cur];if(!m)return;$("#tt").textContent=m.title;
+  $("#dt").textContent=mode==="rank"?"":m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
+  if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
+  const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();
+    [...$("#yr").children].forEach((x,i)=>x.setAttribute("aria-current",i+1===v))}
+  $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film()}
+function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"外す":"選ぶ";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
+/* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
+let drag=null,coast=null,raf=0,last=0,rot=0;
+const max=()=>list.length-1;
+function loop(t){const dt=Math.min(.04,(t-last)/1e3||.016);last=t;let on=held>=0||!!drag;
+  if(coast){coast.t+=dt;const e=coast.l-(coast.l-coast.a)*Math.exp(-coast.k*coast.t),dp=e-pos;vel=dp/dt;rot+=dp*STEP;pos=e;if(Math.abs(coast.l-pos)<.002){pos=coast.l;coast=null;vel=0}on=true}
+  else if(drag)vel*=.9;
+  carry();$("#rl").style.transform=`rotate(${rot}deg)`;draw();raf=on?requestAnimationFrame(loop):0}
+const run=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+function to(l,k=7){l=clamp(Math.round(l),0,max());if(RM){rot+=(l-pos)*STEP;pos=l;coast=null}else coast={a:pos,l,k,t:0};run()}
+function fling(v){const l=clamp(Math.round(pos+v/3),0,max()),d=l-pos;coast={a:pos,l,k:Math.abs(d)<.5?10:clamp(Math.abs(v/d),2.2,9),t:0};run()}
+const edge=p=>p<0?p*.35:p>max()?max()+(p-max())*.35:p;
+/* リール：指の角度にぴったり付いてくる。速く回すほど遠くへ送る */
+const wh=$("#wh");
+wh.onpointerdown=e=>{if(e.target.id==="ok"||e.button)return;wh.setPointerCapture(e.pointerId);const b=wh.getBoundingClientRect();drag={cx:b.left+b.width/2,cy:b.top+b.height/2,t:e.timeStamp,p:pos,v:0};drag.a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);coast=null;run()};
+wh.onpointermove=e=>{if(!drag||drag.a==null)return;const a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);let d=(a-drag.a)*180/Math.PI;d=((d+540)%360)-180;const dt=Math.max(4,e.timeStamp-drag.t)/1e3;drag.a=a;drag.t=e.timeStamp;rot+=d;const s=Math.abs(d/dt),go=d/STEP*(mode==="pick"?1+clamp((s-300)/700,0,1.4):.7);drag.p+=go;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
+const end=e=>{if(!drag)return;const v=e.timeStamp-drag.t>90?0:drag.v;drag=null;held>=0?to(pos,12):fling(v)};
+wh.onpointerup=wh.onpointercancel=end;
+/* カバーを直接はらう・横のカバーを押す・真ん中を2回押すと選ぶ */
+const cf=$("#cf");let tap=0;
+cf.onpointerdown=e=>{if(e.button)return;cf.setPointerCapture(e.pointerId);drag={x:e.clientX,x0:e.clientX,p:pos,v:0,t:e.timeStamp};coast=null;run()};
+cf.onpointermove=e=>{if(!drag||drag.x==null)return;const dx=e.clientX-drag.x,dt=Math.max(4,e.timeStamp-drag.t)/1e3,go=-dx/(pool[0].e.offsetWidth*.5);drag.x=e.clientX;drag.t=e.timeStamp;drag.p+=go;rot+=go*STEP;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
+cf.onpointercancel=end;cf.onpointerup=e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)<6){drag=null;const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest?.(".c"))?.closest(".c"),i=el?+el.dataset.i:cur;if(i===cur){if(e.timeStamp-tap<340){tap=0;press()}else tap=e.timeStamp;to(cur)}else to(i);return}end(e)};
+addEventListener("wheel",e=>{if(!$("#fd").hidden)return;coast=null;const g=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/130;pos=clamp(pos+g,0,max());rot+=g*STEP;vel=g*20;run();clearTimeout(wh.t);wh.t=setTimeout(()=>to(pos,10),110)},{passive:true});
+addEventListener("keydown",e=>{if(!$("#fd").hidden){if(e.key==="Escape")shut();return}const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();to((coast?coast.l:cur)+s,12)}else if((e.key==="Enter"||e.key===" ")&&(e.target===wh||e.target===document.body)){e.preventDefault();press()}});
+/* ===== 選ぶ ===== */
+const SCALE=[0,2,4,7,9,12,14,16,19,24],WORD=["1本目、これか","いい並び","3本。もう作れます","これは外せない","折り返し","あと4本","あと3本","迷いどころ","あと1本","10本そろった"];
+function say(t){const s=$("#say");s.textContent=t;s.getAnimations().forEach(a=>a.cancel());s.style.opacity=RM?1:0;if(RM)return void setTimeout(()=>s.style.opacity=0,1500);s.animate([{opacity:0,transform:"translateY(16px) scale(.7)"},{opacity:1,transform:"none",offset:.16,easing:"linear"},{opacity:1,transform:"none",offset:.82},{opacity:0,transform:"translateY(-8px)"}],{duration:1700,easing:"cubic-bezier(.3,1.6,.5,1)"})}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick.map(({id,title,date,poster})=>({id,title,date,poster}))))}catch{}};
+const front=()=>pool.find(o=>o.k&&+o.e.dataset.i===cur)?.e;
+function film(){const f=$("#film");if(!f.children.length)f.innerHTML=Array.from({length:MAX},(_,i)=>`<button data-n="${i}"></button>`).join("");[...f.children].forEach((b,i)=>{const m=pick[i];b.className=(m?"f":"")+(m&&list[cur]?.id===m.id?" cur":"");b.style.backgroundImage=m?`url("${src(m)}")`:"";b.textContent=i+1;b.disabled=!m;b.setAttribute("aria-label",m?`${i+1} ${m.title}`:`${i+1} 空き`)});
+  const n=$("#next");n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX)}
+$("#film").onclick=e=>{const b=e.target.closest("button");if(!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
+function press(){if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(mode==="rank")return grab();const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
+  if(at>=0){pick.splice(at,1);save();tone(300,140,.16,.16);draw();okLabel();film();return say("外しました")}
+  if(pick.length>=MAX){el&&wa(el.firstChild,[0,-10,10,-6,6,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320,easing:"linear"});tone(160,120,.14,.18,"square");return say("10本そろっています")}
+  pick.push(m);save();to(cur,12);draw();okLabel();
+  const n=pick.length-1,f=262*2**(SCALE[n]/12);tone(130,55,.16,.5,"sine");tone(f,f,.22,.16,"triangle",70);tone(f*1.5,f*1.5,.3,.1,"triangle",150);buzz([18,30,10]);
+  if(el){wa(el.querySelector(".seal"),[{transform:"rotate(20deg) scale(3.2)",opacity:0},{transform:"rotate(-14deg) scale(.9)",opacity:1,offset:.55},{transform:"rotate(-14deg) scale(1)",opacity:1}],{duration:300,easing:"ease-in"});wa(el.firstChild,[{transform:"none"},{transform:"scale(.93) rotate(-2deg)",offset:.5},{transform:"none"}],{duration:380})}
+  fly(m,el,n);say(WORD[n])}
+function fly(m,el,n){const b=$("#film").children[n],done=()=>{film();if(!RM){wa(b,[{transform:"scale(1.5)",zIndex:2},{transform:"none"}],{duration:360})}if(pick.length===MAX){const F=$("#film");F.classList.remove("done");void F.offsetWidth;F.classList.add("done");setTimeout(()=>F.classList.remove("done"),1300);SCALE.slice(0,6).forEach((s,i)=>tone(392*2**(s/12),392*2**(s/12),.25,.12,"triangle",i*80))}};if(!b||!el||RM)return done();
+  const r=el.getBoundingClientRect(),t=b.getBoundingClientRect(),i=new Image();i.src=src(m);i.alt="";Object.assign(i.style,{position:"fixed",zIndex:15,left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",objectFit:"cover",borderRadius:"5px",pointerEvents:"none",transformOrigin:"0 0"});document.body.append(i);const s=t.width/r.width,x=t.left-r.left,y=t.top-r.top;
+  i.animate([{transform:"none",opacity:0},{transform:"none",opacity:1,offset:.25,easing:"cubic-bezier(.4,0,.2,1)"},{transform:`translate(${x*.45}px,${y*.35-60}px) scale(${(1+s)/2}) rotate(-8deg)`,offset:.6,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:`translate(${x}px,${y}px) scale(${s})`}],{duration:620,delay:120}).onfinish=()=>{i.remove();done()}}
+$("#ok").onclick=press;
+/* ===== 順位決め：つかんで、回して、置く ===== */
+function grab(){if(held<0){held=cur;tone(300,520,.12,.2);buzz(15);say("回すと順位が動きます")}else{pos=held;coast=null;held=-1;tone(150,60,.16,.45,"sine");tone(660,660,.14,.1,"triangle",60);buzz([20]);const el=front();el&&wa(el.firstChild,[{transform:"scale(1.06)"},{transform:"scale(.95)",offset:.5},{transform:"none"}],{duration:300});say(`${cur+1}位`)}okLabel();film();run()}
+function carry(){if(held<0)return;const n=clamp(Math.round(pos),0,max());if(n===held)return;const m=list.splice(held,1)[0];list.splice(n,0,m);held=n;pick=[...list];save();pool.forEach(o=>o.k=null);cur=n;month=0;click(.5);buzz(6);label(1)}
+function go(m){mode=m;held=-1;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);$("#back").hidden=m==="pick";$("#yr").style.visibility=m==="pick"?"":"hidden";$("#mo").replaceChildren();if(m==="rank"){list=[...pick];pos=max();say("つかんで、回して、置く");ready=true;draw();to(0,3.4)}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw()}$("#wh").setAttribute("aria-valuemax",list.length);run()}
+$("#next").onclick=()=>{if(mode==="pick")return go("rank");save();rot+=1080;$("#rl").style.transition="transform .7s cubic-bezier(.5,0,.8,.4)";$("#rl").style.transform=`rotate(${rot}deg)`;tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
+$("#back").onclick=()=>go("pick");
+$("#yr").innerHTML=Array.from({length:12},(_,i)=>`<button aria-label="${i+1}月へ">${i+1}</button>`).join("");
+$("#yr").onclick=e=>{const i=[...$("#yr").children].indexOf(e.target.closest("button"));if(i<0)return;const p=`2026-${String(i+1).padStart(2,"0")}`,n=all.findIndex(m=>m.date.startsWith(p));if(n>=0)to(n,3.6)};
+/* ===== さがす：一覧にない作品も足せる ===== */
+const norm=s=>(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s\p{P}\p{S}]/gu,"");let found=[],sq=0,qt;
+const shut=()=>{$("#fd").hidden=true;$("#find").focus()};
+const showRes=()=>$("#res").innerHTML=found.map((m,i)=>`<button data-r="${i}">${m.poster?`<img src="${esc(src(m))}" alt="" loading="lazy">`:""}${esc(m.title)}</button>`).join("");
+$("#find").onclick=()=>{if(mode!=="pick")go("pick");$("#fd").hidden=false;$("#q").value="";found=[];showRes();$("#q").focus()};$("#fx").onclick=shut;$("#fd form").onsubmit=e=>{e.preventDefault();$("#q").blur()};
+$("#q").oninput=()=>{clearTimeout(qt);const q=$("#q").value.trim(),n=norm(q),s=++sq;found=n?all.filter(m=>norm(m.title).includes(n)):[];showRes();if(n)qt=setTimeout(async()=>{const r=await fetch("/api/search?q="+encodeURIComponent(q)).then(r=>r.ok?r.json():[]).catch(()=>[]);if(s!==sq)return;const has=new Set(found.map(m=>m.id));found=[...found,...r.filter(m=>!has.has(m.id))];showRes();if(!found.length)$("#res").textContent="見つかりませんでした"},300)};
+$("#res").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const m=found[b.dataset.r];let i=all.findIndex(x=>x.id===m.id);if(i<0){i=clamp(cur+1,0,all.length);all.splice(i,0,{...m,date:m.date||""});pool.forEach(o=>o.k=null)}shut();to(i,3.4)};
+/* ===== 開始：12月から1月へ巻き戻る ===== */
+(async()=>{all=await fetch("/data/year-2026.json").then(r=>r.json());try{pick=(JSON.parse(localStorage.getItem(KEY))||[]).slice(0,MAX)}catch{}
+  for(const p of pick)if(!all.some(m=>m.id===p.id)){const i=all.findIndex(m=>m.date>(p.date||""));all.splice(i<0?all.length:i,0,p)}
+  list=all;wh.setAttribute("aria-valuemin",1);wh.setAttribute("aria-valuemax",list.length);pos=RM?0:Math.min(26,max());draw();ready=true;to(0,1.9);say("回して、押して、選ぶ")})();
+addEventListener("resize",draw);
+</script>
+</html>

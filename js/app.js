@@ -572,7 +572,7 @@ function trendHTML() {
   const now = new Date(),
     mo = now.getMonth(),
     by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0,
-    best = by ? `<a class="bestlink" href="best"><b>${by}年の映画ベスト10を作る</b><span>画像とリンクで共有</span></a>` : "";
+    best = by ? `<a class="bestlink" href="flow"><b>${by}年の映画ベスト10を選ぶ</b><span>リールを回して思い出す</span></a>` : "";
   const tail = `</div></details>${best}</aside>`;
   const skel = (n) =>
     `<ol aria-busy="true">${'<li><div class="sk"><span class="rk"></span><span class="noimg"></span><span><i></i><i></i></span></div></li>'.repeat(n)}</ol>`;
