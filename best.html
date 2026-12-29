@@ -9,99 +9,113 @@
 <link rel="stylesheet" href="/css/base.css">
 <!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
 <style>
+/* 余白は --s1〜--s6（4・8・12・16・24・32）だけ。文字は 13・15・16・19・28。押せる場所は44px以上 */
+:root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --r: 12px; --on: var(--surface); }
+:root[data-theme="dark"] { --on: #45454f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --on: #45454f; } }
 body { margin: 0; padding: var(--sat) 0 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); font-feature-settings: "palt" 1; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1:focus { outline: none; }
 .in { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutl); padding-right: var(--gutr); }
-.top { background: var(--surface); border-bottom: 1px solid var(--line); }
-.top .in { display: flex; align-items: center; min-height: 52px; }
-.logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 800 19px/1 var(--font-display); color: var(--fg); text-decoration: none; }
+.head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.head .in { display: flex; align-items: center; min-height: 52px; }
+.logo { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font: 800 19px/1 var(--font-display); color: var(--fg); text-decoration: none; }
 .logo svg { width: 24px; height: 24px; }
 .logo b { color: var(--brand); font-weight: 800; }
-h1 { font: 800 28px/1.25 var(--font-display); margin: 24px 0 4px; }
-h2 { font-size: 15px; font-weight: 700; margin: 0; }
+h1 { font: 800 28px/1.25 var(--font-display); margin: var(--s5) 0 var(--s1); }
+h2 { font-size: 16px; font-weight: 700; margin: 0; }
 .lead, .sub { color: var(--muted); margin: 0; }
 .sub { font-size: 13px; }
-.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--sk); }
-.seg button { border: 0; background: none; border-radius: 9px; min-height: 38px; padding: 0 14px; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); font-weight: 700; }
-.edit .seg { margin: 16px 0; }
+.seg { display: inline-flex; padding: 0 var(--s1); border-radius: var(--r); background: var(--sk); }
+.seg button { position: relative; z-index: 0; border: 0; background: none; min-height: 44px; padding: 0 var(--s4); color: var(--muted); }
+.seg button[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
+.seg button[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; inset: var(--s1) 0; border-radius: 8px; background: var(--on); }
+.edit .seg { margin: var(--s4) 0; }
 .find { position: relative; }
-.find input { width: 100%; height: 50px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 16px; font-size: 16px; }
+.find input { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 0 var(--s4); font-size: 16px; }
 .find input::placeholder { color: var(--muted); }
-.sug { position: absolute; z-index: 4; left: 0; right: 0; top: 56px; max-height: 330px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px #0003; }
-.sug button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 6px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.sug { position: absolute; z-index: 4; left: 0; right: 0; top: 56px; max-height: 330px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px #0003; }
+.sug button { display: flex; gap: var(--s3); align-items: center; width: 100%; min-height: 64px; padding: var(--s2) var(--s4); border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .sug button:first-child { border-top: 0; }
-.sug p { margin: 0; padding: 16px; color: var(--muted); }
-.ps { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 5px; background: var(--sk); aspect-ratio: 2/3; }
+.sug p { margin: 0; padding: var(--s4); color: var(--muted); }
+.ps { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 4px; background: var(--sk); aspect-ratio: 2/3; }
 .ps img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sug .ps { width: 32px; }
 .tt { min-width: 0; flex: 1; font-weight: 700; line-height: 1.35; }
-.tt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
-.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 10px; }
-.cand { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; margin: 0 calc(var(--gutr) * -1) 0 calc(var(--gutl) * -1); padding: 2px var(--gutr) 6px var(--gutl); }
-.cand button { flex: 0 0 84px; border: 0; background: none; padding: 0; text-align: left; font-size: 12px; line-height: 1.35; }
-.cand .ps { width: 84px; margin-bottom: 5px; border-radius: 7px; }
-.cand span.n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.cand .ps::after { content: "＋"; position: absolute; right: 5px; bottom: 5px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #111115d9; color: #fff; font-weight: 700; }
-.rank { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.rank li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 7px 4px 7px 12px; border-top: 1px solid var(--line); background: var(--surface); }
-.rank li:first-child { border-top: 0; border-radius: 14px 14px 0 0; }
-.rank li:last-child { border-radius: 0 0 14px 14px; }
+.tt small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); margin: var(--s5) 0 var(--s3); }
+.cand { display: flex; align-items: flex-start; gap: var(--s3); overflow-x: auto; margin: 0 calc(var(--gutr) * -1) 0 calc(var(--gutl) * -1); padding: var(--s1) var(--gutr) var(--s2) var(--gutl); }
+.cand button { flex: 0 0 88px; border: 0; background: none; padding: 0; text-align: left; font-size: 13px; line-height: 1.35; }
+.cand .ps { width: 88px; margin-bottom: var(--s1); border-radius: 8px; }
+.cand .n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cand .bdg { position: absolute; right: var(--s1); bottom: var(--s1); min-width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; background: #111115d9; color: #fff; font: 800 15px/1 var(--font-display); }
+.cand [aria-pressed="true"] .ps { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cand [aria-pressed="true"] .bdg { background: #b4233c; }
+.cand [aria-pressed="true"] img { opacity: .55; }
+.rank { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.rank li { position: relative; border-top: 1px solid var(--line); background: var(--surface); }
+.rank li:first-child { border-top: 0; border-radius: var(--r) var(--r) 0 0; }
+.rank li:last-child { border-radius: 0 0 var(--r) var(--r); }
+.row { display: flex; align-items: center; }
+.pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s3); min-height: 76px; padding: var(--s2) 0 var(--s2) var(--s3); border: 0; background: none; text-align: left; color: inherit; text-decoration: none; }
 .no { flex: 0 0 32px; text-align: center; font: 800 24px/1 var(--font-display); }
-.rank li:first-child .no { color: var(--accent); font-size: 30px; }
+.rank li:first-child .no { color: var(--accent); font-size: 28px; }
 .rank .ps { width: 40px; }
-.rank .none { min-height: 48px; color: var(--muted); }
-.rank .none .no { font-size: 18px; }
-.ib { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; border-radius: 10px; }
-.ib svg { width: 20px; height: 20px; }
-.grip { touch-action: none; cursor: grab; }
-li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: 12px !important; }
-.go { position: sticky; bottom: 0; margin-top: 20px; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); }
-.go .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-weight: 700; text-decoration: none; }
+.none .pick { min-height: 48px; color: var(--muted); }
+.none .no { font-size: 19px; }
+.grip { flex: none; width: 52px; height: 60px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; touch-action: none; cursor: grab; }
+.grip svg { width: 24px; height: 24px; }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); padding: 0 var(--s3) var(--s3); }
+.tools button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 0; }
+.tools button:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.tools .rm { color: var(--accent); font-weight: 700; }
+li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !important; }
+.go { position: sticky; bottom: 0; margin-top: var(--s5); background: var(--surface); border-top: 1px solid var(--line); padding: var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom, 0px)); }
+.go .in { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s4); border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-weight: 700; text-decoration: none; }
 .btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 :root[data-theme="dark"] .btn.p { color: #17171c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.p { color: #17171c; } }
-.btn:disabled { opacity: .45; cursor: default; }
+.btn:disabled { background: var(--sk) !important; border-color: var(--sk) !important; color: var(--muted) !important; cursor: default; }
 .txt { border: 0; background: none; padding: 0; min-height: 44px; color: var(--accent); font-weight: 700; }
-.opts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.pic { display: block; margin: 0 auto; max-width: 100%; max-height: 66vh; border-radius: 12px; border: 1px solid var(--line); background: #111115; }
-.acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 28px; }
+.opts { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s2) 0 var(--s4); }
+.pic { display: block; margin: 0 auto; max-width: 100%; max-height: 66vh; border-radius: var(--r); border: 1px solid var(--line); background: #111115; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s4) 0 var(--s6); }
 .acts .btn { flex: 1 1 150px; }
-.emb { border-top: 1px solid var(--line); padding: 20px 0 32px; }
-.emb textarea { display: block; width: 100%; height: 84px; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: 13px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
-.emb iframe { display: block; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 12px; margin-top: 14px; }
-.view .rank a { position: absolute; inset: 0; border-radius: inherit; }
-.view .chev { color: var(--muted); padding: 0 12px; }
-.view .acts { margin-top: 20px; }
-.foot { color: var(--muted); font-size: 12px; padding-top: 16px; padding-bottom: 28px; }
+.emb { border-top: 1px solid var(--line); padding: var(--s5) 0 var(--s6); }
+.emb textarea { display: block; width: 100%; height: 88px; margin: var(--s3) 0; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font: 13px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
+.emb iframe { display: block; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: var(--r); margin-top: var(--s4); }
+.view .lead { margin-bottom: var(--s4); }
+.view .chev { color: var(--muted); padding: 0 var(--s4); font-size: 19px; }
+.foot { color: var(--muted); font-size: 13px; padding-top: var(--s4); padding-bottom: var(--s6); }
 .demo { background: var(--accent-soft); font-size: 13px; }
-.demo .in { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.toast { position: fixed; z-index: 9; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90vw; }
-.embed .top, .embed .demo, .embed .acts, .embed .lead { display: none; }
-.embed h1 { font-size: 19px; margin: 14px 0 10px; }
-.embed .rank li { min-height: 58px; }
-.embed .rank .ps { width: 30px; }
-@media (min-width: 640px) { h1 { font-size: 34px; } .cand button, .cand .ps { flex-basis: 100px; width: 100px; } }
+.demo .in { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 44px; }
+.toast { position: fixed; z-index: 9; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: var(--s3); background: var(--fg); color: var(--bg); padding: 0 var(--s4); min-height: 48px; border-radius: var(--r); width: max-content; max-width: calc(100vw - 32px); }
+.toast button { border: 0; background: none; min-height: 44px; padding: 0 var(--s2); color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.embed .head, .embed .demo, .embed .acts, .embed .lead { display: none; }
+.embed h1 { font-size: 19px; margin: var(--s4) 0 var(--s3); }
+.embed .pick { min-height: 60px; }
+.embed .rank .ps { width: 28px; }
+@media (min-width: 640px) { .cand button { flex-basis: 104px; } .cand .ps { width: 104px; } }
 </style>
 <div class="demo"><div class="in"><span>確認用のモックです</span><button class="txt" id="demo" type="button">見本を入れる</button></div></div>
-<header class="top"><div class="in"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"></svg><span>Cinema<b>ladder</b></span></a></div></header>
+<header class="head"><div class="in"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"></svg><span>Cinema<b>ladder</b></span></a></div></header>
 
 <main id="edit" class="edit" hidden>
   <div class="in">
-    <h1 id="eh"></h1>
+    <h1 id="eh" tabindex="-1"></h1>
     <p class="lead">選んで並べると、共有用の画像とリンクができます。3本からでも作れます。</p>
     <div class="seg" role="group" aria-label="テーマ"><button type="button" data-y="2026">2026年</button><button type="button" data-y="all">オールタイム</button></div>
     <div class="find">
       <input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search">
       <div class="sug" id="sug" hidden></div>
     </div>
-    <div class="bar"><h2 id="ch"></h2><span class="sub">押すと順位に入ります</span></div>
+    <div class="bar"><h2 id="ch"></h2><span class="sub">押すと入る・もう一度で外す</span></div>
     <div class="cand" id="cand"></div>
-    <div class="bar"><h2>あなたの順位</h2><span class="sub">右端の≡で並べ替え</span></div>
+    <div class="bar"><h2>あなたの順位</h2><span class="sub">作品を押すか、≡を動かして並べ替え</span></div>
     <ol class="rank" id="rank"></ol>
   </div>
   <div class="go"><div class="in"><span id="cnt" aria-live="polite"></span><button class="btn p" id="make" type="button">画像とリンクを作る</button></div></div>
@@ -109,8 +123,8 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: 12px !importa
 
 <main id="done" hidden>
   <div class="in">
-    <h1>できました</h1>
-    <button class="txt" id="back" type="button">順位を直す</button>
+    <h1 tabindex="-1">できました</h1>
+    <button class="txt" id="back" type="button">‹ 順位を直す</button>
     <div class="opts">
       <div class="seg" role="group" aria-label="見た目"><button type="button" data-s="poster">ポスター</button><button type="button" data-s="text">文字だけ</button></div>
       <div class="seg" role="group" aria-label="形"><button type="button" data-r="wide">横長</button><button type="button" data-r="tall">縦長</button></div>
@@ -125,7 +139,6 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: 12px !importa
   <div class="in">
     <h1 id="vh"></h1>
     <p class="lead">作品を押すと、レビューサイトや配信サービスを探せます。</p>
-    <div style="height:16px"></div>
     <ol class="rank" id="vlist"></ol>
     <div class="acts"><a class="btn p" id="mine">自分のベスト10を作る</a></div>
   </div>
@@ -138,13 +151,19 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const P = new URLSearchParams(location.search), YEAR = "2026", MAX = 10;
 const I = {
   grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
-  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
 };
 const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画ベスト10";
 const img = (m) => `<span class="ps">${m.poster ? `<img src="/og${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const meta = (m) => (m.date ? m.date.slice(0, 4) + "年" : "");
 const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");
-const toast = (t) => { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2200); };
+/* お知らせ。押せるもの（元に戻す）があるときは、次の操作まで消さない */
+let tt = 0;
+function toast(t, label, fn) {
+  $(".toast")?.remove(); clearTimeout(tt);
+  const e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); e.append(t); document.body.append(e);
+  if (fn) { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = (ev) => { ev.stopPropagation(); e.remove(); fn(); }; e.append(b); }
+  else tt = setTimeout(() => e.remove(), 2600);
+}
 
 /* 作品データ：サジェスト用の一覧と、公開日順の控え */
 let films = [];
@@ -167,34 +186,47 @@ let y = P.get("y") === "all" ? "all" : YEAR, list = [];
 const key = () => "cl_best_" + y;
 const restore = () => { try { list = JSON.parse(localStorage.getItem(key())) || []; } catch (e) { list = []; } };
 const keep = () => { try { localStorage.setItem(key(), JSON.stringify(list)); } catch (e) {} };
+let sel = -1; // 操作のボタンを開いている順位
 function add(m) {
   if (list.some((x) => x.id === m.id)) return toast("もう入っています");
   if (list.length >= MAX) return toast("10本そろっています。1本外すと入れられます");
   list.push({ id: m.id, title: m.title, date: m.date, poster: m.poster });
-  keep(); draw(); toast(`${list.length}位に入れました`);
+  keep(); draw(); toast(`${m.title}を${list.length}位に入れました`);
+}
+function remove(i) {
+  const m = list[i], before = [...list], k = key(); list.splice(i, 1); sel = -1; keep(); draw();
+  toast(`${m.title}を外しました`, "元に戻す", () => { if (key() === k) { list = before; keep(); draw(); } });
 }
 function draw() {
   $("#eh").textContent = heading(y);
   $$("[data-y]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.y === y));
   $("#ch").textContent = y === "all" ? "評価の多い作品" : y + "年公開の作品";
-  const today = new Date().toISOString().slice(0, 10), used = new Set(list.map((m) => m.id));
-  $("#cand").innerHTML = films.filter((m) => m.poster && !used.has(m.id) && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 40)
-    .map((m) => `<button type="button" data-add="${m.id}">${img(m)}<span class="n">${esc(m.title)}</span></button>`).join("");
+  const today = new Date().toISOString().slice(0, 10), x = $("#cand").scrollLeft;
+  $("#cand").innerHTML = films.filter((m) => m.poster && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 40)
+    .map((m) => { const n = list.findIndex((l) => l.id === m.id) + 1; return `<button type="button" data-add="${m.id}" aria-pressed="${!!n}">${img(m).replace(/<\/span>$/, `<span class="bdg" aria-hidden="true">${n || "＋"}</span></span>`)}<span class="n">${esc(m.title)}</span></button>`; }).join("");
+  $("#cand").scrollLeft = x;
   $("#rank").innerHTML = Array.from({ length: MAX }, (_, i) => {
-    const m = list[i];
+    const m = list[i], last = list.length - 1;
     return m
-      ? `<li data-i="${i}"><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><button class="ib" type="button" data-del="${i}" aria-label="${esc(m.title)}を外す">${I.del}</button><button class="ib grip" type="button" data-grip="${i}" aria-label="${i + 1}位 ${esc(m.title)}を並べ替え。上下の矢印キーで移動">${I.grip}</button></li>`
-      : `<li class="none"><span class="no">${i + 1}</span>${i === list.length ? "上から作品を選んでください" : ""}</li>`;
+      ? `<li data-i="${i}"><div class="row"><button class="pick" type="button" data-sel="${i}" aria-expanded="${sel === i}"><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span></button><button class="grip" type="button" data-grip="${i}" aria-label="${i + 1}位 ${esc(m.title)}を並べ替え。上下の矢印キーで移動">${I.grip}</button></div>${sel === i ? `<div class="tools"><button type="button" data-mv="0"${i ? "" : " disabled"}>1位へ</button><button type="button" data-mv="${i - 1}"${i ? "" : " disabled"}>上へ</button><button type="button" data-mv="${i + 1}"${i < last ? "" : " disabled"}>下へ</button><button class="rm" type="button" data-del="${i}">外す</button></div>` : ""}</li>`
+      : `<li class="none"><div class="pick"><span class="no">${i + 1}</span>${i === list.length ? "上から作品を選んでください" : ""}</div></li>`;
   }).join("");
   $("#cnt").textContent = list.length < 3 ? `あと${3 - list.length}本で作れます` : `${list.length}本`;
   $("#make").disabled = list.length < 3;
 }
-const move = (a, b) => { list.splice(b, 0, ...list.splice(a, 1)); keep(); draw(); };
+const move = (a, b) => { list.splice(b, 0, ...list.splice(a, 1)); if (sel >= 0) sel = b; keep(); draw(); };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.add) { add(byId.get(+b.dataset.add)); if (b.closest("#sug")) { $("#q").value = ""; $("#sug").hidden = true; } }
-  if (b.dataset.del) { list.splice(+b.dataset.del, 1); keep(); draw(); }
-  if (b.dataset.y) { y = b.dataset.y; restore(); draw(); }
+  const d = b.dataset;
+  if (d.add) {
+    const id = +d.add, at = list.findIndex((m) => m.id === id);
+    if (b.closest("#sug")) { add(byId.get(id)); $("#q").value = ""; $("#sug").hidden = true; }
+    else { if (at >= 0) remove(at); else add(byId.get(id)); $(`#cand [data-add="${id}"]`)?.focus({ preventScroll: true }); }
+  }
+  if (d.sel) { sel = sel === +d.sel ? -1 : +d.sel; draw(); $(`[data-sel="${d.sel}"]`).focus({ preventScroll: true }); }
+  if (d.mv) { const label = b.textContent; move(sel, +d.mv); [...$$(".tools button")].find((x) => x.textContent === label && !x.disabled)?.focus({ preventScroll: true }); }
+  if (d.del) remove(+d.del);
+  if (d.y) { y = d.y; sel = -1; restore(); draw(); }
 });
 $("#rank").addEventListener("keydown", (e) => {
   const g = e.target.closest("[data-grip]"), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!g || !d) return;
@@ -202,7 +234,8 @@ $("#rank").addEventListener("keydown", (e) => {
   if (b >= 0 && b < list.length) { move(a, b); $(`[data-grip="${b}"]`).focus(); }
 });
 $("#rank").addEventListener("pointerdown", (e) => {
-  const g = e.target.closest("[data-grip]"); if (!g) return;
+  let g = e.target.closest("[data-grip]"); if (!g) return;
+  if (sel >= 0) { const k = g.dataset.grip; sel = -1; draw(); g = $(`[data-grip="${k}"]`); }
   const from = +g.dataset.grip, li = g.closest("li"), rows = $$("#rank li[data-i]"), h = li.offsetHeight, y0 = e.pageY; let to = from;
   g.setPointerCapture(e.pointerId); li.classList.add("drag");
   const mv = (ev) => {
@@ -293,12 +326,13 @@ async function render() {
 const press = () => { $$("[data-s]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === style)); $$("[data-r]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === ratio)); $("#save").disabled = true; render(); };
 $$("[data-s]").forEach((b) => b.addEventListener("click", () => { style = b.dataset.s; press(); }));
 $$("[data-r]").forEach((b) => b.addEventListener("click", () => { ratio = b.dataset.r; press(); }));
-const show = (id) => { for (const s of ["edit", "done", "view"]) $("#" + s).hidden = s !== id; scrollTo(0, 0); };
+const show = (id, focus) => { for (const s of ["edit", "done", "view"]) $("#" + s).hidden = s !== id; $(".toast")?.remove(); scrollTo(0, 0); if (focus) $("#" + id + " h1").focus({ preventScroll: true }); };
 $("#make").addEventListener("click", () => {
-  show("done"); press(); $("#open").href = link();
+  history.pushState({ done: 1 }, ""); show("done", true); press(); $("#open").href = link();
   $("#code").value = `<iframe src="${link("&embed=1")}" width="100%" height="420" style="border:0" loading="lazy" title="${heading(y)}"></iframe>`; $("#frame").src = link("&embed=1");
 });
-$("#back").addEventListener("click", () => show("edit"));
+$("#back").addEventListener("click", () => history.back());
+addEventListener("popstate", () => { if (!$("#done").hidden) show("edit", true); });
 $("#save").addEventListener("click", async () => {
   const f = new File([blob], `cinemaladder-best-${y}.png`, { type: "image/png" });
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {});
@@ -310,7 +344,7 @@ $("#copy").addEventListener("click", () => copy($("#code").value, "コードを�
 $("#demo").addEventListener("click", () => {
   const today = new Date().toISOString().slice(0, 10);
   list = films.filter((m) => m.poster && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 10).map(({ id, title, date, poster }) => ({ id, title, date, poster }));
-  keep(); draw(); show("edit");
+  sel = -1; keep(); draw(); if (!$("#done").hidden) history.back();
 });
 
 /* ===== 開始 ===== */
@@ -322,7 +356,7 @@ fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").oute
   if (P.get("embed")) document.documentElement.classList.add("embed");
   const v = (await Promise.all(ids.map(film))).filter(Boolean);
   document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = "/best?y=" + y;
-  $("#vlist").innerHTML = v.map((m, i) => `<li><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span><a href="/?f=${m.id}" target="${P.get("embed") ? "_blank" : "_self"}" aria-label="${i + 1}位 ${esc(m.title)}"></a></li>`).join("");
+  $("#vlist").innerHTML = v.map((m, i) => `<li><a class="pick" href="/?f=${m.id}"${P.get("embed") ? ' target="_blank" rel="noopener"' : ""}><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`).join("");
   $("#demo").hidden = true; show("view");
 })();
 </script>
