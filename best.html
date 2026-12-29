@@ -30,7 +30,7 @@ h2 { font-size: 16px; font-weight: 700; margin: 0; }
 .lead, .sub { color: var(--muted); margin: 0; }
 .sub { font-size: 13px; }
 .seg { display: inline-flex; padding: 0 var(--s1); border-radius: var(--r); background: var(--sk); }
-.seg button { position: relative; z-index: 0; border: 0; background: none; min-height: 44px; padding: 0 var(--s4); color: var(--muted); }
+.seg button { position: relative; z-index: 0; flex: none; white-space: nowrap; border: 0; background: none; min-height: 44px; padding: 0 var(--s4); color: var(--muted); }
 .seg button[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
 .seg button[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; inset: var(--s1) 0; border-radius: 8px; background: var(--on); }
 .edit .seg { margin: var(--s4) 0; }
@@ -75,7 +75,7 @@ h2 { font-size: 16px; font-weight: 700; margin: 0; }
 li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !important; }
 .go { position: sticky; bottom: 0; margin-top: var(--s5); background: var(--surface); border-top: 1px solid var(--line); padding: var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom, 0px)); }
 .go .in { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s4); border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-weight: 700; text-decoration: none; }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s4); border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-weight: 700; text-decoration: none; }
 .btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 :root[data-theme="dark"] .btn.p { color: #17171c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.p { color: #17171c; } }
