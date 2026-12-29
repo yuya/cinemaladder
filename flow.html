@@ -62,7 +62,6 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
 #yr{position:relative;z-index:3;width:min(100%,680px);height:78px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
 #yr canvas{display:block;width:100%;height:100%}
-#wk{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--cream);color:var(--ink);padding:7px 12px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 #0003}
 @media(max-height:640px){#yr{height:58px}.ti{min-height:46px}#tt{-webkit-line-clamp:1;font-size:16px}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -72,7 +71,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <div id="mo" aria-hidden="true"></div>
   <div id="cf"></div>
   <div class="ti" aria-live="polite"><p id="tt"></p><p id="dt"></p></div>
-  <div id="yr" role="slider" tabindex="0" aria-label="公開された週" aria-valuemin="1"><canvas></canvas><div id="wk" hidden></div></div>
+  <div id="yr" role="slider" tabindex="0" aria-label="公開された週" aria-valuemin="1"><canvas></canvas></div>
 </div>
 <div id="film" aria-label="選んだ作品"></div>
 <div id="dk">
@@ -116,7 +115,7 @@ function draw(){shown=detent(pos);const n=Math.round(shown),w=pool[0].e.offsetWi
   if(n!==cur){const dir=n>cur?1:-1;cur=n;if(ready){click(clamp(Math.abs(vel)/20,0,1));buzz(4)}label(dir)}}
 let ready=false;
 function label(dir){const m=list[cur];if(!m)return;$("#tt").textContent=m.title;
-  $("#dt").textContent=mode==="rank"?"":m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
+  $("#dt").textContent=mode==="rank"?"":yr.on&&W[ws]?wkText(ws):m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
   if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
   const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
   $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks()}
@@ -189,9 +188,9 @@ const wkText=w=>{const d=wkDay(w);return`${d.getUTCMonth()+1}月${d.getUTCDate()
 function toWeek(w,k){const a=W[w];if(!a?.length)return;to(a.reduce((b,i)=>(all[i].s||0)>(all[b].s||0)?i:b,a[0]),k)}
 let ws=-1;
 const scrub=e=>{const b=cv.getBoundingClientRect(),want=clamp(Math.floor((e.clientX-b.left)/b.width*NW),0,NW-1);let w=-1;for(let i=0;i<NW;i++)if(W[i].length&&(w<0||Math.abs(i-want)<Math.abs(w-want)))w=i;
-  if(w<0||w===ws)return;ws=w;toWeek(w,13);buzz(6);const t=$("#wk"),p=yr.getBoundingClientRect();t.textContent=wkText(w);t.hidden=false;t.style.left=clamp(b.left-p.left+(w+.5)/NW*b.width-t.offsetWidth/2,8,p.width-t.offsetWidth-8)+"px"};
+  if(w<0||w===ws)return;ws=w;toWeek(w,13);buzz(6);label(1)};
 yr.onpointerdown=e=>{if(e.button||mode!=="pick")return;yr.setPointerCapture(e.pointerId);ws=-1;yr.on=true;scrub(e)};
-yr.onpointermove=e=>{if(yr.on)scrub(e)};yr.onpointerup=yr.onpointercancel=()=>{yr.on=false;$("#wk").hidden=true};
+yr.onpointermove=e=>{if(yr.on)scrub(e)};yr.onpointerup=yr.onpointercancel=()=>{yr.on=false;label(1)};
 yr.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!s)return;e.preventDefault();e.stopPropagation();let w=wkOf(all[cur])+s;while(W[w]&&!W[w].length)w+=s;toWeek(w,9)};
 /* ===== さがす：一覧にない作品も足せる ===== */
 const norm=s=>(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s\p{P}\p{S}]/gu,"");let found=[],sq=0,qt;
