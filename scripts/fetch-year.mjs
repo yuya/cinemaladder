@@ -34,15 +34,20 @@ const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.o
 
 const YEAR = /^\d{4}$/.test(process.argv[2] || "") ? process.argv[2] : String(new Date(Date.now() + 9 * 3600e3).getUTCFullYear());
 const from = `${YEAR}-01-01`, to = [`${YEAR}-12-31`, new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)].sort()[0];
-const PER_MONTH = 9;
 
-// 1. 日本で劇場公開（限定公開を含む）される作品を、公開日の範囲で集める
-const base = `/discover/movie?language=ja-JP&region=JP&with_release_type=2|3&release_date.gte=${from}&release_date.lte=${to}&sort_by=popularity.desc&include_adult=false`;
-const first = await get(base + "&page=1");
-const pages = Math.min(first.total_pages || 1, 25);   // 人気順に500本まで見れば、月ごとの上位には足りる
-const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => get(base + "&page=" + (i + 2)).catch(() => ({ results: [] }))));
+// 1. 日本で劇場公開（限定公開を含む）される作品を集める。公開日順（data/releases.json）と同じ条件。
+// 1年分を一度に頼むと件数の上限（500ページ）や順位の入れ替わりで漏れやすいので、1か月ずつ最後のページまで取る
+const results = [];
+for (let mo = 1; mo <= 12; mo++) {
+  const p = `${YEAR}-${String(mo).padStart(2, "0")}`, last = new Date(Date.UTC(+YEAR, mo, 0)).getUTCDate();
+  if (`${p}-01` > to) break;
+  const base = `/discover/movie?language=ja-JP&region=JP&with_release_type=2|3&release_date.gte=${p}-01&release_date.lte=${p}-${last}&sort_by=popularity.desc&include_adult=false`;
+  const first = await get(base + "&page=1");
+  results.push(...first.results);
+  for (let i = 2; i <= Math.min(first.total_pages || 1, 500); i++) results.push(...(await get(base + "&page=" + i)).results);
+}
 const found = new Map();
-for (const m of [first, ...rest].flatMap(p => p.results || [])) {
+for (const m of results) {
   if (found.has(m.id) || !readable(m.title) || untranslated(m) || /^untitled$/i.test(m.title.trim())) continue;   // 題名未定の仮登録は外す
   // ジャンルもポスターもない作品（グラビアなどの映像商品が多い）は外す
   if (!(m.genre_ids || []).length && !m.poster_path) continue;
@@ -65,14 +70,11 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     } catch (e) { console.warn(m.title, e.message); }
   }
 }));
-// 月ごとに上位だけを残し、公開日順に並べる
-const out = [];
-for (let mo = 1; mo <= 12; mo++) {
-  const p = `${YEAR}-${String(mo).padStart(2, "0")}`;
-  out.push(...items.filter(m => m.poster && m.date.startsWith(p)).sort((a, b) => b.score - a.score).slice(0, PER_MONTH));
-}
+const out = items;
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });
 await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify(m)).join(",\n") + "\n]\n");
-console.log(`${YEAR}年：${out.length}本`);
+const per = {};
+for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
+console.log(`${YEAR}年：${out.length}本`, per);
