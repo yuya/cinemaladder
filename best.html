@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>映画ベスト10を作る - Cinemaladder（モック）</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;700;800&family=Urbanist:wght@700;800&display=swap">
+<link rel="stylesheet" href="/css/base.css">
+<!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
+<style>
+body { margin: 0; padding: var(--sat) 0 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); font-feature-settings: "palt" 1; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.in { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutl); padding-right: var(--gutr); }
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .in { display: flex; align-items: center; min-height: 52px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 800 19px/1 var(--font-display); color: var(--fg); text-decoration: none; }
+.logo svg { width: 24px; height: 24px; }
+.logo b { color: var(--brand); font-weight: 800; }
+h1 { font: 800 28px/1.25 var(--font-display); margin: 24px 0 4px; }
+h2 { font-size: 15px; font-weight: 700; margin: 0; }
+.lead, .sub { color: var(--muted); margin: 0; }
+.sub { font-size: 13px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--sk); }
+.seg button { border: 0; background: none; border-radius: 9px; min-height: 38px; padding: 0 14px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); font-weight: 700; }
+.edit .seg { margin: 16px 0; }
+.find { position: relative; }
+.find input { width: 100%; height: 50px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 16px; font-size: 16px; }
+.find input::placeholder { color: var(--muted); }
+.sug { position: absolute; z-index: 4; left: 0; right: 0; top: 56px; max-height: 330px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px #0003; }
+.sug button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 6px 14px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.sug button:first-child { border-top: 0; }
+.sug p { margin: 0; padding: 16px; color: var(--muted); }
+.ps { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: 5px; background: var(--sk); aspect-ratio: 2/3; }
+.ps img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sug .ps { width: 32px; }
+.tt { min-width: 0; flex: 1; font-weight: 700; line-height: 1.35; }
+.tt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 10px; }
+.cand { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; margin: 0 calc(var(--gutr) * -1) 0 calc(var(--gutl) * -1); padding: 2px var(--gutr) 6px var(--gutl); }
+.cand button { flex: 0 0 84px; border: 0; background: none; padding: 0; text-align: left; font-size: 12px; line-height: 1.35; }
+.cand .ps { width: 84px; margin-bottom: 5px; border-radius: 7px; }
+.cand span.n { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cand .ps::after { content: "＋"; position: absolute; right: 5px; bottom: 5px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #111115d9; color: #fff; font-weight: 700; }
+.rank { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.rank li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 7px 4px 7px 12px; border-top: 1px solid var(--line); background: var(--surface); }
+.rank li:first-child { border-top: 0; border-radius: 14px 14px 0 0; }
+.rank li:last-child { border-radius: 0 0 14px 14px; }
+.no { flex: 0 0 32px; text-align: center; font: 800 24px/1 var(--font-display); }
+.rank li:first-child .no { color: var(--accent); font-size: 30px; }
+.rank .ps { width: 40px; }
+.rank .none { min-height: 48px; color: var(--muted); }
+.rank .none .no { font-size: 18px; }
+.ib { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; border-radius: 10px; }
+.ib svg { width: 20px; height: 20px; }
+.grip { touch-action: none; cursor: grab; }
+li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: 12px !important; }
+.go { position: sticky; bottom: 0; margin-top: 20px; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); }
+.go .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-weight: 700; text-decoration: none; }
+.btn.p { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.p { color: #17171c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.p { color: #17171c; } }
+.btn:disabled { opacity: .45; cursor: default; }
+.txt { border: 0; background: none; padding: 0; min-height: 44px; color: var(--accent); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.pic { display: block; margin: 0 auto; max-width: 100%; max-height: 66vh; border-radius: 12px; border: 1px solid var(--line); background: #111115; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 28px; }
+.acts .btn { flex: 1 1 150px; }
+.emb { border-top: 1px solid var(--line); padding: 20px 0 32px; }
+.emb textarea { display: block; width: 100%; height: 84px; margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font: 13px/1.5 ui-monospace, Menlo, monospace; resize: vertical; }
+.emb iframe { display: block; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 12px; margin-top: 14px; }
+.view .rank a { position: absolute; inset: 0; border-radius: inherit; }
+.view .chev { color: var(--muted); padding: 0 12px; }
+.view .acts { margin-top: 20px; }
+.foot { color: var(--muted); font-size: 12px; padding-top: 16px; padding-bottom: 28px; }
+.demo { background: var(--accent-soft); font-size: 13px; }
+.demo .in { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.toast { position: fixed; z-index: 9; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; max-width: 90vw; }
+.embed .top, .embed .demo, .embed .acts, .embed .lead { display: none; }
+.embed h1 { font-size: 19px; margin: 14px 0 10px; }
+.embed .rank li { min-height: 58px; }
+.embed .rank .ps { width: 30px; }
+@media (min-width: 640px) { h1 { font-size: 34px; } .cand button, .cand .ps { flex-basis: 100px; width: 100px; } }
+</style>
+<div class="demo"><div class="in"><span>確認用のモックです</span><button class="txt" id="demo" type="button">見本を入れる</button></div></div>
+<header class="top"><div class="in"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"></svg><span>Cinema<b>ladder</b></span></a></div></header>
+
+<main id="edit" class="edit" hidden>
+  <div class="in">
+    <h1 id="eh"></h1>
+    <p class="lead">選んで並べると、共有用の画像とリンクができます。3本からでも作れます。</p>
+    <div class="seg" role="group" aria-label="テーマ"><button type="button" data-y="2026">2026年</button><button type="button" data-y="all">オールタイム</button></div>
+    <div class="find">
+      <input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search">
+      <div class="sug" id="sug" hidden></div>
+    </div>
+    <div class="bar"><h2 id="ch"></h2><span class="sub">押すと順位に入ります</span></div>
+    <div class="cand" id="cand"></div>
+    <div class="bar"><h2>あなたの順位</h2><span class="sub">右端の≡で並べ替え</span></div>
+    <ol class="rank" id="rank"></ol>
+  </div>
+  <div class="go"><div class="in"><span id="cnt" aria-live="polite"></span><button class="btn p" id="make" type="button">画像とリンクを作る</button></div></div>
+</main>
+
+<main id="done" hidden>
+  <div class="in">
+    <h1>できました</h1>
+    <button class="txt" id="back" type="button">順位を直す</button>
+    <div class="opts">
+      <div class="seg" role="group" aria-label="見た目"><button type="button" data-s="poster">ポスター</button><button type="button" data-s="text">文字だけ</button></div>
+      <div class="seg" role="group" aria-label="形"><button type="button" data-r="wide">横長</button><button type="button" data-r="tall">縦長</button></div>
+    </div>
+    <img class="pic" id="pic" alt="">
+    <div class="acts"><button class="btn p" id="save" type="button">画像を保存</button><button class="btn" id="share" type="button">リンクを共有</button><a class="btn" id="open">共有ページを見る</a></div>
+    <section class="emb"><h2>ブログに埋め込む</h2><textarea id="code" readonly aria-label="埋め込みコード"></textarea><button class="btn" id="copy" type="button">コードをコピー</button><iframe id="frame" title="埋め込みの見え方"></iframe></section>
+  </div>
+</main>
+
+<main id="view" class="view" hidden>
+  <div class="in">
+    <h1 id="vh"></h1>
+    <p class="lead">作品を押すと、レビューサイトや配信サービスを探せます。</p>
+    <div style="height:16px"></div>
+    <ol class="rank" id="vlist"></ol>
+    <div class="acts"><a class="btn p" id="mine">自分のベスト10を作る</a></div>
+  </div>
+</main>
+<p class="in foot">作品情報とポスター画像はTMDBから取得しています。</p>
+
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const P = new URLSearchParams(location.search), YEAR = "2026", MAX = 10;
+const I = {
+  grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
+};
+const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画ベスト10";
+const img = (m) => `<span class="ps">${m.poster ? `<img src="/og${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+const meta = (m) => (m.date ? m.date.slice(0, 4) + "年" : "");
+const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");
+const toast = (t) => { $(".toast")?.remove(); const e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2200); };
+
+/* 作品データ：サジェスト用の一覧と、公開日順の控え */
+let films = [];
+const byId = new Map();
+async function load() {
+  const [t, a] = await Promise.all(["titles", "releases-archive"].map((f) => fetch(`/data/${f}.json`).then((r) => r.json()).catch(() => null)));
+  for (const [id, x] of Object.entries(a || {})) byId.set(+id, { id: +id, title: x.t, original: x.o || x.t, date: x.d, poster: x.p, votes: 0 });
+  for (const r of t?.items || []) { const m = Object.fromEntries(t.fields.map((f, i) => [f, r[i]])); byId.set(m.id, m); }
+  films = [...byId.values()].sort((x, y) => (y.votes || 0) - (x.votes || 0));
+}
+async function film(id) {
+  if (byId.has(id)) return byId.get(id);
+  const d = await fetch("/api/movie?id=" + id).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (d?.title) byId.set(id, { ...d, date: d.jpDate || d.date });
+  return byId.get(id) || null;
+}
+
+/* ===== 選ぶ画面 ===== */
+let y = P.get("y") === "all" ? "all" : YEAR, list = [];
+const key = () => "cl_best_" + y;
+const restore = () => { try { list = JSON.parse(localStorage.getItem(key())) || []; } catch (e) { list = []; } };
+const keep = () => { try { localStorage.setItem(key(), JSON.stringify(list)); } catch (e) {} };
+function add(m) {
+  if (list.some((x) => x.id === m.id)) return toast("もう入っています");
+  if (list.length >= MAX) return toast("10本そろっています。1本外すと入れられます");
+  list.push({ id: m.id, title: m.title, date: m.date, poster: m.poster });
+  keep(); draw(); toast(`${list.length}位に入れました`);
+}
+function draw() {
+  $("#eh").textContent = heading(y);
+  $$("[data-y]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.y === y));
+  $("#ch").textContent = y === "all" ? "評価の多い作品" : y + "年公開の作品";
+  const today = new Date().toISOString().slice(0, 10), used = new Set(list.map((m) => m.id));
+  $("#cand").innerHTML = films.filter((m) => m.poster && !used.has(m.id) && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 40)
+    .map((m) => `<button type="button" data-add="${m.id}">${img(m)}<span class="n">${esc(m.title)}</span></button>`).join("");
+  $("#rank").innerHTML = Array.from({ length: MAX }, (_, i) => {
+    const m = list[i];
+    return m
+      ? `<li data-i="${i}"><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><button class="ib" type="button" data-del="${i}" aria-label="${esc(m.title)}を外す">${I.del}</button><button class="ib grip" type="button" data-grip="${i}" aria-label="${i + 1}位 ${esc(m.title)}を並べ替え。上下の矢印キーで移動">${I.grip}</button></li>`
+      : `<li class="none"><span class="no">${i + 1}</span>${i === list.length ? "上から作品を選んでください" : ""}</li>`;
+  }).join("");
+  $("#cnt").textContent = list.length < 3 ? `あと${3 - list.length}本で作れます` : `${list.length}本`;
+  $("#make").disabled = list.length < 3;
+}
+const move = (a, b) => { list.splice(b, 0, ...list.splice(a, 1)); keep(); draw(); };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.add) { add(byId.get(+b.dataset.add)); if (b.closest("#sug")) { $("#q").value = ""; $("#sug").hidden = true; } }
+  if (b.dataset.del) { list.splice(+b.dataset.del, 1); keep(); draw(); }
+  if (b.dataset.y) { y = b.dataset.y; restore(); draw(); }
+});
+$("#rank").addEventListener("keydown", (e) => {
+  const g = e.target.closest("[data-grip]"), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!g || !d) return;
+  e.preventDefault(); const a = +g.dataset.grip, b = a + d;
+  if (b >= 0 && b < list.length) { move(a, b); $(`[data-grip="${b}"]`).focus(); }
+});
+$("#rank").addEventListener("pointerdown", (e) => {
+  const g = e.target.closest("[data-grip]"); if (!g) return;
+  const from = +g.dataset.grip, li = g.closest("li"), rows = $$("#rank li[data-i]"), h = li.offsetHeight, y0 = e.pageY; let to = from;
+  g.setPointerCapture(e.pointerId); li.classList.add("drag");
+  const mv = (ev) => {
+    const dy = ev.pageY - y0; li.style.transform = `translateY(${dy}px)`;
+    to = Math.max(0, Math.min(list.length - 1, from + Math.round(dy / h)));
+    rows.forEach((r, i) => { if (r !== li) r.style.transform = i > from && i <= to ? `translateY(${-h}px)` : i < from && i >= to ? `translateY(${h}px)` : ""; });
+  };
+  const end = (ev) => { g.removeEventListener("pointermove", mv); if (ev.type === "pointerup" && to !== from) move(from, to); else draw(); };
+  g.addEventListener("pointermove", mv); g.addEventListener("pointerup", end, { once: true }); g.addEventListener("pointercancel", end, { once: true });
+});
+let timer, seq = 0;
+const sug = (a, wait) => { $("#sug").hidden = false; $("#sug").innerHTML = a.map((m) => `<button type="button" data-add="${m.id}">${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span></button>`).join("") || `<p>${wait ? "探しています…" : "見つかりませんでした"}</p>`; };
+$("#q").addEventListener("input", () => {
+  clearTimeout(timer); const q = $("#q").value.trim(), n = norm(q), s = ++seq;
+  if (!n) return ($("#sug").hidden = true);
+  const local = films.filter((m) => norm(m.title).includes(n) || norm(m.original).includes(n)).slice(0, 12); sug(local, true);
+  timer = setTimeout(async () => {
+    const r = await fetch("/api/search?q=" + encodeURIComponent(q)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    if (s !== seq) return;
+    const seen = new Set(local.map((m) => m.id)); for (const m of r) if (!byId.has(m.id)) byId.set(m.id, m);
+    sug([...local, ...r.filter((m) => !seen.has(m.id))].slice(0, 20));
+  }, 300);
+});
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#sug").hidden = true; });
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".find")) $("#sug").hidden = true; });
+
+/* ===== 画像 ===== */
+let style = "poster", ratio = "wide", blob = null, run = 0;
+const link = (x = "") => `${location.origin}/best?y=${y}&f=${list.map((m) => m.id).join("-")}${x}`;
+const pics = new Map();
+const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
+const JP = '"IBM Plex Sans JP","Hiragino Sans",sans-serif', EN = '"Urbanist","IBM Plex Sans JP","Hiragino Sans",sans-serif';
+/* 語（カタカナ・漢字＋送りがな・英数字のまとまり）の切れ目で折り返す。語が入りきらなければ字を小さくし、それでも余れば … で止める */
+const words = (t) => t.match(/[ァ-ヶー]+|[一-龯々]+[ぁ-ん]*|[\w'’&.\-]+|[ぁ-ん]+|\s+|./gu) || [];
+function fit(c, text, w, size, min, max) {
+  for (let s = size; ; s -= 1) {
+    c.font = `700 ${s}px ${EN}`;
+    const W = (t) => c.measureText(t).width, out = [""]; let cut = false;
+    const last = () => out[out.length - 1];
+    for (const g of words(text)) {
+      if (W(last() + g) <= w || (/^[、。・：:！？!?）)」』～\s]$/.test(g) && last())) out[out.length - 1] += g;
+      else if (W(g) <= w) out.push(g);
+      else { if (g.length <= 8) cut = true; for (const ch of g) { if (W(last() + ch) > w) out.push(""); out[out.length - 1] += ch; } }
+    }
+    if ((out.length <= max && !cut) || s <= min) {
+      if (out.length > max) { out.length = max; while (W(out[max - 1] + "…") > w) out[max - 1] = out[max - 1].slice(0, -1); out[max - 1] += "…"; }
+      return { s, lines: out.map((l) => l.trim()) };
+    }
+  }
+}
+async function render() {
+  const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
+  await Promise.all([document.fonts.load(`700 30px "IBM Plex Sans JP"`, txt), document.fonts.load(`800 30px Urbanist`, txt), document.fonts.load(`700 30px Urbanist`, txt)]).catch(() => {});
+  const im = style === "poster" ? await Promise.all(list.map(pic)) : [];
+  if (me !== run) return;
+  const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
+  const block = (m, x, top, w, size, min, max, mid) => { const f = fit(c, m.title, w, size, min, max), lh = f.s * 1.32; let yy = (mid ? top - (f.lines.length * lh) / 2 : top) + f.s; for (const l of f.lines) { text(l, x, yy, `700 ${f.s}px ${EN}`, "#fff"); yy += lh; } };
+  const poster = (i, x, yy, w) => {
+    const h = w * 1.5, p = im[i]; c.save(); c.beginPath(); c.roundRect(x, yy, w, h, w * 0.045); c.clip(); c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h);
+    if (p) { const k = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * k) / 2, yy + (h - p.height * k) / 2, p.width * k, p.height * k); } c.restore();
+  };
+  c.fillStyle = "#111115"; c.fillRect(0, 0, W, H);
+  const M = wide ? 48 : 60, hs = wide ? 38 : 58;
+  text(heading(y), M, wide ? 72 : 112, `800 ${hs}px ${EN}`, "#fff");
+  /* 署名（ロゴと TMDB の表記） */
+  c.font = `800 ${wide ? 24 : 32}px ${EN}`; const a = c.measureText("Cinema").width, b = c.measureText("ladder").width, by = wide ? 68 : H - 48, bx = wide ? W - M - a - b : M;
+  text("Cinema", bx, by, c.font, "#fff"); text("ladder", bx + a, by, c.font, "#E8607A");
+  if (style === "poster") text("Images: TMDB", W - M, H - (wide ? 16 : 48), `500 ${wide ? 14 : 20}px Inter,sans-serif`, "#a0a0ac", "right");
+  const num = (i, x, yy, s) => text(String(i + 1), x, yy, `800 ${s}px ${EN}`, i ? "#fff" : "#E8607A");
+  if (style === "text") {
+    const cols = wide && n > 5 ? 2 : 1, per = Math.ceil(n / cols), top = wide ? 112 : 160, area = H - top - (wide ? 36 : 110), rh = Math.min(area / per, wide ? 112 : 150), cw = (W - M * 2 - (cols - 1) * 40) / cols, ns = wide ? 44 : 60;
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + 40), yy = top + (i % per) * rh; c.fillStyle = "#2c2c35"; c.fillRect(x, yy, cw, 2); num(i, x, yy + rh / 2 + ns * 0.36, ns); const nx = ns * 1.55; block(m, x + nx, yy + rh / 2, cw - nx, wide ? 30 : 40, wide ? 20 : 26, 2, true); });
+  } else if (wide) {
+    const pw = 272, top = 108; poster(0, M, top, pw); num(0, M, top + pw * 1.5 + 66, 62); block(list[0], M + 48, top + pw * 1.5 + 50, pw - 48, 26, 17, 2, true);
+    const gx = M + pw + 44, cw = (W - M - gx) / 3, rows = Math.max(1, Math.ceil((n - 1) / 3)), sw = rows === 3 ? 98 : rows === 2 ? 128 : 150, rh = rows === 3 ? 164 : rows === 2 ? 236 : 260;
+    list.slice(1).forEach((m, k) => { const x = gx + (k % 3) * cw, yy = top + Math.floor(k / 3) * rh, tx = x + sw + 14; poster(k + 1, x, yy, sw); num(k + 1, tx, yy + 32, 38); block(m, tx, yy + 44, cw - sw - 30, 20, 15, rows === 3 ? 4 : 5); });
+  } else {
+    const pw = 280, top = 168; poster(0, M, top, pw); num(0, M + pw + 36, top + 96, 120); block(list[0], M + pw + 36, top + 136, W - M * 2 - pw - 36, 48, 30, 4);
+    const cw = (W - M * 2) / 3, rows = Math.max(1, Math.ceil((n - 1) / 3)), sw = rows === 3 ? 126 : 140, rh = rows === 3 ? 208 : 250;
+    list.slice(1).forEach((m, k) => { const x = M + (k % 3) * cw, yy = 634 + Math.floor(k / 3) * rh, tx = x + sw + 16; poster(k + 1, x, yy, sw); num(k + 1, tx, yy + 42, 50); block(m, tx, yy + 58, cw - sw - 34, 24, 17, 4); });
+  }
+  const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
+  blob = out; const old = $("#pic").src; $("#pic").src = URL.createObjectURL(blob); if (old) URL.revokeObjectURL(old);
+  $("#pic").alt = heading(y) + "。" + list.map((m, i) => `${i + 1}位 ${m.title}`).join("、"); $("#save").disabled = false;
+}
+const press = () => { $$("[data-s]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === style)); $$("[data-r]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === ratio)); $("#save").disabled = true; render(); };
+$$("[data-s]").forEach((b) => b.addEventListener("click", () => { style = b.dataset.s; press(); }));
+$$("[data-r]").forEach((b) => b.addEventListener("click", () => { ratio = b.dataset.r; press(); }));
+const show = (id) => { for (const s of ["edit", "done", "view"]) $("#" + s).hidden = s !== id; scrollTo(0, 0); };
+$("#make").addEventListener("click", () => {
+  show("done"); press(); $("#open").href = link();
+  $("#code").value = `<iframe src="${link("&embed=1")}" width="100%" height="420" style="border:0" loading="lazy" title="${heading(y)}"></iframe>`; $("#frame").src = link("&embed=1");
+});
+$("#back").addEventListener("click", () => show("edit"));
+$("#save").addEventListener("click", async () => {
+  const f = new File([blob], `cinemaladder-best-${y}.png`, { type: "image/png" });
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {});
+  const a = document.createElement("a"); a.href = $("#pic").src; a.download = f.name; a.click();
+});
+const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => toast("コピーできませんでした"));
+$("#share").addEventListener("click", () => { const t = heading(y); navigator.share ? navigator.share({ title: t, text: t, url: link() }).catch(() => {}) : copy(link(), "リンクをコピーしました"); });
+$("#copy").addEventListener("click", () => copy($("#code").value, "コードをコピーしました"));
+$("#demo").addEventListener("click", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  list = films.filter((m) => m.poster && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 10).map(({ id, title, date, poster }) => ({ id, title, date, poster }));
+  keep(); draw(); show("edit");
+});
+
+/* ===== 開始 ===== */
+fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").outerHTML = s.replace("<svg", '<svg aria-hidden="true"'); }).catch(() => {});
+(async () => {
+  await load();
+  const ids = [...new Set((P.get("f") || "").split("-").filter((s) => /^\d{1,9}$/.test(s)).map(Number))].slice(0, MAX);
+  if (!ids.length) { restore(); draw(); return show("edit"); }
+  if (P.get("embed")) document.documentElement.classList.add("embed");
+  const v = (await Promise.all(ids.map(film))).filter(Boolean);
+  document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = "/best?y=" + y;
+  $("#vlist").innerHTML = v.map((m, i) => `<li><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span><a href="/?f=${m.id}" target="${P.get("embed") ? "_blank" : "_self"}" aria-label="${i + 1}位 ${esc(m.title)}"></a></li>`).join("");
+  $("#demo").hidden = true; show("view");
+})();
+</script>
+</html>
