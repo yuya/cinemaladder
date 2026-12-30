@@ -158,7 +158,7 @@ function label(dir){const m=list[cur];if(!m)return;fit(m.title);
   if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
   const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
   $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks();links()}
-function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"外す":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
+function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
 const max=()=>list.length-1;
@@ -196,7 +196,7 @@ function film(){const f=$("#film");if(!f.children.length)f.innerHTML=Array.from(
   const n=$("#next");weeks();n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX)}
 $("#film").onclick=e=>{const b=e.target.closest("button");if(!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
 function press(){rest();if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(mode==="rank")return grab();const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
-  if(at>=0){pick.splice(at,1);save();tone(300,140,.16,.16);draw();okLabel();film();return say("外しました")}
+  if(at>=0){pick.splice(at,1);save();tone(300,140,.16,.16);draw();okLabel();film();return say("解除しました")}
   if(pick.length>=MAX){el&&wa(el.firstChild,[0,-10,10,-6,6,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320,easing:"linear"});tone(160,120,.14,.18,"square");return say("10本そろっています")}
   $("#undo").hidden=true;pick.push(m);save();to(cur,12);draw();okLabel();
   const n=pick.length-1,f=262*2**(SCALE[n]/12);tone(130,55,.16,.5,"sine");tone(f,f,.22,.16,"triangle",70);tone(f*1.5,f*1.5,.3,.1,"triangle",150);buzz([18,30,10]);
