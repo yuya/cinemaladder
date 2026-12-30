@@ -112,6 +112,15 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #ms{position:absolute;left:0;right:0;top:-2px;z-index:3;display:none}
 /* ひとこと・さがす */
 #undo{position:absolute;z-index:7;left:50%;top:-24px;translate:-50% 0;background:var(--cream);color:var(--ink);padding:0 6px 0 18px;border-radius:24px;white-space:nowrap;font-weight:700;display:flex;align-items:center;box-shadow:0 4px 0 #0003}#undo button{font-weight:700;color:#b4233c;padding:0 12px;height:46px}
+/* 作品の詳細：Cinemaladder 本体の作品ページを、下からせり上がる板の中に開く */
+#sh{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:640px;height:min(88dvh,820px);max-height:none;border:0;padding:0;border-radius:18px 18px 0 0;background:#111115;color:#fff;overflow:hidden;translate:0 var(--y,0)}
+#sh[open]{display:flex;flex-direction:column;animation:up .38s cubic-bezier(.2,.9,.3,1)}#sh.out{animation:down .22s ease-in both}
+#sh::backdrop{background:#000a}
+@keyframes up{from{transform:translateY(100%)}}@keyframes down{to{transform:translateY(100%)}}
+.sg{flex:none;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px 0 16px;font-weight:700;font-size:14px;position:relative;touch-action:none;cursor:grab}
+.sg::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#5a5a66}
+#sh iframe{flex:1;width:100%;border:0;background:#111115;opacity:0;transition:opacity .2s}#sh iframe.ok{opacity:1}
+#of button{text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:12px;margin:-12px 0}
 #fd{position:fixed;inset:0;z-index:20;background:#17171cf5;color:#fff;padding:calc(12px + var(--sat)) 16px 16px;display:flex;flex-direction:column;gap:12px}
 #fd form{display:flex;gap:8px}#fd input{flex:1;height:50px;border:0;border-radius:14px;background:#fff;color:var(--ink);padding:0 16px;font-size:16px;-webkit-user-select:text;user-select:text}
 #res{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;align-content:start}
@@ -141,6 +150,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <nav class="lk" id="lkl" aria-label="この作品を調べる"></nav><nav class="lk" id="lkr" aria-label="この作品の情報"></nav>
   <button class="sd" id="next"></button>
 </div>
+<dialog id="sh" aria-label="作品の詳細"><div class="sg"><span>作品の詳細</span><button type="button" class="ic" id="sx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></dialog>
 <div id="fd" hidden><form><input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search"><button type="button" class="ic" id="fx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="res"></div><p style="margin:0;font-size:12px;color:#ffffffa6">作品の一覧は、<a style="color:inherit" href="https://ja.wikipedia.org/wiki/2026%E5%B9%B4%E3%81%AE%E6%97%A5%E6%9C%AC%E5%85%AC%E9%96%8B%E6%98%A0%E7%94%BB" target="_blank" rel="noopener">Wikipedia「2026年の日本公開映画」</a>（CC BY-SA 4.0）をもとにしています。画像と作品情報は TMDB から取得しています。</p></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -289,10 +299,19 @@ const EN=encodeURIComponent,LK=[["l","Filmarks","/icons/filmarks.png",m=>"https:
 for(const[s,n,ic]of LK)$("#lk"+s).insertAdjacentHTML("beforeend",`<a target="_blank" rel="noopener" title="${n}" aria-label="${n}で開く"><i style="background-image:url(${ic})"></i></a>`);
 const LA=[...document.querySelectorAll(".lk a")],info=new Map();let lt,pt;
 const POS="cl_flow_pos",keepPos=()=>{const m=list[cur];if(ready&&mode==="pick"&&m)try{localStorage.setItem(POS,m.id)}catch{}};addEventListener("pagehide",keepPos);
+/* 作品の詳細を板で開く。中身は本体の /?f=番号 そのもの（同じサイトなので、検索欄やフッターなど板に要らない部分だけ隠す）。
+   iframe は毎回作り直す（使い回すとブラウザの「戻る」の履歴が増えるため） */
+const SH=$("#sh");
+function sheet(m){if(SH.open)return;const f=document.createElement("iframe");f.title=m.title+"の詳細";f.onload=()=>{try{const d=f.contentDocument,c=d.createElement("style");c.textContent="body>header,.envbadge,.topwrap,.guide,body>footer,.ringnav,.now>.k{display:none!important}main{padding-top:4px!important}";d.head.append(c);d.documentElement.dataset.theme="dark"}catch{}f.classList.add("ok")};f.src="/?f="+m.id;SH.append(f);SH.style.removeProperty("--y");SH.showModal();tone(260,520,.16,.12)}
+function unsheet(){if(!SH.open||SH.classList.contains("out"))return;const end=()=>{SH.classList.remove("out");SH.close();SH.querySelector("iframe")?.remove()};if(RM)return end();SH.classList.add("out");setTimeout(end,210)}
+$("#sx").onclick=unsheet;SH.addEventListener("cancel",e=>{e.preventDefault();unsheet()});SH.addEventListener("click",e=>{if(e.target===SH)unsheet()});
+for(const t of["keydown","wheel"])SH.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+{const g=$(".sg");let y0=null,d=0;g.onpointerdown=e=>{if(e.target.closest("button"))return;y0=e.clientY;d=0;g.setPointerCapture(e.pointerId)};g.onpointermove=e=>{if(y0===null)return;d=Math.max(0,e.clientY-y0);SH.style.setProperty("--y",d+"px")};g.onpointerup=g.onpointercancel=()=>{if(y0===null)return;y0=null;if(d>90)unsheet();else SH.style.removeProperty("--y")}}
+LA[LK.findIndex(l=>l[3]({id:1,title:""})==="/?f=1")].onclick=e=>{if(e.metaKey||e.ctrlKey||!list[cur])return;e.preventDefault();sheet(list[cur])};
 /* 公式サイトと公式 X は、作品の上で止まってから取りに行く（回している間は取らない） */
-function links(){const m=list[cur];if(!m)return;clearTimeout(pt);pt=setTimeout(keepPos,300);LK.forEach((l,i)=>LA[i].href=l[3](m));clearTimeout(lt);const o=$("#of");o.replaceChildren();if(mode!=="pick")return;
+function links(){const m=list[cur];if(!m)return;clearTimeout(pt);pt=setTimeout(keepPos,300);LK.forEach((l,i)=>LA[i].href=l[3](m));clearTimeout(lt);const o=$("#of");o.replaceChildren();if(mode!=="pick"){o.innerHTML="<button>詳細を見る</button>";o.firstChild.onclick=()=>sheet(m);return}
   const show=d=>{if(list[cur]?.id!==m.id||!d)return;o.innerHTML=(d.homepage?`<a href="${esc(d.homepage)}" target="_blank" rel="noopener">公式サイト</a>`:"")+(d.x?`<a href="https://x.com/${esc(d.x)}" target="_blank" rel="noopener">公式X</a>`:"")};
-  if(info.has(m.id))return show(info.get(m.id));lt=setTimeout(async()=>{const d=await fetch("/api/movie?id="+m.id).then(r=>r.ok?r.json():null).catch(()=>null);if(d)info.set(m.id,d);show(d)},450)}
+  if(info.has(m.id))return show(info.get(m.id));lt=setTimeout(async()=>{const d=await fetch("/api/movie?v=2&id="+m.id).then(r=>r.ok?r.json():null).catch(()=>null);if(d)info.set(m.id,d);show(d)},450)}
 /* ===== 週のバー：なぞるとその週でいちばん話題の作品へ。選んだ作品の点には灯りがともる ===== */
 const yr=$("#yr"),cv=$("#yr canvas"),DAY=864e5,Y0=Date.UTC(2026,0,1),OFF=(new Date(Y0).getUTCDay()+2)%7,NW=Math.floor((364+OFF)/7)+1;
 const wkOf=m=>m.date?.startsWith("2026")?Math.floor(((Date.parse(m.date)-Y0)/DAY+OFF)/7):-1,wkDay=w=>new Date(Math.max(Y0,Y0+(w*7-OFF)*DAY));
