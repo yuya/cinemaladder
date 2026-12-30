@@ -282,7 +282,7 @@ let style = "grid", ratio = "wide", blob = null, run = 0;
 try { style = localStorage.getItem("cl_best_style2") || style; } catch (e) {}
 const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;
 const LAYS = [
-  ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(20 + i * 14, 8, 11, 16) + R(20 + i * 14, 33, 11, 16) + R(23 + i * 14, 26, 5, 1.5) + R(23 + i * 14, 51, 5, 1.5)).join("") + R(6, 9, 9, 3) + R(6, 14, 7, 3)],
+  ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(8 + i * 16, 7, 12, 18) + R(8 + i * 16, 33, 12, 18)).join("")],
   ["podium", "表彰台", "トップ3", R(34, 7, 24, 36) + R(11, 17, 18, 27) + R(63, 17, 18, 27)],
   ["three", "大きく3枚", "トップ3", R(0, 0, 45, 58) + R(47, 0, 22, 58) + R(71, 0, 21, 58)],
   ["big", "1位を大きく", "トップ10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
@@ -346,22 +346,29 @@ async function render() {
   const sign = (x, yy, s = wide ? 24 : 32) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width, b = c.measureText("ladder").width; text("Cinema", x - a - b, yy, c.font, "#fff"); text("ladder", x - b, yy, c.font, "#E8607A"); };
   const credit = () => { if (style !== "text" && style !== "grid") text("Images: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 16 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
   if (style === "grid") {
-    /* ギャラリー：くすんだ淡い単色に、同じ大きさのポスターを均等に並べ、小さな番号と題名を下に添える。地の色は1位のポスターの色合いから */
-    const hue = /hsl\(([\d.]+)/.exec(tint(im[0]))?.[1], ink = "#23232b", soft = "#23232bb3";
-    c.fillStyle = hue ? `hsl(${hue} 17% 75%)` : "#b7b9c4"; c.fillRect(0, 0, W, H);
-    const mn = (px, wt = 700) => S(0, px, wt), nf = (px) => `600 ${px}px "Oswald",${EN}`;
-    const A = wide ? { x: 316, y: 34, w: 132, gx: 44, row: 291, cols: 5, skip: 0, num: 15, t: 15, min: 11 } : { x: 60, y: 72, w: 190, gx: 66, row: 412, cols: 4, skip: 2, num: 21, t: 21, min: 15 };
-    list.forEach((m, i) => {
-      const k = i + A.skip, x = A.x + (k % A.cols) * (A.w + A.gx), yy = A.y + Math.floor(k / A.cols) * A.row, h = A.w * 1.5, cx = x + A.w / 2;
-      c.save(); c.shadowColor = "#1a1a2e66"; c.shadowBlur = A.w * 0.09; c.shadowOffsetY = A.w * 0.025; c.fillStyle = "#8a8c98"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.restore();
-      text(String(i + 1).padStart(2, "0"), cx, yy + h + A.num * 1.75, nf(A.num), ink, "center");
-      const f = fit(c, m.title, A.w + A.gx * 0.7, A.t, A.min, 2, `400 0px ${EN}`); f.lines.forEach((l, q) => text(l, cx, yy + h + A.num * 1.75 + A.t * 0.5 + (q + 0.92) * f.s * 1.3, mn(f.s, 400), ink, "center"));
-    });
-    /* 見出しと署名：横長は左の列、縦長は左上の2マス */
-    const big = wide ? 40 : 66, hd = y === "all" ? "オールタイム" : null, ty = wide ? 34 : 72;
-    if (hd) text(hd, M, ty + big * 0.86, mn(big * 0.8), ink); else { text(y, M - 2, ty + big * 1.5, nf(big * 1.75), ink); }
-    (wide ? ["映画", "トップ10"] : ["映画トップ10"]).forEach((t, q) => { let x = M; const yy = ty + big * (hd ? 2.2 : 2.85) + q * big * 1.3; for (const part of t.split(/(\d+)/)) { if (!part) continue; const ft = /\d/.test(part) ? nf(big * 1.02) : mn(big); text(part, x, yy, ft, ink); x += c.measureText(part).width + (/\d/.test(part) ? 0 : big * 0.06); } });
-    const s = wide ? 22 : 32, ly = wide ? H - 52 : 72 + 285 - 32; c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width; text("Cinema", M, ly, c.font, ink); text("ladder", M + a, ly, c.font, "#b4233c"); text("Images: TMDB", M, ly + s * 0.95, S(0, wide ? 12 : 17, 400), soft);
+    /* ギャラリー：灯りの落ちた映画館。黒地に、幕のひだ・上から落ちる光・フィルムの粒子をうっすら重ね、同じ大きさのポスターを均等に並べる */
+    const hue = /hsl\(([\d.]+)/.exec(tint(im[0]))?.[1] || 230;
+    c.fillStyle = "#0c0c0f"; c.fillRect(0, 0, W, H);
+    for (let x = 0; x < W; x += 2) { const u = x / W * (wide ? 34 : 24), f = Math.sin(u * 2.1 + Math.sin(u * 0.7) * 1.6) * 0.6 + Math.sin(u * 5.3 + 1) * 0.25; c.fillStyle = f > 0 ? `rgba(255,255,255,${f * 0.085})` : `rgba(0,0,0,${-f * 0.6})`; c.fillRect(x, 0, 2, H); }
+    const glow = (x, yy, r, sy, a, col) => { c.save(); c.translate(x, yy); c.scale(1, sy); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); for (let k = 0; k <= 8; k++) g.addColorStop(k / 8, col(a * (1 - k / 8) ** 2)); c.fillStyle = g; c.fillRect(-r, -r, r * 2, r * 2); c.restore(); };
+    glow(W / 2, -H * 0.05, W * 0.75, wide ? 0.75 : 1.1, 0.27, (a) => `rgba(236,232,255,${a})`); glow(W / 2, H * 0.55, W * 0.7, wide ? 0.6 : 1, 0.34, (a) => `hsla(${hue},50%,34%,${a})`);
+    const vg = c.createLinearGradient(0, 0, 0, H); vg.addColorStop(0.55, "#0000"); vg.addColorStop(1, "#000000a6"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    { const t = document.createElement("canvas"); t.width = t.height = 256; const q = t.getContext("2d"), d = q.createImageData(256, 256); let r = 7; for (let k = 0; k < d.data.length; k += 4) { r = (r * 16807) % 2147483647; const v = r & 255; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 13; } q.putImageData(d, 0, 0); c.fillStyle = c.createPattern(t, "repeat"); c.fillRect(0, 0, W, H); }
+    /* 段の分け方。縦長の10本は 3・4・3 */
+    const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
+    const A = wide ? { w: rows[1] ? 138 : 190, gx: rows[1] ? 84 : 44, num: 16, t: 15, min: 11 } : { w: 204, gx: 48, num: 22, t: 21, min: 15 }, h = A.w * 1.5, cap = A.num * 1.75 + A.t * 3.1, rg = wide ? 12 : 26;
+    let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2 - (wide ? 4 : 6), i = 0;
+    for (const k of rows) {
+      let x = (W - k * A.w - (k - 1) * A.gx) / 2;
+      for (let q = 0; q < k; q++, i++, x += A.w + A.gx) {
+        const cx = x + A.w / 2;
+        c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.2; c.shadowOffsetY = A.w * 0.06; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
+        text(String(i + 1).padStart(2, "0"), cx, yy + h + A.num * 1.75, `600 ${A.num}px "Oswald",${EN}`, "#fff", "center");
+        const f = fit(c, list[i].title, A.w + A.gx * 0.7, A.t, A.min, 2, `400 0px ${EN}`); f.lines.forEach((l, z) => text(l, cx, yy + h + A.num * 1.75 + A.t * 0.5 + (z + 0.92) * f.s * 1.3, S(0, f.s, 400), "#ffffffd9", "center"));
+      }
+      yy += h + cap + rg;
+    }
+    text("Source: TMDB", W - (wide ? 18 : 28), H - (wide ? 12 : 22), S(0, wide ? 11 : 16, 400), "#ffffff80", "right");
   } else if (style === "podium") {
     title(); sign(W - M, wide ? 64 : 92);
     const P = wide ? [[600, 98, 272], [262, 180, 208], [938, 180, 208]] : [[540, 150, 410], [285, 872, 232], [795, 872, 232]];
