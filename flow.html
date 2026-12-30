@@ -50,14 +50,14 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #film button.f{color:#0000}#film button.cur{box-shadow:0 0 0 3px var(--pink)}
 #film.done{overflow:clip}#film.done::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#ffd27acc 48%,#fff 52%,#0000 70%);animation:leak 1.1s ease-out both;pointer-events:none}
 @keyframes leak{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-/* 順位の画面：ホイールを消し、フィルムを5コマ×2段に大きくする。コマを指で動かして並べ替える。選んでいるコマ以外は小さく揺れる */
+/* 順位の画面：ホイールを消し、フィルムを5コマ×2段に大きくする。コマを指で動かして並べ替える。コマを押すか長押しすると、選んでいるコマ以外が揺れる（.wig）。何もないところを押すと止まる */
 .rank #wh,.rank #yr{display:none}
 .rank #film{--h:min(108px,14.5vh,(100vw - 72px)*.3);grid-template-columns:repeat(5,calc(var(--h)*2/3));justify-content:center;gap:24px 9px;padding:14px 0;touch-action:none;
   background-image:repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:100% 4px;background-position:3px 4px,3px calc(50% - 6px),3px calc(50% + 6px),3px calc(100% - 4px)}
 .rank #film button{height:var(--h);max-height:none;border-radius:5px;cursor:grab;touch-action:none;overflow:visible;display:grid;place-items:end start;padding:0 0 3px 5px;font-size:calc(var(--h)*.3);-webkit-user-select:none;user-select:none}
 .rank #film button.f{color:#fff;text-shadow:0 1px 6px #000,0 0 3px #000c}
 .rank #film button:not(.f){opacity:.35;font-size:13px;place-items:center;padding:0}
-.rank #film button.f:not(.cur){animation:wig .3s ease-in-out infinite alternate}.rank #film button:nth-child(3n+2){animation-duration:.27s!important;animation-delay:-.11s!important}.rank #film button:nth-child(3n){animation-duration:.33s!important;animation-delay:-.2s!important}
+.rank #film.wig button.f:not(.cur){animation:wig .3s ease-in-out infinite alternate}.rank #film button:nth-child(3n+2){animation-duration:.27s!important;animation-delay:-.11s!important}.rank #film button:nth-child(3n){animation-duration:.33s!important;animation-delay:-.2s!important}
 @keyframes wig{from{rotate:-1.3deg}to{rotate:1.3deg}}
 #film button[data-d]{z-index:9;cursor:grabbing;box-shadow:0 0 0 3px var(--pink),0 14px 26px #000c!important;scale:1.14}
 .rank #dk{min-height:calc(76px + var(--sab));padding:0 0 var(--sab);place-items:center}.rank .sd{bottom:calc(12px + var(--sab))}
@@ -247,22 +247,26 @@ async function fetchFrame(m,el,slot,done){if(!el||!slot||RM)return done();
   await Promise.all([go(f,[box(R,16,6),box(S,3,1)],360,E),go(e,[{transform:`translate(${R.left}px,${R.top}px)`},{transform:`translate(${S.left}px,${S.top}px) scale(${S.width/R.width},${S.height/R.height})`}],360,E)]);
   done();f.remove();e.remove()}
 $("#ok").onclick=press;
-/* ===== 順位決め：つかんで、回して、置く ===== */
+/* ===== 順位決め：コマを指で動かす ===== */
 /* フィルムのコマを動かす。いまの場所から新しい場所へ滑らせる（FLIP） */
 const slide=(els,f,d=260)=>{const a=els.map(e=>[e.offsetLeft,e.offsetTop]);f();els.forEach((e,i)=>{const x=a[i][0]-e.offsetLeft,y=a[i][1]-e.offsetTop;if((x||y)&&!RM)e.animate([{translate:`${x}px ${y}px`},{translate:"0px 0px"}],{duration:d,easing:"cubic-bezier(.2,.9,.3,1)"})})};
 function reorder(a,b,held){const F=$("#film"),els=[...F.children],e=els[a];slide(els.filter(x=>x!==held),()=>{/* つかんでいるコマは動かさず、まわりを入れ替える（iPhone で指が外れないように） */if(b>a)for(let i=a+1;i<=b;i++)F.insertBefore(els[i],e);else for(let i=a-1;i>=b;i--)F.insertBefore(els[i],e.nextSibling)});
   pick.splice(b,0,pick.splice(a,1)[0]);list=[...pick];save();pos=b;vel=0;coast=null;cur=-1;month=0;pool.forEach(o=>o.k=null);buzz(6);draw()}
-{const F=$("#film");let g=null;
+{const F=$("#film");let g=null,o=null;
+  const lift=()=>{if(!g||g.on)return;g.on=true;F.classList.add("wig");g.b.setAttribute("data-d","");buzz(12)};
+  /* 何もないところ（ボタン・リンク・ポスター以外）を押したら、揺れを止める */
+  addEventListener("pointerdown",e=>{o=mode==="rank"&&!document.elementsFromPoint(e.clientX,e.clientY).some(x=>x.closest("button,a,.c"))?[e.clientX,e.clientY]:null},true);
+  addEventListener("pointerup",e=>{if(o&&Math.hypot(e.clientX-o[0],e.clientY-o[1])<8)F.classList.remove("wig");o=null},true);
   F.addEventListener("pointerdown",e=>{const b=e.target.closest("button.f");if(mode!=="rank"||!b||e.button||g)return;e.preventDefault();F.setPointerCapture(e.pointerId);const i=+b.dataset.n;
-    g={b,id:e.pointerId,x:e.clientX-b.offsetLeft,y:e.clientY-b.offsetTop,sx:e.clientX,sy:e.clientY,on:false};to(i,12);tone(300,460,.09,.12)});
-  F.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;if(!g.on){if(Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<5)return;g.on=true;g.b.setAttribute("data-d","");buzz(12)}
+    g={b,id:e.pointerId,x:e.clientX-b.offsetLeft,y:e.clientY-b.offsetTop,sx:e.clientX,sy:e.clientY,on:false,t:setTimeout(lift,380)};to(i,12);tone(300,460,.09,.12)});
+  F.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;if(!g.on){if(Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<5)return;lift()}
     const w=g.b.offsetWidth,h=g.b.offsetHeight,X=e.clientX-g.x,Y=e.clientY-g.y,els=[...F.children].slice(0,pick.length);let n=0,best=1e9;els.forEach((q,i)=>{const d=Math.hypot(q.offsetLeft-X,(q.offsetTop-Y)*1.1);if(d<best){best=d;n=i}});
     const i=+g.b.dataset.n;if(n!==i)reorder(i,n,g.b);g.b.style.translate=`${X-g.b.offsetLeft}px ${Y-g.b.offsetTop}px`});
-  const drop=e=>{if(!g||e.pointerId!==g.id)return;const b=g.b,t=b.style.translate;if(g.on){b.style.translate="";b.removeAttribute("data-d");wa(b,[{translate:t,scale:1.14,zIndex:9},{translate:"0px 0px",scale:1,zIndex:9}],{duration:240});tone(150,60,.14,.35,"sine");buzz(16)}g=null};
+  const drop=e=>{if(!g||e.pointerId!==g.id)return;const b=g.b,t=b.style.translate||"0px 0px";clearTimeout(g.t);if(e.type==="pointerup")F.classList.add("wig");if(g.on){b.style.translate="";b.removeAttribute("data-d");wa(b,[{translate:t,scale:1.14,zIndex:9},{translate:"0px 0px",scale:1,zIndex:9}],{duration:240});tone(150,60,.14,.35,"sine");buzz(16)}g=null};
   F.addEventListener("pointerup",drop);F.addEventListener("pointercancel",drop);
   F.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],b=e.target.closest("button.f");if(mode!=="rank"||!d||!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.n,n=i+d;if(n>=0&&n<pick.length){reorder(i,n);b.focus()}})}
 function go(m){const F=$("#film"),els=[...F.children],a=els.map(e=>e.getBoundingClientRect());
-  mode=m;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);document.body.classList.toggle("rank",m==="rank");$("#back").hidden=m==="pick";$("#lkl").hidden=$("#lkr").hidden=m!=="pick";$("#mo").replaceChildren();
+  mode=m;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);document.body.classList.toggle("rank",m==="rank");F.classList.remove("wig");$("#back").hidden=m==="pick";$("#lkl").hidden=$("#lkr").hidden=m!=="pick";$("#mo").replaceChildren();
   if(m==="rank"){list=[...pick];pos=0;ready=true;draw()}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw();rest()}
   $("#wh").setAttribute("aria-valuemax",list.length);
   if(!RM)els.forEach((e,i)=>{const b=e.getBoundingClientRect(),o=a[i];if(o.width&&b.width)e.animate([{transform:`translate(${o.left+o.width/2-b.left-b.width/2}px,${o.top+o.height/2-b.top-b.height/2}px) scale(${o.width/b.width})`},{transform:"none"}],{duration:420,delay:i*14,easing:"cubic-bezier(.2,1,.3,1)",fill:"backwards"})});run()}
