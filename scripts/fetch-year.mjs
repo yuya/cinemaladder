@@ -1,4 +1,4 @@
-// 指定した年に日本で劇場公開された作品を TMDB から集め、data/year-<年>.json に書き出す（「今年のベスト10」の作品を流す画面用。モック）。
+// 指定した年に日本で商業公開された映画を集め（Wikipedia の一覧と TMDB を突き合わせる）、data/year-<年>.json に書き出す（「今年のベスト10」の作品を流す画面用。モック）。
 // 使い方：node scripts/fetch-year.mjs 2026
 import { writeFile, mkdir } from "node:fs/promises";
 
@@ -31,33 +31,6 @@ const JIS1 = (() => {
 })();
 const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.original_title && !/[\u3040-\u30FF]/.test(m.title || "") &&
   [...(m.title || "")].some(c => /\p{Script=Han}/u.test(c) && !JIS1.has(c));
-// グラビアアイドルのイメージビデオは、TMDB に「日本で劇場公開」の作品として登録されていることがあり、成人向けの印も付いていないので、上の条件を通ってしまう。
-// ジャンルがなく評価もほとんどない作品のうち、紹介文に「イメージ映像」「グラビア」などとあるもの、
-// または、出演者が女性1人だけでスタッフの登録がない1時間以上のものは外す（trailadder と同じ判定）
-const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
-  (/イメージ(映像|ビデオ|DVD)|グラビア|グラドル/.test(d.overview || "") ||
-   ((d.credits?.cast || []).length === 1 && d.credits.cast[0].gender === 1 && !(d.credits.crew || []).length && (d.runtime || 0) >= 60));
-
-// ベスト10で流すのは「映画館で公開された映画」だけにする。外す理由を返す（残すなら空文字）
-const why = m => {
-  const g = (m.genres || []).map(x => x.id), v = m.vote_count || 0, kw = (m.keywords?.keywords || []).map(k => k.name).join(","), co = (m.production_companies || []).map(c => c.name).join(",");
-  const pop = m.popularity || 0, known = v >= 10;   // 評価が集まっている作品は、登録の抜けがあっても残す
-  const jp = (m.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [], th = jp.filter(r => r.type === 2 || r.type === 3);
-  if (gravure(m)) return "イメージビデオ";
-  if (/^舞台|舞台[\s「『]|ミュージカル\s?[「『]|THE STAGE|Rule the Stage|Action Stage|STAGE[『\s]|MUSICAL$|シネマ歌舞伎|歌舞伎|劇団「|宝塚/i.test(m.title) || /takarazuka|stage play|stage musical/i.test(kw + co) || th.some(r => /歌舞伎/.test(r.note || ""))) return "舞台";
-  // 検索の候補（worker.js・fetch-titles.mjs）と同じ条件：テレビ映画と、評価の少ない「音楽」だけの作品（コンサートの収録など）
-  // ただし劇場公開のドラマの映画版にも「テレビ映画」が付くことがあるので、注目されているものは残す
-  if (g.includes(10770) && !known && pop < 2.5) return "テレビ映画";
-  if (g.length === 1 && g[0] === 10402 && v < 50) return "コンサート";
-  if (!known && /\b(LIVE|TOUR|CONCERT|FANMEETING)\b|ライブビューイング|LIVE VIEWING/i.test(m.title)) return "コンサート";
-  if (m.runtime > 0 && m.runtime < 40 && !known) return "短編";
-  if (th.length && th.every(r => /festival|映画祭/i.test(r.note || "")) && !known) return "映画祭だけ";
-  // 同じ作品がローマ字や英語の題名で二重に登録されているもの
-  if (m.original_language === "ja" && !known && /^[\x20-\x7e]+$/.test(m.title) && /[\u3040-\u30ff\u3400-\u9fff]/.test(m.original_title || "")) return "題名が日本語でない";
-  // trailadder と同じ条件：YouTube に予告編がない。全国公開の邦画でも TMDB に予告編がないことがあるので、少しでも見られている作品は残す
-  if (!known && pop < 1 && !(m.videos?.results || []).some(x => x.site === "YouTube" && x.key)) return "予告編なし";
-  return "";
-};
 
 const YEAR = /^\d{4}$/.test(process.argv[2] || "") ? process.argv[2] : String(new Date(Date.now() + 9 * 3600e3).getUTCFullYear());
 const from = `${YEAR}-01-01`, to = [`${YEAR}-12-31`, new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)].sort()[0];
@@ -81,26 +54,56 @@ for (const m of results) {
   found.set(m.id, m);
 }
 
-// 2. 作品ごとに日本の公開日を確かめる（一覧の日付は国によって違うことがあるため）。劇場公開（3）を優先し、なければ限定公開（2）
-const list = [...found.values()];
-const items = [], dropped = [];   // dropped：外した作品と理由
-let next = 0;
-await Promise.all(Array.from({ length: 8 }, async () => {
-  while (next < list.length) {
-    const m = list[next++];
-    try {
-      const d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=release_dates,credits,keywords,videos&include_video_language=ja,en,null`);
-      const no = why(d);
-      if (no) { dropped.push({ no, title: m.title, v: m.vote_count || 0, p: Math.round(m.popularity * 10) / 10 }); continue; }
-      const jp = (d.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
-      const date = ((jp.find(d => d.type === 3) || jp.find(d => d.type === 2))?.release_date || "").slice(0, 10);
-      if (date && date >= from && date <= to) {
-        items.push({ id: m.id, title: m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) });
-      }
-    } catch (e) { console.warn(m.title, e.message); }
+// 2. Wikipedia 日本語版の「○年の日本公開映画」（商業公開された映画の一覧。CC BY-SA 4.0）と突き合わせ、載っている作品だけを残す。
+//    TMDB には、舞台・コンサート・イメージビデオ・映画祭だけの短編なども「劇場公開」で登録されているため。使うのは題名と公開日だけ
+const PAGE = `${YEAR}年の日本公開映画`;
+const wj = await (await fetch("https://ja.wikipedia.org/w/api.php?" + new URLSearchParams({ action: "parse", page: PAGE, prop: "wikitext", format: "json", formatversion: "2", redirects: "1" }), { headers: { "User-Agent": "cinemaladder/1.0 (https://cinemaladder.com)" } })).json();
+const wt = (wj.parse?.wikitext || "").split("== 脚注 ==")[0].replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "");
+const wiki = [];
+let wm = 0, wd = 0;
+for (const l of wt.split("\n")) {
+  let x;
+  if ((x = l.match(/^=== *(\d+)月/))) wm = +x[1];
+  else if ((x = l.match(/^\* *(\d+)日/))) wd = +x[1];
+  else if (wm && wd && (x = l.match(/^\*\*+ *(.+)/))) {
+    const t = x[1].replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").split(/[(（]\s*\{\{/)[0].replace(/\{\{.*?\}\}|'{2,}|<[^>]+>/g, "").trim();
+    if (t) wiki.push({ t, date: `${YEAR}-${String(wm).padStart(2, "0")}-${String(wd).padStart(2, "0")}` });
   }
-}));
-const out = items;
+}
+const due = wiki.filter(w => w.date <= to);
+if (due.length < 100) throw new Error(`Wikipedia の一覧を読めませんでした（${due.length}本）`);
+
+const SMALL = { ァ: "ア", ィ: "イ", ゥ: "ウ", ェ: "エ", ォ: "オ", ッ: "ツ", ャ: "ヤ", ュ: "ユ", ョ: "ヨ", ヮ: "ワ" };
+const norm = t => (t || "").normalize("NFKC").toLowerCase().replace(/[ァィゥェォッャュョヮ]/g, c => SMALL[c]).replace(/[^\p{L}\p{N}]|ー/gu, "");
+const digits = t => (t.match(/\d+/g) || []).join();
+const dice = (a, b) => { const g = s => Array.from({ length: s.length - 1 }, (_, i) => s.slice(i, i + 2)), A = g(a), B = g(b); let n = 0; for (const x of A) { const k = B.indexOf(x); if (k >= 0) { n++; B.splice(k, 1); } } return 2 * n / (a.length + b.length - 2 || 1); };
+const gap = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+// 題名が同じ → 片方がもう片方を含む → よく似ている、の順に当てる。後の2つは公開日が10日以内のものだけ
+const pool = [...found.values()].map(m => ({ m, n: norm(m.title) })), used = new Set();
+const tests = [(w, c) => w.n === c.n,
+  (w, c) => gap(w.date, c.m.release_date || "2000") <= 10 && Math.min(w.n.length, c.n.length) >= 3 && (w.n.includes(c.n) || c.n.includes(w.n)),
+  (w, c) => gap(w.date, c.m.release_date || "2000") <= 10 && digits(w.n) === digits(c.n) && dice(w.n, c.n) >= .7];
+for (const w of due) w.n = norm(w.t);
+for (const ok of tests) for (const w of due) {
+  if (w.m) continue;
+  const c = pool.filter(c => !used.has(c.m.id) && ok(w, c)).sort((a, b) => gap(w.date, a.m.release_date || "2000") - gap(w.date, b.m.release_date || "2000"))[0];
+  if (c) { w.m = c.m; used.add(c.m.id); }
+}
+// 3. TMDB に日本の公開日がない作品は、題名で探して補う。成人映画は補わない
+const PINK = /どすけべ|人妻|淫|快楽|裸婦|痴情|愛欲|しゃぶ|ヌード|無防備/;
+const added = [], lost = [];
+for (const w of due.filter(w => !w.m && !PINK.test(w.t))) {
+  const r = (await get("/search/movie?language=ja-JP&region=JP&include_adult=false&query=" + encodeURIComponent(w.t.replace(/[~～〜≪≫＜＞]/g, " "))).catch(() => ({}))).results || [];
+  const c = r.filter(m => !used.has(m.id) && m.poster_path && readable(m.title) && (norm(m.title) === w.n || norm(m.original_title) === w.n) && !(m.release_date > to));
+  // 同じ題名がいくつもあるときは、ここ3年の作品を優先する（古い同名作との取り違えを防ぐ）
+  const near = c.filter(m => +(m.release_date || "").slice(0, 4) >= +YEAR - 3), hit = near.sort((a, b) => b.popularity - a.popularity)[0] || (c.length === 1 ? c[0] : null);
+  if (hit) { w.m = hit; used.add(hit.id); added.push(`${hit.title}(${(hit.release_date || "").slice(0, 4)})`); } else lost.push(w.t);
+}
+const out = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t)).map(({ m, date }) => ({ id: m.id, title: m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) }));
+console.log(`Wikipedia ${due.length}本 → 一致 ${out.length}本`);
+console.log(`補った作品 ${added.length}本：` + added.join("／"));
+console.log(`TMDB で見つからない作品 ${lost.length}本：` + lost.join("／"));
+console.log("Wikipedia にないので外した作品：" + pool.filter(c => !used.has(c.m.id)).sort((a, b) => b.m.popularity - a.m.popularity).slice(0, 60).map(c => c.m.title).join("／"));
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });
