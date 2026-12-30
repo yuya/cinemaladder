@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <title>映画トップ10を作る - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
 <!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
 <style>
@@ -318,11 +318,11 @@ async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder")]).catch(() => {});
+  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder")]).catch(() => {});
   const im = style === "text" ? [await pic(list[0])] : await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
-  const S = (_, px, wt = 700) => `${wt} ${px}px ${EN}`;
+  const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は LINE Seed
   /* 題名。al が center のとき x は中心 */
   const block = (m, x, top, w, size, min, max, al = "left", mid) => { const f = fit(c, m.title, w, size, min, max), lh = f.s * 1.3; let yy = (mid ? top - (f.lines.length * lh) / 2 : top) + f.s; for (const l of f.lines) { text(l, x, yy, S(0, f.s), "#fff", al); yy += lh; } return yy - f.s; };
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
