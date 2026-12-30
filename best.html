@@ -284,11 +284,10 @@ const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx
 const LAYS = [
   ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(8 + i * 16, 7, 12, 18) + R(8 + i * 16, 33, 12, 18)).join("")],
   ["podium", "表彰台", "トップ3", R(34, 7, 24, 36) + R(11, 17, 18, 27) + R(63, 17, 18, 27)],
-  ["three", "大きく3枚", "トップ3", R(0, 0, 45, 58) + R(47, 0, 22, 58) + R(71, 0, 21, 58)],
+  ["three", "大きく3枚", "トップ3", R(4, 7, 27, 41) + R(32.500, 7, 27, 41) + R(61, 7, 27, 41)],
   ["big", "1位を大きく", "トップ10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
   ["film", "フィルム", "トップ10", [0, 1, 2, 3, 4].map((i) => R(5 + i * 17, 6, 13, 20) + R(5 + i * 17, 32, 13, 20)).join("")],
-  ["flow", "カバーフロー", "トップ10", R(32, 6, 28, 42) + [0, 1, 2, 3].map((i) => R(24 - i * 7, 10, 5, 34) + R(63 + i * 7, 10, 5, 34)).join("")],
-  ["text", "文字だけ", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 7 + i * 10, 36, 4) + R(49, 7 + i * 10, 36, 4)).join("")],
+  ["text", "リスト", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 8 + i * 9.500, 26, 3.500) + R(36, 6 + i * 9.500, 5, 7.500) + R(50, 8 + i * 9.500, 26, 3.500) + R(79, 6 + i * 9.500, 5, 7.500)).join("")],
 ];
 if (!LAYS.some((l) => l[0] === style)) style = "grid";
 $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s="${k}"><svg viewBox="0 0 92 58" aria-hidden="true">${g}</svg>${n}<small>${t}</small></button>`).join("");
@@ -306,7 +305,7 @@ function fit(c, text, w, size, min, max, fam = "700 0px " + EN) {
     for (const g of words(text)) {
       if (W(last() + g) <= w || (/^[、。・：:！？!?）)」』～\s]$/.test(g) && last())) out[out.length - 1] += g;
       else if (W(g) <= w) out.push(g);
-      else { if (g.length <= 8) cut = true; for (const ch of g) { if (W(last() + ch) > w) out.push(""); out[out.length - 1] += ch; } }
+      else { if (g.length <= 8) cut = true; for (const ch of g) { if (W(last() + ch) > w && !/[ー・、。！？ぁぃぅぇぉっゃゅょァィゥェォッャュョ]/.test(ch)) out.push(""); out[out.length - 1] += ch; } }
     }
     if ((out.length <= max && !cut) || s <= min) {
       if (out.length > max) { out.length = max; while (W(out[max - 1] + "…") > w) out[max - 1] = out[max - 1].slice(0, -1); out[max - 1] += "…"; }
@@ -328,7 +327,7 @@ async function render() {
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
   await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "LINE Seed JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
-  const im = style === "text" ? [await pic(list[0])] : await Promise.all(list.map(pic));
+  const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
   const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は LINE Seed
@@ -344,73 +343,62 @@ async function render() {
   const title = () => text(head, M, wide ? 66 : 96, S(0, wide ? 36 : 54, 800), "#fff");
   /* 署名（ロゴと TMDB の表記）。x は右端 */
   const sign = (x, yy, s = wide ? 24 : 32) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width, b = c.measureText("ladder").width; text("Cinema", x - a - b, yy, c.font, "#fff"); text("ladder", x - b, yy, c.font, "#E8607A"); };
-  const credit = () => { if (style !== "text" && style !== "grid") text("Images: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 16 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
+  const credit = () => { if (style !== "three" && style !== "grid") text("Images: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 14 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
   if (style === "grid") {
-    /* ギャラリー：灯りの落ちた映画館。黒地に、幕のひだ・上から落ちる光・フィルムの粒子をうっすら重ね、同じ大きさのポスターを均等に並べる */
-    const hue = /hsl\(([\d.]+)/.exec(tint(im[0]))?.[1] || 230;
-    c.fillStyle = "#0c0c0f"; c.fillRect(0, 0, W, H);
-    for (let x = 0; x < W; x += 2) { const u = x / W * (wide ? 34 : 24), f = Math.sin(u * 2.1 + Math.sin(u * 0.7) * 1.6) * 0.6 + Math.sin(u * 5.3 + 1) * 0.25; c.fillStyle = f > 0 ? `rgba(255,255,255,${f * 0.085})` : `rgba(0,0,0,${-f * 0.6})`; c.fillRect(x, 0, 2, H); }
-    const glow = (x, yy, r, sy, a, col) => { c.save(); c.translate(x, yy); c.scale(1, sy); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); for (let k = 0; k <= 8; k++) g.addColorStop(k / 8, col(a * (1 - k / 8) ** 2)); c.fillStyle = g; c.fillRect(-r, -r, r * 2, r * 2); c.restore(); };
-    glow(W / 2, -H * 0.05, W * 0.75, wide ? 0.75 : 1.1, 0.27, (a) => `rgba(236,232,255,${a})`); glow(W / 2, H * 0.55, W * 0.7, wide ? 0.6 : 1, 0.34, (a) => `hsla(${hue},50%,34%,${a})`);
-    const vg = c.createLinearGradient(0, 0, 0, H); vg.addColorStop(0.55, "#0000"); vg.addColorStop(1, "#000000a6"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
-    { const t = document.createElement("canvas"); t.width = t.height = 256; const q = t.getContext("2d"), d = q.createImageData(256, 256); let r = 7; for (let k = 0; k < d.data.length; k += 4) { r = (r * 16807) % 2147483647; const v = r & 255; d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 13; } q.putImageData(d, 0, 0); c.fillStyle = c.createPattern(t, "repeat"); c.fillRect(0, 0, W, H); }
+    /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「01 題名」を1行で添える（長い題名は2行まで） */
+    c.fillStyle = "#141418"; c.fillRect(0, 0, W, H); c.fillStyle = "#ffffff14"; for (let yy = 4; yy < H; yy += 9) for (let x = 4; x < W; x += 9) { c.beginPath(); c.arc(x, yy, 2, 0, 7); c.fill(); }
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0000"); bg.addColorStop(1, "#000000b3"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     /* 段の分け方。縦長の10本は 3・4・3 */
     const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
-    const A = wide ? { w: rows[1] ? 138 : 190, gx: rows[1] ? 84 : 44, num: 16, t: 15, min: 11 } : { w: 204, gx: 48, num: 22, t: 21, min: 15 }, h = A.w * 1.5, cap = A.num * 1.75 + A.t * 3.1, rg = wide ? 12 : 26;
-    let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2 - (wide ? 4 : 6), i = 0;
+    const A = wide ? (rows[1] ? { w: 148, gx: 74, num: 20, t: 17, min: 13 } : { w: 196, gx: 34, num: 24, t: 19, min: 14 }) : { w: 222, gx: 36, num: 28, t: 23, min: 17 }, h = A.w * 1.5, cap = 12 + A.t * 2.6, rg = wide ? 12 : 22, nw = A.num * 1.55;
+    let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg - (wide ? 16 : 20)) / 2, i = 0;
     for (const k of rows) {
       let x = (W - k * A.w - (k - 1) * A.gx) / 2;
       for (let q = 0; q < k; q++, i++, x += A.w + A.gx) {
-        const cx = x + A.w / 2;
-        c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.2; c.shadowOffsetY = A.w * 0.06; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        text(String(i + 1).padStart(2, "0"), cx, yy + h + A.num * 1.75, `600 ${A.num}px "Oswald",${EN}`, "#fff", "center");
-        const f = fit(c, list[i].title, A.w + A.gx * 0.7, A.t, A.min, 2, `400 0px ${EN}`); f.lines.forEach((l, z) => text(l, cx, yy + h + A.num * 1.75 + A.t * 0.5 + (z + 0.92) * f.s * 1.3, S(0, f.s, 400), "#ffffffd9", "center"));
+        c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
+        const b1 = yy + h + 12 + A.t * 0.95; text(String(i + 1).padStart(2, "0"), x, b1 + A.num * 0.06, `600 ${A.num}px "Oswald",${EN}`, "#fff");
+        const f = fit(c, list[i].title, A.w + Math.min(A.gx - 14, 44) - nw, A.t, A.min, 2, `400 0px ${EN}`); f.lines.forEach((l, z) => text(l, x + nw, b1 + z * f.s * 1.3, S(0, f.s, 400), "#ffffffe6"));
       }
       yy += h + cap + rg;
     }
-    text("Source: TMDB", W - (wide ? 18 : 28), H - (wide ? 12 : 22), S(0, wide ? 11 : 16, 400), "#ffffff80", "right");
+    const sz = wide ? 17 : 24, by = H - (wide ? 14 : 24), ex = W - (wide ? 20 : 42); sign(ex, by, sz); c.font = `800 ${sz}px ${LOGO}`; text("Source: TMDB", ex - c.measureText("Cinemaladder").width - 14, by, S(0, wide ? 11 : 16, 400), "#ffffff8c", "right");
   } else if (style === "podium") {
     title(); sign(W - M, wide ? 64 : 92);
     const P = wide ? [[600, 98, 272], [262, 180, 208], [938, 180, 208]] : [[540, 150, 410], [285, 872, 232], [795, 872, 232]];
-    [1, 2, 0].forEach((i) => { if (!list[i]) return; const [cx, yy, w] = P[i], x = cx - w / 2; poster(i, x, yy, w, 40); num(i, x - w * 0.09, yy + w * 0.46, w * (i ? 0.56 : 0.62)); block(list[i], cx, yy + w * 1.5 + 16, wide ? (i ? 300 : 340) : i ? 440 : 900, wide ? (i ? 22 : 28) : i ? 28 : 44, wide ? 16 : 20, wide && !i ? 2 : 2, "center"); });
+    [1, 2, 0].forEach((i) => { if (!list[i]) return; const [cx, yy, w] = P[i], x = cx - w / 2; poster(i, x, yy, w, 40); num(i, x - w * 0.09, yy + w * 0.46, w * (i ? 0.56 : 0.62)); block(list[i], cx, yy + w * 1.5 + 16, wide ? (i ? 300 : 340) : i ? 440 : 900, wide ? (i ? 22 : 28) : i ? 28 : 44, wide ? 16 : 20, !wide && !i ? 1 : 2, "center"); });
   } else if (style === "three") {
-    const B = wide ? [[0, 0, 560, H], [566, 0, 314, H], [886, 0, 314, H]] : [[0, 0, W, 790], [0, 796, 537, 554], [543, 796, 537, 554]];
-    list.slice(0, 3).forEach((m, i) => { const [x, yy, w, h] = B[i]; c.save(); c.beginPath(); c.rect(x, yy, w, h); c.clip(); c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h, 0.25); const g = c.createLinearGradient(0, yy + h * 0.45, 0, yy + h); g.addColorStop(0, "#0000"); g.addColorStop(1, "#000e"); c.fillStyle = g; c.fillRect(x, yy, w, h); c.restore();
-      const ns = i ? (wide ? 110 : 150) : wide ? 190 : 260, nw = (c.font = S(0, ns, 800), c.measureText(String(i + 1)).width), p = wide ? 24 : 32, bt = yy + h - (wide ? 44 : 56); num(i, x + p, bt, ns); block(m, x + p + nw + 16, bt - ns * 0.36, w - p * 2 - nw - 16, i ? (wide ? 22 : 32) : wide ? 36 : 54, wide ? 15 : 20, 3, "left", true); });
-    const g = c.createLinearGradient(0, 0, 0, wide ? 130 : 190); g.addColorStop(0, "#000d"); g.addColorStop(1, "#0000"); c.fillStyle = g; c.fillRect(0, 0, W, 200); title(); sign(W - M, wide ? 64 : 92);
+    /* 大きく3枚：ポスターは2:3のまま置き、顔や題字が切れないようにする。横長は同じ大きさで3枚、縦長は1位を大きく、右に2位・3位を重ねる */
+    c.fillStyle = "#17171c"; c.fillRect(0, 0, W, H);
+    const B = wide ? [[0, 0, 400], [400, 0, 400], [800, 0, 400]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
+    list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; c.save(); c.beginPath(); c.rect(x, yy, w, h); c.clip(); c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); const g = c.createLinearGradient(0, yy + h * 0.68, 0, yy + h); g.addColorStop(0, "#0000"); g.addColorStop(1, "#000d"); c.fillStyle = g; c.fillRect(x, yy, w, h); c.restore();
+      const ns = wide ? (i ? 104 : 140) : i ? 130 : 250, bt = yy + h - (wide ? 20 : 26), p = wide ? 20 : 26; num(i, x + p, bt, ns);
+      if (wide) { c.font = S(0, ns, 800); const nw = c.measureText(String(i + 1)).width; block(m, x + p + nw + 14, bt - (i ? 38 : 46), w - p * 2 - nw - 14, i ? 25 : 30, 17, 3, "left", true); } });
+    if (wide) { text(head, 20, H - 8, S(0, 17, 800), "#fff"); sign(W - 20, H - 9, 17); text("Images: TMDB", W - 146, H - 9, S(0, 11, 400), "#ffffff8c", "right"); }
+    else { list.slice(0, 3).forEach((m, i) => { const q = 1132 + i * 56; text(String(i + 1), M + 26, q + 15, S(0, 42, 800), "#fff", "right"); block(m, M + 48, q, W - M * 2 - 48, i ? 32 : 38, 22, 1, "left", true); }); text(head, M, H - 28, S(0, 26, 800), "#ffffffcc"); sign(W - M, H - 28, 28); text("Images: TMDB", W - M - 208, H - 28, S(0, 16, 400), "#ffffff8c", "right"); }
   } else if (style === "big") {
-    title();
-    const bw = wide ? 300 : 356, by = wide ? 98 : 136, gx = wide ? M + bw + 36 : M, cw = W - M - gx, gp = wide ? 14 : 16, w = (cw - gp * 4) / 5, y0 = wide ? by : 704, rh = w * 1.5 + (wide ? 37 : 30);
+    title(); sign(W - M, wide ? 64 : 92);
+    const bw = wide ? 300 : 326, by = wide ? 98 : 136, gx = wide ? M + bw + 46 : M, w = wide ? 134 : 179, gp = wide ? 14 : 16, y0 = wide ? by : 652, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 10 : 12);
     poster(0, M, by, bw, 36);
     if (wide) { num(0, M - 14, by + bw * 1.5 + 34, 150); block(list[0], M + 74, by + bw * 1.5 + 10, bw - 74, 24, 15, 2); }
-    else { num(0, M + bw + 40, by + 230, 260); block(list[0], M + bw + 44, by + 280, W - M * 2 - bw - 44, 56, 30, 5); }
-    list.slice(1).forEach((m, k) => { const x = gx + (k % 5) * (w + gp), yy = y0 + Math.floor(k / 5) * rh; poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); block(m, x, yy + w * 1.5 + 6, w, wide ? 14 : 17, wide ? 12 : 14, 1); });
-    n > 9 || n < 6 ? sign(W - M, wide ? 64 : 92) : sign(W - M, H - (wide ? 44 : 60));
+    else { num(0, M + bw + 40, by + 230, 260); block(list[0], M + bw + 44, by + 280, W - M * 2 - bw - 44, 56, 30, 4); }
+    list.slice(1).forEach((m, k) => { const x = gx + (k % 5) * (w + gp), yy = y0 + Math.floor(k / 5) * rh; poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); block(m, x, yy + w * 1.5 + 6, w, ts, wide ? 12 : 14, 2); });
+    /* 2段目の空いた右側に、文字の一覧を置く */
+    const used = Math.max(0, n - 6), lx = gx + used * (w + gp) + (used ? 6 : 0), lw = W - M - lx, ly = y0 + rh, lh = Math.min((w * 1.5 + 30) / n, wide ? 34 : 44), fs = Math.min(lh * 0.66, lw / 9.5);
+    list.forEach((m, i) => { const q = ly + (i + 0.72) * lh; text(String(i + 1), lx + fs * 1.05, q, S(0, fs * 1.05, 800), "#fff", "right"); let t = m.title; const fw = lw - fs * 1.6; c.font = S(0, fs, 400); if (c.measureText(t).width > fw) { while (t && c.measureText(t + "…").width > fw) t = t.slice(0, -1); t = t.trim() + "…"; } text(t, lx + fs * 1.6, q, S(0, fs, 400), "#ffffffe6"); });
   } else if (style === "film") {
     title(); sign(W - M, wide ? 64 : 92);
-    c.save(); c.translate(W / 2, H / 2 + (wide ? 34 : 8)); c.rotate(wide ? -0.022 : 0.018); c.translate(-W / 2, -H / 2);
+    c.save(); c.translate(0, wide ? 32 : 10);
     const hole = (x, yy, w, h) => { c.fillStyle = "#fff4e3"; c.beginPath(); c.roundRect(x, yy, w, h, 2); c.fill(); };
     if (wide) for (let k = 0; k < 2; k++) { const yy = 62 + k * 268; c.fillStyle = "#0e0e12"; c.fillRect(-40, yy, W + 80, 260); for (let x = -36; x < W + 40; x += 26) { hole(x, yy + 7, 13, 9); hole(x, yy + 244, 13, 9); }
       for (let q = 0; q < 5; q++) { const i = k * 5 + q, x = 40 + q * 226; if (!list[i]) continue; const w = 142, ns = 74; poster(i, x + 68, yy + 23, w); num(i, x + 62, yy + 23 + w * 1.5 - 6, i === 9 ? 58 : ns, "right"); } }
     else for (let k = 0; k < 2; k++) { const x = 44 + k * 506; c.fillStyle = "#0e0e12"; c.fillRect(x, 122, 486, H + 40); for (let yy = 130; yy < H + 90; yy += 30) { hole(x + 9, yy, 11, 15); hole(x + 466, yy, 11, 15); }
       for (let q = 0; q < 5; q++) { const i = k * 5 + q, yy = 142 + q * 232; if (!list[i]) continue; poster(i, x + 36, yy, 148); num(i, x + 204, yy + 82, 88); block(list[i], x + 206, yy + 104, 244, 26, 17, 3); } }
     c.restore();
-  } else if (style === "flow") {
-    title(); sign(W - M, wide ? 64 : 92);
-    const w = wide ? 286 : 420, h = w * 1.5, yy = wide ? 92 : 140, cx = W / 2;
-    /* 横のカバーは縦の帯に切り、奥へいくほど低く描いて傾いて見せる */
-    const lean = (i, x, pw, dir) => { const p = document.createElement("canvas"); p.width = 200; p.height = 300; const q = p.getContext("2d"); q.fillStyle = "#2a2a32"; q.fillRect(0, 0, 200, 300); if (im[i]) { const z = Math.max(200 / im[i].width, 300 / im[i].height); q.drawImage(im[i], (200 - im[i].width * z) / 2, (300 - im[i].height * z) / 2, im[i].width * z, im[i].height * z); }
-      for (let a = 0; a < pw; a++) { const t = a / pw, u = dir < 0 ? t : 1 - t, hh = h * (0.9 - u * 0.1); c.drawImage(p, t * 200, 0, 200 / pw, 300, x + a, yy + (h - hh) / 2, 1.5, hh); } const g = c.createLinearGradient(x, 0, x + pw, 0); g.addColorStop(dir < 0 ? 1 : 0, "#0008"); g.addColorStop(dir < 0 ? 0 : 1, "#0000"); c.fillStyle = g; c.fillRect(x, yy + h * 0.06, pw, h * 0.88); };
-    const st = wide ? 84 : 62, pw = wide ? 104 : 92;
-    for (let k = 4; k >= 0; k--) { const a = 1 + k * 2, b = 2 + k * 2, off = w / 2 + k * st + (wide ? 4 : -14); if (list[a]) { lean(a, cx - off - pw, pw, -1); num(a, cx - off - pw + 6, yy + h * 0.9, wide ? 44 : 40); } if (list[b]) { lean(b, cx + off, pw, 1); num(b, cx + off + pw - 6, yy + h * 0.9, wide ? 44 : 40, "right"); } }
-    poster(0, cx - w / 2, yy, w, 50); num(0, cx - w / 2 - 14, yy + h - 4, w * 0.5);
-    if (wide) { block(list[0], cx, yy + h + 14, 900, 28, 20, 1, "center"); block({ title: list.slice(1).map((m, i) => `${i + 2} ${m.title}`).join("　") }, cx, yy + h + 54, 1090, 14, 13, 2, "center"); }
-    else { const e = block(list[0], cx, yy + h + 24, 940, 48, 30, 1, "center") + 20; list.slice(1).forEach((m, i) => { const x = M + (i % 2) * 490, q = e + Math.floor(i / 2) * 78; text(String(i + 2), x + 40, q + 44, S(0, 40, 800), "#fff", "right"); block(m, x + 58, q + 30, 410, 25, 17, 2, "left", true); }); }
   } else {
+    /* リスト：順位・題名と、右端に小さなポスター */
     title(); sign(W - M, wide ? 64 : 92);
-    const ns = wide ? 150 : 210, e = wide ? 236 : 356; num(0, M - 6, e - 6, ns); block(list[0], M + ns * 0.72, e - ns * 0.42, W - M * 2 - ns * 0.72, wide ? 60 : 72, 30, 2, "left", true);
-    const rest = list.slice(1), cols = wide && rest.length > 4 ? 2 : 1, per = Math.ceil(rest.length / cols), rh = Math.min((H - e - (wide ? 66 : 90)) / per, wide ? 84 : 130), cw = (W - M * 2 - (cols - 1) * 40) / cols;
-    rest.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + 40), q = e + 34 + (i % per) * rh, z = wide ? 40 : 56; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); text(String(i + 2), x + z * 1.15, q + rh / 2 + z * 0.36, S(0, z, 800), "#fff", "right"); block(m, x + z * 1.5, q + rh / 2, cw - z * 1.5, wide ? 26 : 36, wide ? 18 : 24, 2, "left", true); });
+    const cols = wide && n > 5 ? 2 : 1, per = Math.ceil(n / cols), y0 = wide ? 92 : 128, rh = Math.min((H - y0 - (wide ? 34 : 56)) / per, wide ? 128 : 170), g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); text(String(i + 1), x + z * 0.95, q + rh / 2 + z * 0.4, S(0, z, 800), "#fff", "right"); block(m, x + z * 1.3, q + rh / 2, cw - z * 1.3 - pw - 18, wide ? 28 : 36, wide ? 18 : 24, 2, "left", true); });
   }
   credit();
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
