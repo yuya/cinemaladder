@@ -1,18 +1,10 @@
 {
- "updated": "2026-12-29T03:42:20.850Z",
- "today": "2026-12-29",
+ "updated": "2026-12-30T00:30:00.936Z",
+ "today": "2026-12-30",
  "anchor": "2026-12-25",
- "from": "2026-11-29",
+ "from": "2026-11-30",
  "to": "2027-02-28",
  "items": [
-  {
-   "id": 1828903,
-   "title": "永遠の映画館━高田世界館━",
-   "original": "L'éternel de Takada",
-   "date": "2026-11-29",
-   "poster": "/3SlP4KqFi839AOAnREZHmexpfp3.jpg",
-   "pop": 0.3
-  },
   {
    "id": 940009,
    "title": "レイ・ガン",
@@ -78,19 +70,19 @@
    "pop": 1
   },
   {
-   "id": 1875118,
-   "title": "或る女たらしの死",
-   "original": "或る女たらしの死",
-   "date": "2026-12-04",
-   "poster": "/1dG2XwqvEX9SdZJaxfqWAkoNWx6.jpg",
-   "pop": 0.9
-  },
-  {
    "id": 1743286,
    "title": "お姉ちゃんの翠くん",
    "original": "お姉ちゃんの翠くん",
    "date": "2026-12-04",
    "poster": "/wiArziJ4S5L7cXWkYqvUtZe0Ipy.jpg",
+   "pop": 0.9
+  },
+  {
+   "id": 1875118,
+   "title": "或る女たらしの死",
+   "original": "或る女たらしの死",
+   "date": "2026-12-04",
+   "poster": "/1dG2XwqvEX9SdZJaxfqWAkoNWx6.jpg",
    "pop": 0.9
   },
   {
@@ -110,19 +102,19 @@
    "pop": 1.6
   },
   {
-   "id": 1816698,
-   "title": "THE COVER GIRL",
-   "original": "THE COVER GIRL",
-   "date": "2026-12-05",
-   "poster": "/qP8e5aJAru5E14aC5Lbmm3muDD9.jpg",
-   "pop": 0.5
-  },
-  {
    "id": 1886640,
    "title": "劇場版 心配無用ノ介 天下御免",
    "original": "劇場版 心配無用ノ介 天下御免",
    "date": "2026-12-05",
    "poster": "/swAF45gV4GZ2WqFBfcP25yExIYI.jpg",
+   "pop": 0.5
+  },
+  {
+   "id": 1816698,
+   "title": "THE COVER GIRL",
+   "original": "THE COVER GIRL",
+   "date": "2026-12-05",
+   "poster": "/qP8e5aJAru5E14aC5Lbmm3muDD9.jpg",
    "pop": 0.5
   },
   {
@@ -630,19 +622,19 @@
    "pop": 2.3
   },
   {
-   "id": 1804139,
-   "title": "かすかな彼を抱きしめて",
-   "original": "かすかな彼を抱きしめて",
-   "date": "2027-01-15",
-   "poster": "/9SRDPmA9XVeQ9bZyl1BCyvnatCq.jpg",
-   "pop": 1.2
-  },
-  {
    "id": 1753605,
    "title": "劇場版「虎に翼」",
    "original": "劇場版「虎に翼」",
    "date": "2027-01-15",
    "poster": "/mRg5WCLGXJ1hsBRIyi8r4Si7H2k.jpg",
+   "pop": 1.2
+  },
+  {
+   "id": 1804139,
+   "title": "かすかな彼を抱きしめて",
+   "original": "かすかな彼を抱きしめて",
+   "date": "2027-01-15",
+   "poster": "/9SRDPmA9XVeQ9bZyl1BCyvnatCq.jpg",
    "pop": 1.2
   },
   {
@@ -738,7 +730,7 @@
    "title": "ラーマーヤナ　伝説誕生",
    "original": "रामायणम्",
    "date": "2027-01-29",
-   "poster": "/6Ly3oq7xwK1jeh13YMWbhkv9UCm.jpg",
+   "poster": "/6BRF7HRIOsLXoYV2UkYDbGO81M.jpg",
    "pop": 85.1
   },
   {
@@ -1086,19 +1078,19 @@
    "pop": 2.9
   },
   {
-   "id": 1828261,
-   "title": "時空警察ヴェッカー　シブヤネクサス",
-   "original": "時空警察ヴェッカー　シブヤネクサス",
-   "date": "2027-02-26",
-   "poster": "/pjBIs5ESuqahnzxRJpUbQQE2nHk.jpg",
-   "pop": 1.3
-  },
-  {
    "id": 1652857,
    "title": "国境",
    "original": "国境",
    "date": "2027-02-26",
    "poster": "/bfp7lzYhNFsrvr5NpuGNOLTTzD1.jpg",
+   "pop": 1.3
+  },
+  {
+   "id": 1828261,
+   "title": "時空警察ヴェッカー　シブヤネクサス",
+   "original": "時空警察ヴェッカー　シブヤネクサス",
+   "date": "2027-02-26",
+   "poster": "/pjBIs5ESuqahnzxRJpUbQQE2nHk.jpg",
    "pop": 1.3
   },
   {
