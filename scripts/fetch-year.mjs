@@ -1,6 +1,6 @@
 // 指定した年に日本で商業公開された映画を集め（Wikipedia の一覧と TMDB を突き合わせる）、data/year-<年>.json に書き出す（「今年のベスト10」の作品を流す画面用。モック）。
 // 使い方：node scripts/fetch-year.mjs 2026
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, readFile, mkdir } from "node:fs/promises";
 
 const TOKEN = process.env.TMDB_TOKEN;
 if (!TOKEN) { console.error("TMDB_TOKEN が設定されていません"); process.exit(1); }
@@ -90,8 +90,15 @@ for (const ok of tests) for (const w of due) {
   if (c) { w.m = c.m; used.add(c.m.id); }
 }
 // 3. TMDB に日本の公開日がない作品は、題名で探して補う。成人映画は補わない
-const PINK = /どすけべ|人妻|淫|快楽|裸婦|痴情|愛欲|しゃぶ|ヌード|無防備/;
+const PINK = /どすけべ|人妻|淫|快楽|裸婦|痴情|愛欲|しゃぶ|ヌード(?!ル)|無防備/;
 const added = [], lost = [];
+// 外国映画は TMDB に日本語の題名がないことが多い。原題を調べて確かめた番号の表を先に使う（題名は Wikipedia のものを出す）
+const IDS = JSON.parse(await readFile("scripts/year-ids.json", "utf8"));
+for (const w of due.filter(w => !w.m && IDS[w.t])) {
+  const m = await get(`/movie/${IDS[w.t]}?language=ja-JP&append_to_response=credits`).catch(() => null);
+  console.log(`表から：${w.t} → ${m?.original_title} / ${(m?.credits?.crew || []).filter(c => c.job === "Director").map(c => c.name).join("・")} / ${m?.release_date} ${used.has(m?.id) ? "（重複）" : ""}`);
+  if (m && !used.has(m.id)) { w.m = m; w.ja = true; used.add(m.id); }
+}
 for (const w of due.filter(w => !w.m && !PINK.test(w.t))) {
   const r = (await get("/search/movie?language=ja-JP&region=JP&include_adult=false&query=" + encodeURIComponent(w.t.replace(/[~～〜≪≫＜＞]/g, " "))).catch(() => ({}))).results || [];
   const c = r.filter(m => !used.has(m.id) && m.poster_path && readable(m.title) && (norm(m.title) === w.n || norm(m.original_title) === w.n) && !(m.release_date > to));
@@ -99,7 +106,8 @@ for (const w of due.filter(w => !w.m && !PINK.test(w.t))) {
   const near = c.filter(m => +(m.release_date || "").slice(0, 4) >= +YEAR - 3), hit = near.sort((a, b) => b.popularity - a.popularity)[0] || (c.length === 1 ? c[0] : null);
   if (hit) { w.m = hit; used.add(hit.id); added.push(`${hit.title}(${(hit.release_date || "").slice(0, 4)})`); } else lost.push(w.t);
 }
-const out = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t)).map(({ m, date }) => ({ id: m.id, title: m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) }));
+const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
+const out = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t)).map(({ m, date, t, ja }) => ({ id: m.id, title: ja || (!JP.test(m.title) && JP.test(t)) ? t : m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) }));
 console.log(`Wikipedia ${due.length}本 → 一致 ${out.length}本`);
 console.log(`補った作品 ${added.length}本：` + added.join("／"));
 console.log(`TMDB で見つからない作品 ${lost.length}本：` + lost.join("／"));
