@@ -332,13 +332,13 @@ async function render() {
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
     /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「1 題名」を添える。文字の大きさは全作品で同じにし、ポスターの幅からはみ出さない。2行に入らない分は「…」 */
-    /* 段の分け方。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
-    const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3], 7: [3, 4], 8: [3, 3, 2], 9: [3, 3, 3], 10: [3, 3, 4] }[n];
-    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24;
+    /* 段の分け方は、10本そろったときと同じ場所に前から詰める（/flow のプレビューと同じ）。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
+    const rows = wide ? [5, 5] : [3, 3, 4];
+    const A = wide ? { w: 161, gx: 64, t: 14 } : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24;
     let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2, i = 0; const y1st = yy;
     for (const k of rows) {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
-      for (let q = 0; q < k; q++, i++, x += A.w + A.gx) {
+      for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
         const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t), "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
@@ -346,8 +346,8 @@ async function render() {
       yy += h + cap + rg;
     }
     if (wide) side(W - 44, 22, H - 22, 36);
-    else { /* 右上：タイトルを、上の2段（2段目が4本のときは1段）のポスターの高さに合わせ、その左にロゴと出典 */
-      const len = rows[1] && rows[1] < 4 ? h * 2 + cap + rg : h, z = len * 100 / wide2(TF(100), head), rx = (W + 4 * A.w + 3 * A.gx) / 2, lw = wide2(`800 ${z / 2}px ${LOGO}`, "Cinemaladder");
+    else { /* 右上：タイトルを、上の2段のポスターの高さに合わせ、その左にロゴと出典 */
+      const len = h * 2 + cap + rg, z = len * 100 / wide2(TF(100), head), rx = (W + 4 * A.w + 3 * A.gx) / 2, lw = wide2(`800 ${z / 2}px ${LOGO}`, "Cinemaladder");
       vert(rx - z * 0.86, y1st, () => text(head, 0, 0, TF(z), "#fff")); vert(rx - z * 1.62, y1st + lw, () => sign(0, z * 0.36, z)); }
   } else if (style === "only") {
     /* 大きく3枚のみ：ポスターは2:3のまま。横長は3枚並べ、縦長は1位を大きく、右に2位・3位を重ねる */
@@ -359,7 +359,7 @@ async function render() {
     const B = wide ? [[48, 22, 312], [427, 22, 312], [806, 22, 312]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
     list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; if (wide) poster(i, x, yy, w, 24); else { c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); } num(i, x + w * 0.05, yy + h - w * 0.06, wide ? 130 : i ? 130 : 250); });
     if (wide) { mini(48, 512, 1070, 42, 12, 13, 8); side(W - 48, 24, H - 26, 36); }
-    else { mini(24, 1094, W - 48, 84, 12, 17, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
+    else { mini(24, 1094, W - 48, 84, 12, 15, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
   } else if (style === "big") {
     /* 1位を大きく：右は 2〜5位、6〜10位の2段。上の段の空いた右端に、縦向きで見出し・ロゴ・出典を置く */
     const bw = wide ? 320 : 360, by = wide ? 44 : 50, gx = wide ? M + bw + 42 : M, gp = wide ? 14 : 16, w = (W - M - gx - gp * 4) / 5, y0 = wide ? by : 646, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 40 : 14);
@@ -374,7 +374,7 @@ async function render() {
   } else {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
-    const cols = wide && n > 5 ? 2 : 1, per = Math.ceil(n / cols), y0 = wide ? 92 : 128, rh = Math.min((H - y0 - (wide ? 20 : 40)) / per, wide ? 128 : 170), g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
+    /* 行の高さは10本ぶんで固定（/flow のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
     list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = q + rh / 2 + z * 0.4 - (l.length - 1) * f * Titles.LH / 2; text(String(i + 1), x + z * 0.95, b, S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
