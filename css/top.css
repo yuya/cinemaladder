@@ -843,6 +843,88 @@ main:has(.peek) {
     transition: none;
   }
 }
+/* 予告編・公式サイト・公式X。あとから届くので、高さを先に取っておく */
+.official {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+}
+.official[hidden] {
+  display: none;
+}
+.official > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 0;
+  max-width: 180px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: 700 14px/1.2 var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: fadein 0.35s ease both;
+}
+@media (max-width: 350px) {
+  .official {
+    gap: 6px;
+  }
+  .official > * {
+    flex-basis: auto;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}
+.official svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.official i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 3px;
+  background-size: 16px 16px;
+}
+.official button svg {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .official > :hover {
+    border-color: var(--accent);
+  }
+}
+.player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 12px;
+  background: #000;
+}
+.player p {
+  margin: 0;
+  text-align: right;
+  font-size: 12px;
+}
+.player a {
+  display: inline-block;
+  padding: 10px 0 4px 12px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .official > * {
+    animation: none;
+  }
+}
 .info {
   font-size: 14px;
   margin-top: -8px;

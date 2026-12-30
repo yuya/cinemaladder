@@ -829,7 +829,7 @@ function loadInfo(id) {
   if (!infoCache.has(id))
     infoCache.set(
       id,
-      fetch(TMDB_PROXY.replace(/search$/, "movie") + "?id=" + E(id))
+      fetch(TMDB_PROXY.replace(/search$/, "movie") + "?v=2&id=" + E(id)) // v：返す項目を増やしたとき、ブラウザに残った古い返事（1日）を使わないための番号
         .then((r) => {
           if (!r.ok) throw new Error(r.status);
           return r.json();
@@ -878,7 +878,50 @@ function infoHTML(st, d) {
     body = `<p class="lang${st === "loading" ? " ld" : ""}">${st === "none" ? "この作品の情報は見つかりませんでした。" : st === "err" ? "作品情報を読み込めませんでした。時間をおいて開き直してください。" : "読み込み中…"}</p>`;
   return `<section class="info" id="info" aria-label="あらすじ・キャスト"${infoOpen ? "" : " hidden"}><div class="body">${body}</div></section>`;
 }
+/* 予告編・公式サイト・公式X。TMDB に登録があるものだけ出し、1つもなければ欄ごと消す。
+   YouTube には、予告編のボタンを押すまで接続しない（表示を速く保ち、見ない人の情報を送らないため） */
+function officialHTML(d) {
+  const out = (u, ic, t) =>
+    `<a href="${esc(u)}" target="_blank" rel="noopener">${ic}<span>${t}</span></a>`;
+  return (
+    (d.trailer
+      ? `<button type="button" id="tr" data-yt="${esc(d.trailer)}" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg><span>予告編</span></button>`
+      : "") +
+    (d.homepage
+      ? out(
+          d.homepage,
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>',
+          "公式サイト",
+        )
+      : "") +
+    (d.x
+      ? out("https://x.com/" + E(d.x), '<i class="fav-x" aria-hidden="true"></i>', "公式X")
+      : "")
+  );
+}
+function setOfficial(st, d) {
+  const el = $("#official");
+  if (!el || st === "loading") return;
+  const h = st === "ok" ? officialHTML(d) : "";
+  if (el.dataset.h === h) return; // 同じ中身なら触らない（再生中の予告編を止めないため）
+  el.dataset.h = h;
+  el.innerHTML = h;
+  el.hidden = !h;
+  $("#player")?.remove();
+}
+function toggleTrailer(b) {
+  const open = $("#player");
+  b.setAttribute("aria-expanded", String(!open));
+  b.lastElementChild.textContent = open ? "予告編" : "閉じる";
+  if (open) return open.remove();
+  const id = E(b.dataset.yt);
+  $("#official").insertAdjacentHTML(
+    "afterend",
+    `<div class="player" id="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&hl=ja" title="予告編" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで開く</a></p></div>`,
+  );
+}
 function setInfo(st, d) {
+  setOfficial(st, d);
   const el = $("#info");
   if (!el) return;
   if (st === "none") {
@@ -1145,6 +1188,8 @@ function fillMovie(m) {
     const t = document.createElement("div");
     t.innerHTML = nowHTML(q, isExample, m);
     now.replaceWith(t.firstElementChild);
+    const of = $("#official");
+    if (of && !of.dataset.h) of.hidden = false; // 届くまでの場所を取っておく
     fitTitle();
   }
   const links = [...document.querySelectorAll("#out a.go")],
@@ -1267,6 +1312,7 @@ function render(q, isExample, movie) {
     `<article class="movie" aria-labelledby="mt">` +
     nowHTML(q, isExample, movie) +
     pickedHTML(movie) +
+    `<div class="official" id="official"${movie?.id ? "" : " hidden"}></div>` +
     infoHTML("loading");
   GROUPS.forEach((gr, i) => {
     const hd = `<h2 id="g${i}">${gr.h}</h2>`;
@@ -1600,6 +1646,11 @@ $("#out").addEventListener("click", (e) => {
 $("#out").addEventListener("click", (e) => {
   if (e.target.id === "shuffle") {
     showTrending();
+    return;
+  }
+  const yt = e.target.closest("[data-yt]");
+  if (yt) {
+    toggleTrailer(yt);
     return;
   }
   const rb = e.target.closest("[data-ring]");
