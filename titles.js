@@ -18,8 +18,10 @@ const Titles = (() => {
   const cut = (s, w, W) => { const a = [...s]; while (a.length && W(a.join("") + "…") > w) a.pop(); return a.join("").replace(/[\s・：:／（(「『]+$/, "") + "…"; };
   /* 順位の数字の幅と、作品名までのすき間 */
   const num = (i, f) => { c.font = NF(f); return c.measureText(String(i + 1)).width + f * 0.45; };
-  /* 和文は基準線より下まで字がある（漢字で約 .077、かなで約 .03）のに、数字は基準線ちょうどで終わるので、数字を少し下げて見た目の下端をそろえる。
-     1行目に合わせるだけなので、2行になっても変わらない */
-  const DROP = 0.065;
-  return { DROP, wrap, num, TF, NF, LH: 1.3 };
+  /* 「1位を大きく」の1位：和文は基準線より下まで字がある（漢字で約 .077）ので、大きな数字を少し下げて下端をそろえる。
+     ギャラリー：数字と作品名が同じ大きさで並ぶので、数字をほんの少し上げる（GAL） */
+  const DROP = 0.065, GAL = -0.03;
+  /* 行の中央 y にそろえるとき（リスト・3枚＋全部）の、作品名の1行目と、順位の数字のベースライン。.38 と .405 は、字の中心の高さ */
+  const midT = (y, f, n) => y + f * 0.38 - (n - 1) * f * 1.3 / 2, midN = (y, s) => y + s * 0.405;
+  return { DROP, GAL, midT, midN, wrap, num, TF, NF, LH: 1.3 };
 })();

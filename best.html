@@ -326,8 +326,8 @@ async function render() {
   const side = (x, y0, y1, z) => { vert(x, y0, () => text(head, 0, 0, TF(z), "#fff")); vert(x, y1, () => sign(0, 0, z)); }; // ロゴと出典の2行を、タイトルの字の幅の中央にそろえる
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
-    /* 順位は、作品名の1行目とベースラインをそろえる */
-    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = q + th / 2 + fs * 0.36 - (l.length - 1) * fs * Titles.LH / 2; text(String(i + 1), nx, b + fs * Titles.DROP, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
+    /* 順位も作品名も、行の中央にそろえる */
+    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = Titles.midT(q + th / 2, fs, l.length); text(String(i + 1), nx, Titles.midN(q + th / 2, fs), Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
@@ -340,7 +340,7 @@ async function render() {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 + A.t * Titles.DROP, Titles.NF(A.t), "#fff");
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 + A.t * Titles.GAL, Titles.NF(A.t), "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
@@ -375,7 +375,7 @@ async function render() {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
     /* 行の高さは10本ぶんで固定（/flow のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
-    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = q + rh / 2 + z * 0.4 - (l.length - 1) * f * Titles.LH / 2; text(String(i + 1), x + z * 0.95, b + f * Titles.DROP, S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = Titles.midT(q + rh / 2, f, l.length); text(String(i + 1), x + z * 0.95, Titles.midN(q + rh / 2, z), S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
   blob = out; const old = $("#pic").src; $("#pic").src = URL.createObjectURL(blob); if (old) URL.revokeObjectURL(old);
@@ -397,7 +397,7 @@ $("#save").addEventListener("click", async () => {
   const a = document.createElement("a"); a.href = $("#pic").src; a.download = f.name; a.click();
 });
 const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => toast("コピーできませんでした"));
-$("#share").addEventListener("click", () => { const t = heading(y); const x = shareText(list, link()); navigator.share ? navigator.share({ title: t, text: x }).catch(() => {}) : copy(x, "文言とリンクをコピーしました"); });
+$("#share").addEventListener("click", () => { const t = heading(y); const x = shareText(list, link(), y); navigator.share ? navigator.share({ title: t, text: x }).catch(() => {}) : copy(x, "文言とリンクをコピーしました"); });
 $("#copy").addEventListener("click", () => copy($("#code").value, "コードをコピーしました"));
 $("#demo").addEventListener("click", () => {
   const today = new Date().toISOString().slice(0, 10);
