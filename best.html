@@ -288,7 +288,6 @@ const LAYS = [
   ["only", "大きく3枚のみ", "トップ3", R(4, 5, 27, 41) + R(32.500, 5, 27, 41) + R(61, 5, 27, 41) + R(4, 50, 30, 3)],
   ["three", "大きく3枚", "トップ10", R(6, 5, 23, 34) + R(33, 5, 23, 34) + R(60, 5, 23, 34) + [0, 1, 2, 3, 4].map((i) => R(6 + i * 16, 43, 13, 3.500) + R(6 + i * 16, 49, 13, 3.500)).join("")],
   ["big", "1位を大きく", "トップ10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
-  ["film", "フィルム", "トップ10", [0, 1, 2, 3, 4].map((i) => R(5 + i * 17, 6, 13, 20) + R(5 + i * 17, 32, 13, 20)).join("")],
   ["text", "リスト", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 8 + i * 9.500, 26, 3.500) + R(36, 6 + i * 9.500, 5, 7.500) + R(50, 8 + i * 9.500, 26, 3.500) + R(79, 6 + i * 9.500, 5, 7.500)).join("")],
 ];
 if (!LAYS.some((l) => l[0] === style)) style = "grid";
@@ -337,7 +336,7 @@ async function render() {
   const wide2 = (f, t) => { c.font = f; return c.measureText(t).width; };
   /* ロゴと、その下の出典。x は右端、yy は出典の下端 */
   const sign = (x, yy, size) => { const s = size / 2, b = wide2(`800 ${s}px ${LOGO}`, "ladder"), a = wide2(`800 ${s}px ${LOGO}`, "Cinema"), ly = yy - size * 0.36; text("Cinema", x - a - b, ly, c.font, "#fff"); text("ladder", x - b, ly, c.font, "#E8607A"); text("Source: TMDB", x, yy, S(0, size / 4, 400), "#ffffffb3", "right"); };
-  /* 上に横書きで置くとき（フィルム・リスト） */
+  /* 上に横書きで置くとき（リスト） */
   const top = () => { const z = wide ? 44 : 60, yy = wide ? 66 : 98; text(head, M, yy, TF(z), "#fff"); sign(W - M, yy, z); };
   /* 90度回して右端に置くとき。タイトルは上、ロゴと出典は下 */
   const side = (x, y0, y1, z) => { vert(x, y0, () => text(head, 0, 0, TF(z), "#fff")); vert(x, y1, () => sign(0, z * 0.36, z)); };
@@ -348,18 +347,18 @@ async function render() {
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
     /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「1 題名」を添える。文字の大きさは全作品で同じにし、ポスターの幅からはみ出さない。2行に入らない分は「…」 */
-    /* 段の分け方。縦長の10本は 3・4・3 */
-    const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
-    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 222, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
+    /* 段の分け方。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
+    const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3], 7: [3, 4], 8: [3, 3, 2], 9: [3, 3, 3], 10: [3, 3, 4] }[n];
+    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
     /* 言葉の切れ目で2行に収まればそうし、だめなら文字単位で詰めて、残りを省く */
     const two = (t, w) => {
       const f = fit(c, t, w, A.t, A.t, 2, `400 0px ${EN}`); c.font = ft; const W1 = (x) => c.measureText(x).width; if (!/…$/.test(f.lines[f.lines.length - 1]) && f.lines.every((l) => W1(l) <= w)) return f.lines;
       let a = 0; while (a < t.length && W1(t.slice(0, a + 1)) <= w) a++; while (a > 1 && /[ー・、。！？）」』～ぁぃぅぇぉっゃゅょァィゥェォッャュョ]/.test(t[a] || "")) a--;
       let b = t.slice(a).trim(); if (W1(b) > w) { while (b && W1(b + "…") > w) b = b.slice(0, -1); b = b.replace(/[\s・：:／（(「]+$/, "") + "…"; } return b ? [t.slice(0, a).trim(), b] : [t];
     };
-    let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2, i = 0;
+    let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2, i = 0; const y1st = yy;
     for (const k of rows) {
-      let x = (W - (wide ? 52 : 62) - k * A.w - (k - 1) * A.gx) / 2; // 右端にタイトルの列を空ける
+      let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
         const b1 = yy + h + 10 + A.t * 0.95, no = `600 ${A.t}px "Oswald",${EN}`; c.font = no; const nw = c.measureText(String(i + 1)).width + A.t * 0.45; text(String(i + 1), x, b1, no, "#fff");
@@ -367,7 +366,10 @@ async function render() {
       }
       yy += h + cap + rg;
     }
-    side(W - (wide ? 44 : 54), wide ? 22 : 40, H - (wide ? 22 : 40), wide ? 36 : 46);
+    if (wide) side(W - 44, 22, H - 22, 36);
+    else { /* 右上：タイトルを、上の2段（2段目が4本のときは1段）のポスターの高さに合わせ、その左にロゴと出典 */
+      const len = rows[1] && rows[1] < 4 ? h * 2 + cap + rg : h, z = len * 100 / wide2(TF(100), head), rx = (W + 4 * A.w + 3 * A.gx) / 2, lw = wide2(`800 ${z / 2}px ${LOGO}`, "Cinemaladder");
+      vert(rx - z * 0.86, y1st, () => text(head, 0, 0, TF(z), "#fff")); vert(rx - z * 1.62, y1st + lw, () => sign(0, z * 0.36, z)); }
   } else if (style === "only") {
     /* 大きく3枚のみ：ポスターは2:3のまま。横長は3枚並べ、縦長は1位を大きく、右に2位・3位を重ねる */
     const B = wide ? [[48, 18, 360], [420, 18, 360], [792, 18, 360]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
@@ -390,15 +392,6 @@ async function render() {
     const cutAt = head.indexOf("の") + 1 || Math.ceil(head.length / 2), hl = [head.slice(0, cutAt), head.slice(cutAt)], z = w * 1.5 * 100 / Math.max(...hl.map((t) => wide2(TF(100), t)));
     hl.forEach((t, q) => vert(W - M - z * (0.86 + q * 1.14), y0, () => text(t, 0, 0, TF(z), "#fff")));
     { const lw = wide2(`800 ${z / 2}px ${LOGO}`, "Cinemaladder"); vert(W - M - z * 3.06, y0 + lw, () => sign(0, z * 0.36, z)); }
-  } else if (style === "film") {
-    top();
-    c.save(); c.translate(0, wide ? 32 : 10);
-    const hole = (x, yy, w, h) => { c.fillStyle = "#fff4e3"; c.beginPath(); c.roundRect(x, yy, w, h, 2); c.fill(); };
-    if (wide) for (let k = 0; k < 2; k++) { const yy = 62 + k * 268; c.fillStyle = "#0e0e12"; c.fillRect(-40, yy, W + 80, 260); for (let x = -36; x < W + 40; x += 26) { hole(x, yy + 7, 13, 9); hole(x, yy + 244, 13, 9); }
-      for (let q = 0; q < 5; q++) { const i = k * 5 + q, x = 40 + q * 226; if (!list[i]) continue; const w = 142, ns = 74; poster(i, x + 68, yy + 23, w); num(i, x + 62, yy + 23 + w * 1.5 - 6, i === 9 ? 58 : ns, "right"); } }
-    else for (let k = 0; k < 2; k++) { const x = 44 + k * 506; c.fillStyle = "#0e0e12"; c.fillRect(x, 122, 486, H + 40); for (let yy = 130; yy < H + 90; yy += 30) { hole(x + 9, yy, 11, 15); hole(x + 466, yy, 11, 15); }
-      for (let q = 0; q < 5; q++) { const i = k * 5 + q, yy = 142 + q * 232; if (!list[i]) continue; poster(i, x + 36, yy, 148); num(i, x + 204, yy + 82, 88); block(list[i], x + 206, yy + 104, 244, 26, 17, 3); } }
-    c.restore();
   } else {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
