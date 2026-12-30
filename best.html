@@ -162,6 +162,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 <p class="in foot">作品情報とポスター画像はTMDBから取得しています。</p>
 
 <script src="/tags.js"></script>
+<script src="/titles.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -298,35 +299,17 @@ const pics = new Map();
 const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
 /* 生成画像の和文は Compl JP（scripts/build-font.py）。画像のタイトルと画面の文字は LINE Seed */
 const EN = '"Compl JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
-/* 語（カタカナ・漢字＋送りがな・英数字のまとまり）の切れ目で折り返す。語が入りきらなければ字を小さくし、それでも余れば … で止める */
-const words = (t) => t.match(/[ァ-ヶー]+|[一-龯々]+[ぁ-ん]*|[\w'’&.\-]+|[ぁ-ん]+|\s+|./gu) || [];
-function fit(c, text, w, size, min, max, fam = "700 0px " + EN) {
-  for (let s = size; ; s -= 1) {
-    c.font = fam.replace("0px", s + "px");
-    const W = (t) => c.measureText(t).width, out = [""]; let cut = false;
-    const last = () => out[out.length - 1];
-    for (const g of words(text)) {
-      if (W(last() + g) <= w || (/^[、。・：:！？!?）)」』～\s]$/.test(g) && last())) out[out.length - 1] += g;
-      else if (W(g) <= w) out.push(g);
-      else { if (g.length <= 8) cut = true; for (const ch of g) { if (W(last() + ch) > w && !/[ー・、。！？ぁぃぅぇぉっゃゅょァィゥェォッャュョ]/.test(ch)) out.push(""); out[out.length - 1] += ch; } }
-    }
-    if ((out.length <= max && !cut) || s <= min) {
-      if (out.length > max) { out.length = max; while (W(out[max - 1] + "…") > w) out[max - 1] = out[max - 1].slice(0, -1); out[max - 1] += "…"; }
-      return { s, lines: out.map((l) => l.trim()) };
-    }
-  }
-}
 async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, heading(y).replace("トップ", "TOP")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "Compl JP"`, txt), document.fonts.load(`800 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "Compl JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
+  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, heading(y).replace("トップ", "TOP")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`500 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), document.fonts.load(`600 30px Oswald`, "0123456789")]).catch(() => {});
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
   const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は Compl JP
-  /* 題名。al が center のとき x は中心 */
-  const block = (m, x, top, w, size, min, max, al = "left", mid) => { const f = fit(c, m.title, w, size, min, max), lh = f.s * 1.3; let yy = (mid ? top - (f.lines.length * lh) / 2 : top) + f.s; for (const l of f.lines) { text(l, x, yy, S(0, f.s), "#fff", al); yy += lh; } return yy - f.s; };
+  /* 作品名：x と1行目のベースライン b を決めて置く。折り返しと大きさの決まりは titles.js */
+  const name = (lines, x, b, f) => lines.forEach((l, z) => text(l, x, b + z * f * Titles.LH, Titles.TF(f), "#fff"));
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
   const poster = (i, x, yy, w, sh = 0) => { const h = w * 1.5; c.save(); if (sh) { c.shadowColor = "#000a"; c.shadowBlur = sh; c.shadowOffsetY = sh / 3; } c.fillStyle = "#2a2a32"; c.beginPath(); c.roundRect(x, yy, w, h, Math.max(4, w * 0.03)); c.fill(); c.shadowColor = "#0000"; c.clip(); if (im[i]) cover(im[i], x, yy, w, h); c.restore(); };
   const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
@@ -336,34 +319,29 @@ async function render() {
   /* タイトル・ロゴ・出典の大きさは、いつも 4：2：1。size はタイトルの大きさ */
   const wide2 = (f, t) => { c.font = f; return c.measureText(t).width; };
   /* ロゴと、その下の出典。x は右端、yy は出典の下端 */
-  const sign = (x, yy, size) => { const s = size / 2, b = wide2(`800 ${s}px ${LOGO}`, "ladder"), a = wide2(`800 ${s}px ${LOGO}`, "Cinema"), ly = yy - size * 0.36; text("Cinema", x - a - b, ly, c.font, "#fff"); text("ladder", x - b, ly, c.font, "#E8607A"); text("Source: TMDB", x, yy, S(0, size / 4, 400), "#ffffffb3", "right"); };
+  const sign = (x, yy, size) => { const s = size / 2, b = wide2(`800 ${s}px ${LOGO}`, "ladder"), a = wide2(`800 ${s}px ${LOGO}`, "Cinema"), ly = yy - size * 0.36; text("Cinema", x - a - b, ly, c.font, "#fff"); text("ladder", x - b, ly, c.font, "#E8607A"); text("Source: TMDB", x, yy, S(0, size / 4, 500), "#ffffffb3", "right"); };
   /* 上に横書きで置くとき（リスト） */
   const top = () => { const z = wide ? 44 : 60, yy = wide ? 66 : 98; text(head, M, yy, TF(z), "#fff"); sign(W - M, yy, z); };
   /* 90度回して右端に置くとき。タイトルは上、ロゴと出典は下 */
   const side = (x, y0, y1, z) => { vert(x, y0, () => text(head, 0, 0, TF(z), "#fff")); vert(x, y1, () => sign(0, 0, z)); }; // ロゴと出典の2行を、タイトルの字の幅の中央にそろえる
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
-  const mini = (x0, y0, w0, th, gp, fs, ln, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
-    const no = `600 ${fs}px "Oswald",${EN}`; c.font = no; const nx = x + tw + fs * 0.6, nw = c.measureText(String(i + 1)).width + fs * 0.4, f = fit(c, m.title, iw - (nx - x) - nw, fs, fs, ln, `400 0px ${EN}`), y1 = q + th / 2 - (f.lines.length * fs * 1.28) / 2 + fs * 0.95; text(String(i + 1), nx, q + th / 2 + fs * 0.41, no, "#fff"); /* 順位は、題名が2行でも縦の中央に */ f.lines.forEach((l, z) => text(l, nx + nw, y1 + z * fs * 1.28, S(0, fs, 400), "#fff")); }); };
+  const mini = (x0, y0, w0, th, gp, fs, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
+    /* 順位は、作品名の1行目とベースラインをそろえる */
+    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = q + th / 2 + fs * 0.36 - (l.length - 1) * fs * Titles.LH / 2; text(String(i + 1), nx, b, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
     /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「1 題名」を添える。文字の大きさは全作品で同じにし、ポスターの幅からはみ出さない。2行に入らない分は「…」 */
     /* 段の分け方。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
     const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3], 7: [3, 4], 8: [3, 3, 2], 9: [3, 3, 3], 10: [3, 3, 4] }[n];
-    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
-    /* 言葉の切れ目で2行に収まればそうし、だめなら文字単位で詰めて、残りを省く */
-    const two = (t, w) => {
-      const f = fit(c, t, w, A.t, A.t, 2, `400 0px ${EN}`); c.font = ft; const W1 = (x) => c.measureText(x).width; if (!/…$/.test(f.lines[f.lines.length - 1]) && f.lines.every((l) => W1(l) <= w)) return f.lines;
-      let a = 0; while (a < t.length && W1(t.slice(0, a + 1)) <= w) a++; while (a > 1 && /[ー・、。！？）」』～ぁぃぅぇぉっゃゅょァィゥェォッャュョ]/.test(t[a] || "")) a--;
-      let b = t.slice(a).trim(); if (W1(b) > w) { while (b && W1(b + "…") > w) b = b.slice(0, -1); b = b.replace(/[\s・：:／（(「]+$/, "") + "…"; } return b ? [t.slice(0, a).trim(), b] : [t];
-    };
+    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24;
     let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2, i = 0; const y1st = yy;
     for (const k of rows) {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, no = `600 ${A.t}px "Oswald",${EN}`; c.font = no; const nw = c.measureText(String(i + 1)).width + A.t * 0.45; text(String(i + 1), x, b1, no, "#fff");
-        two(list[i].title, A.w - nw).forEach((l, z) => text(l, x + nw, b1 + z * A.t * 1.3, ft, "#fff"));
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t), "#fff");
+        name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
     }
@@ -380,15 +358,15 @@ async function render() {
     /* 大きく3枚：ポスターは2:3のまま置き、顔や題字が切れないようにする。横長は同じ大きさで3枚、縦長は1位を大きく、右に2位・3位を重ねる */
     const B = wide ? [[48, 22, 312], [427, 22, 312], [806, 22, 312]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
     list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; if (wide) poster(i, x, yy, w, 24); else { c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); } num(i, x + w * 0.05, yy + h - w * 0.06, wide ? 130 : i ? 130 : 250); });
-    if (wide) { mini(48, 512, 1070, 42, 12, 13, 2, 8); side(W - 48, 24, H - 26, 36); }
-    else { mini(24, 1094, W - 48, 84, 12, 17, 3, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
+    if (wide) { mini(48, 512, 1070, 42, 12, 13, 8); side(W - 48, 24, H - 26, 36); }
+    else { mini(24, 1094, W - 48, 84, 12, 17, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
   } else if (style === "big") {
     /* 1位を大きく：右は 2〜5位、6〜10位の2段。上の段の空いた右端に、縦向きで見出し・ロゴ・出典を置く */
     const bw = wide ? 320 : 360, by = wide ? 44 : 50, gx = wide ? M + bw + 42 : M, gp = wide ? 14 : 16, w = (W - M - gx - gp * 4) / 5, y0 = wide ? by : 646, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 40 : 14);
     poster(0, M, by, bw, 36);
-    if (wide) { num(0, M - 14, by + bw * 1.5 + 40, 150); block(list[0], M + 74, by + bw * 1.5 + 12, bw - 74, 24, 15, 2); }
-    else { num(0, M + bw + 40, by + 250, 270); block(list[0], M + bw + 44, by + 300, W - M * 2 - bw - 44, 56, 30, 4); }
-    list.slice(1).forEach((m, k) => { const q = k < 4 ? k : k - 4, x = gx + q * (w + gp), yy = y0 + (k < 4 ? 0 : rh); poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); block(m, x, yy + w * 1.5 + 6, w, ts, wide ? 12 : 14, 2); });
+    if (wide) { num(0, M - 14, by + bw * 1.5 + 40, 150); name(Titles.wrap(list[0].title, bw - 74, 24), M + 74, by + bw * 1.5 + 40, 24); }
+    else { num(0, M + bw + 40, by + 250, 270); name(Titles.wrap(list[0].title, W - M * 2 - bw - 44, 50), M + bw + 44, by + 350, 50); }
+    list.slice(1).forEach((m, k) => { const q = k < 4 ? k : k - 4, x = gx + q * (w + gp), yy = y0 + (k < 4 ? 0 : rh); poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); name(Titles.wrap(m.title, w, ts), x, yy + w * 1.5 + 6 + ts, ts); });
     /* 空いた右上：タイトルを2行に分け、いちばん長い行をポスターの高さに合わせる */
     const cutAt = head.indexOf("の") + 1 || Math.ceil(head.length / 2), hl = [head.slice(0, cutAt), head.slice(cutAt)], z = w * 1.5 * 100 / Math.max(...hl.map((t) => wide2(TF(100), t)));
     hl.forEach((t, q) => vert(W - M - z * (0.86 + q * 1.14), y0, () => text(t, 0, 0, TF(z), "#fff")));
@@ -397,7 +375,7 @@ async function render() {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
     const cols = wide && n > 5 ? 2 : 1, per = Math.ceil(n / cols), y0 = wide ? 92 : 128, rh = Math.min((H - y0 - (wide ? 20 : 40)) / per, wide ? 128 : 170), g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
-    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); text(String(i + 1), x + z * 0.95, q + rh / 2 + z * 0.4, S(0, z, 800), "#fff", "right"); block(m, x + z * 1.3, q + rh / 2, cw - z * 1.3 - pw - 18, wide ? 28 : 36, wide ? 18 : 24, 2, "left", true); });
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = q + rh / 2 + z * 0.4 - (l.length - 1) * f * Titles.LH / 2; text(String(i + 1), x + z * 0.95, b, S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
   blob = out; const old = $("#pic").src; $("#pic").src = URL.createObjectURL(blob); if (old) URL.revokeObjectURL(old);
