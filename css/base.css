@@ -22,7 +22,6 @@
   --font-display:
     "Urbanist", "IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI",
     Meiryo, system-ui, sans-serif;
-  --tmdb: #000;
   color-scheme: light;
 }
 /* ダーク表示：OS がダークで「ライト」を選んでいないとき、または「ダーク」を選んだとき（フッターの「表示」で切り替え） */
@@ -36,7 +35,6 @@
     --accent: #e8607a;
     --accent-soft: #3a1d25;
     --sk: #2a2a32;
-    --tmdb: #fff;
     color-scheme: dark;
   }
 }
@@ -49,13 +47,12 @@
   --accent: #e8607a;
   --accent-soft: #3a1d25;
   --sk: #2a2a32;
-  --tmdb: #fff;
   color-scheme: dark;
 }
 * {
   box-sizing: border-box;
 }
-/* 出典（TMDB のロゴと決まりの文言）。ロゴの色は、TMDB の決まりで黒か白だけ */
+/* 出典（TMDB のロゴと決まりの文言）。ロゴ brand/tmdb.svg は TMDB の公式の配布データ。色や形は変えない */
 .credit {
   display: flex;
   align-items: center;
@@ -64,9 +61,8 @@
 .tmdb {
   flex: none;
 }
-.tmdb svg {
+.tmdb img {
   display: block;
-  fill: var(--tmdb);
 }
 
 /* ===== 日本語の組版（全ページ共通） =====
