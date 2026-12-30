@@ -93,7 +93,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
 #yr{position:relative;z-index:3;width:min(100%,680px);height:70px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
 #yr canvas{display:block;width:100%;height:100%}
-@media(max-height:640px){.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh,.lk{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(12px + var(--sab))}}
+@media(max-height:640px){.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh,.lk{--w:min(54vw,27vh,310px)!important}.lk{gap:0}.lk a{height:41px}#dk{padding-top:12px;padding-bottom:calc(12px + var(--sab))}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
