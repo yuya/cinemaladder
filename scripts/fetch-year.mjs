@@ -70,6 +70,12 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     } catch (e) { console.warn(m.title, e.message); }
   }
 }));
+// 調査用（一時的）：点数の低い作品の登録内容を出す
+{
+  const q = items.filter(m => m.score < 3); let n = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => { while (n < q.length) { const m = q[n++]; const d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=keywords,credits,release_dates,images&include_image_language=ja,null`).catch(() => null); if (!d) continue;
+    console.log("DBG" + JSON.stringify([m.id, d.title, (d.genres || []).map(g => g.id), d.runtime, d.keywords.keywords.map(k => k.name), d.production_companies.map(c => c.name), d.credits.cast.map(c => [c.name, c.gender]).slice(0, 4), d.credits.cast.length, d.credits.crew.map(c => c.job).slice(0, 5), (d.release_dates.results.find(r => r.iso_3166_1 === "JP")?.release_dates || []).map(r => [r.type, r.note, r.certification]), (d.overview || "").slice(0, 90), d.adult, d.softcore, d.vote_count])); } }));
+}
 const out = items;
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
