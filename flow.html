@@ -68,7 +68,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 @keyframes run{0%,60%,100%{opacity:.35}25%{opacity:1}}
 #wh>#ok{inset:32%;width:auto;height:auto;border-radius:50%;background:#fffffff0;color:var(--ink);font:700 18px/1.1 var(--jp);-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);box-shadow:inset 0 1.5px 1px #ffffff8c,inset 0 -1.5px 2px #ffffff38,0 5px 16px #0008;transition:transform .25s cubic-bezier(.3,1.9,.5,1),background .2s;z-index:2}
 #wh>#ok:active,#wh>#ok.dn{transform:scale(.92)}
-#wh>#ok.off{background:#5a5a66;color:#fff}#wh>#ok.grab{background:var(--pink);color:#fff}
+#wh>#ok:disabled{background:#2e2e37;color:#7d7d8a;cursor:default;transform:none}#wh>#ok.off{background:#5a5a66;color:#fff}#wh>#ok.grab{background:var(--pink);color:#fff}
 .sd{position:absolute;bottom:calc(18px + var(--sab));min-width:64px;min-height:52px;padding:0 14px;border-radius:26px;background:#ffffff29;color:#fff;-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);font-weight:700;font-size:14px;line-height:1.2;box-shadow:inset 0 1.5px 1px #ffffff80,inset 0 -1.5px 2px #ffffff33,0 5px 14px #0008;transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
 .sd:active{transform:scale(.94)}.sd:disabled{background:#ffffff14;color:#ffffffb3;cursor:default}
 #next{right:14px}#back{left:14px}
@@ -159,7 +159,7 @@ function label(dir){const m=list[cur];if(!m)return;fit(m.title);
   if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
   const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
   $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks();links()}
-function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
+function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0);b.disabled=mode==="pick"&&pick.length>=MAX&&!!m&&!isIn(m)}   // 10本そろったら、選んだ作品の「解除」だけ押せる
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
 const max=()=>list.length-1;
@@ -198,7 +198,7 @@ function film(){const f=$("#film");if(!f.children.length)f.innerHTML=Array.from(
 $("#film").onclick=e=>{const b=e.target.closest("button");if(!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
 function press(){rest();if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(mode==="rank")return grab();const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
   if(at>=0){pick.splice(at,1);save();tone(300,140,.16,.16);draw();okLabel();film();return say("解除しました")}
-  if(pick.length>=MAX){el&&wa(el.firstChild,[0,-10,10,-6,6,0].map(x=>({transform:`translateX(${x}px)`})),{duration:320,easing:"linear"});tone(160,120,.14,.18,"square");return say("10本そろっています")}
+  if(pick.length>=MAX)return;
   $("#undo").hidden=true;pick.push(m);save();flying.add(m.id);el?.classList.add("wait");to(cur,12);draw();okLabel();
   const n=pick.length-1;tone(620,150,.55,.13,"sine");buzz(8);
   genie(m,el,$("#film").children[n],()=>land(m,n))}
