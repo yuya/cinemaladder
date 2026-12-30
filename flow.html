@@ -41,6 +41,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .c>div{position:absolute;inset:0;border-radius:5px;overflow:hidden;background:#2a2a32;box-shadow:0 0 0 1px #fff3,0 10px 26px #0006;display:grid;place-items:center;padding:8px;text-align:center;font-weight:700;font-size:13px}
 .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .seal{position:absolute;right:-9%;top:-5%;width:max(46%,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px double #fff;background:var(--pink);color:#fff;font:800 min(3.7vw,14px)/1 var(--jp);white-space:nowrap;transform:rotate(-14deg);opacity:0;pointer-events:none}
+.c.hold{scale:1.07;z-index:200!important;transition:scale .16s}.c.hold>div{box-shadow:0 0 0 3px var(--pink),0 18px 40px #000a}
 .c.in .seal{opacity:1}.c.wait .seal{opacity:0}
 /* 選んだとき、空いているコマが広がってポスターを囲み、写し取って戻る */
 .fly,.frm,.flash{position:fixed;pointer-events:none;left:0;top:0}
@@ -178,7 +179,8 @@ function tint(m,img){if(color.has(m.id))return;try{const c=document.createElemen
   const k=b.indexOf(Math.max(...b));color.set(m.id,b[k]>.05?`hsl(${hs[k]/b[k]} 58% 30%)`:"#34343f")}catch{color.set(m.id,"#34343f")}if(list[Math.round(pos)]?.id===m.id)$("#st").style.backgroundColor=color.get(m.id)}
 let shown=0;
 const detent=p=>{if(!drag)return p;const n=Math.round(p),f=p-n;return n+Math.sign(f)*Math.pow(Math.abs(f)*2,1.7)/2};   // 指で回している間は、1本ごとに引っかかる
-function draw(){shown=detent(pos);const n=Math.round(shown),w=pool.find(o=>o.e.offsetWidth)?.e.offsetWidth||200,g=Math.min(w*.76,innerWidth*.38),sp=clamp(Math.abs(vel)/30,0,1);
+const coverW=()=>pool.find(o=>o.e.offsetWidth)?.e.offsetWidth||200;   // 隠れているカバーは幅が0なので、見えているものから測る
+function draw(){shown=detent(pos);const n=Math.round(shown),w=coverW(),g=Math.min(w*.76,innerWidth*.38),sp=clamp(Math.abs(vel)/30,0,1);
   for(let j=0;j<11;j++){const i=n-5+j,o=pool[((i%11)+11)%11],m=list[i];if(!m){o.e.style.display="none";o.k=null;continue}
     const key=m.id+":"+isIn(m);if(o.k!==key){const same=o.k?.split(":")[0]===String(m.id);if(!same){o.e.classList.remove("wait");o.e.innerHTML=`<div>${esc(m.title)}<img src="${src(m)}" alt="" draggable="false"></div><span class="seal">選択中</span>`;const im=o.e.querySelector("img");im.onload=()=>tint(m,im);im.onerror=()=>im.remove();if(im.complete&&im.naturalWidth)tint(m,im)}o.e.classList.toggle("in",mode==="pick"&&isIn(m));o.e.dataset.i=i;o.k=key}o.e.dataset.i=i;
     const d=i-shown,a=Math.min(Math.abs(d),1),s=Math.sign(d);
@@ -216,11 +218,21 @@ let it=0,seen=0;const rest=(d=seen?4000:900)=>{clearTimeout(it);wh.classList.rem
 wh.onpointermove=e=>{if(!drag||drag.a==null)return;glow(e);rest();const a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);let d=(a-drag.a)*180/Math.PI;d=((d+540)%360)-180;const dt=Math.max(4,e.timeStamp-drag.t)/1e3;drag.a=a;drag.t=e.timeStamp;rot+=d;const s=Math.abs(d/dt),go=d/STEP*(mode==="pick"?1+clamp((s-300)/700,0,1.4):.7);drag.p+=go;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
 const end=e=>{wh.classList.remove("on");rest();if(!drag)return;const v=e.timeStamp-drag.t>90?0:drag.v;drag=null;fling(v)};
 wh.onpointerup=wh.onpointercancel=end;
+/* 順位の画面では、カバーを長押しするとつかめる。左右に動かすと順位が入れ替わり、端では待つだけで先へ進む */
+let held=null;
+const grip=()=>{pool.forEach(o=>{const on=!!held&&o.k&&+o.e.dataset.i===held.i;o.e.classList.toggle("hold",on);o.e.style.translate=on?`${held.off}px -8px`:""})};
+function take(i,e){drag=null;vel=0;coast=null;held={i,x:e.x,cx:e.x,off:0,id:e.id};pos=i;draw();$("#film").classList.add("wig");grip();buzz(12);tone(300,460,.09,.12)}
+/* 1つ動かす。まわりのカバーは、いまの場所から新しい場所へ滑らせる */
+function shift(d){const a=held.i,b=a+d;if(b<0||b>=pick.length)return false;const was=new Map(pool.filter(o=>o.k).map(o=>[o.k.split(":")[0],o.e.style.transform]));reorder(a,b);held.i=b;grip();
+  if(!RM)pool.forEach(o=>{const t=o.k&&was.get(o.k.split(":")[0]);if(t&&+o.e.dataset.i!==b)o.e.animate([{transform:t},{transform:o.e.style.transform}],{duration:200,easing:"cubic-bezier(.2,.9,.3,1)"})});return true}
+function pull(x){held.cx=x;const u=clamp(innerWidth*.12,34,60);while(Math.abs(x-held.x)>=u){const d=Math.sign(x-held.x);if(!shift(d))break;held.x+=d*u}held.off=clamp(x-held.x,-u,u)*.6;grip();
+  const side=x<44?-1:x>innerWidth-44?1:0;if(side!==held.side){held.side=side;clearInterval(held.t);if(side)held.t=setInterval(()=>{if(held&&shift(side))held.x=held.cx},320)}}
+function letgo(){if(!held)return;clearInterval(held.t);const o=pool.find(o=>o.k&&+o.e.dataset.i===held.i),t=o?.e.style.translate;held=null;grip();if(o)wa(o.e,[{translate:t,scale:1.07},{translate:"0px 0px",scale:1}],{duration:240,easing:"cubic-bezier(.3,1.5,.5,1)"});tone(150,60,.14,.35,"sine");buzz(16)}
 /* カバーを直接はらう・横のカバーを押す・真ん中を2回押すと選ぶ */
-const cf=$("#cf");let tap=0;
-cf.onpointerdown=e=>{if(e.button)return;cf.setPointerCapture(e.pointerId);drag={x:e.clientX,x0:e.clientX,p:pos,v:0,t:e.timeStamp};coast=null;run()};
-cf.onpointermove=e=>{if(!drag||drag.x==null)return;const dx=e.clientX-drag.x,dt=Math.max(4,e.timeStamp-drag.t)/1e3,go=-dx/(pool[0].e.offsetWidth*.5);drag.x=e.clientX;drag.t=e.timeStamp;drag.p+=go;rot+=go*STEP;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
-cf.onpointercancel=end;cf.onpointerup=e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)<6){drag=null;const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest?.(".c"))?.closest(".c"),i=el?+el.dataset.i:cur;if(i===cur){if(e.timeStamp-tap<340){tap=0;press()}else tap=e.timeStamp;to(cur)}else to(i);return}end(e)};
+const cf=$("#cf");let tap=0,lp=0;const coverAt=(x,y)=>{const el=document.elementsFromPoint(x,y).find(q=>q.closest?.(".c"))?.closest(".c");return el?+el.dataset.i:-1};
+cf.onpointerdown=e=>{if(e.button||held)return;cf.setPointerCapture(e.pointerId);const i=mode==="rank"?coverAt(e.clientX,e.clientY):-1,at={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(lp);if(i>=0)lp=setTimeout(()=>{if(mode==="rank"&&drag)take(i,at)},380);cf.at=at;drag={x:e.clientX,x0:e.clientX,p:pos,v:0,t:e.timeStamp};coast=null;run()};
+cf.onpointermove=e=>{if(held){if(e.pointerId===held.id)pull(e.clientX);return}if(cf.at&&Math.hypot(e.clientX-cf.at.x,e.clientY-cf.at.y)>8)clearTimeout(lp);if(!drag||drag.x==null)return;const dx=e.clientX-drag.x,dt=Math.max(4,e.timeStamp-drag.t)/1e3,go=-dx/(coverW()*.5);drag.x=e.clientX;drag.t=e.timeStamp;drag.p+=go;rot+=go*STEP;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
+cf.onpointercancel=e=>{clearTimeout(lp);held?letgo():end(e)};cf.onpointerup=e=>{clearTimeout(lp);if(held)return letgo();if(!drag)return;if(Math.abs(e.clientX-drag.x0)<6){drag=null;const c=coverAt(e.clientX,e.clientY),i=c<0?cur:c;if(i===cur){if(e.timeStamp-tap<340){tap=0;press()}else tap=e.timeStamp;to(cur)}else to(i);return}end(e)};
 addEventListener("wheel",e=>{if(!$("#fd").hidden)return;coast=null;const g=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/130;pos=clamp(pos+g,0,max());rot+=g*STEP;vel=g*20;run();clearTimeout(wh.t);wh.t=setTimeout(()=>to(pos,10),110)},{passive:true});
 addEventListener("keydown",e=>{if(!$("#fd").hidden){if(e.key==="Escape")shut();return}const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();to((coast?coast.l:cur)+s,12)}else if((e.key==="Enter"||e.key===" ")&&(e.target===wh||e.target===document.body)){e.preventDefault();press()}});
 /* ===== 選ぶ ===== */
