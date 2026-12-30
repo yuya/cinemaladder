@@ -33,6 +33,12 @@ const JIS1 = (() => {
 })();
 const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.original_title && !/[\u3040-\u30FF]/.test(m.title || "") &&
   [...(m.title || "")].some(c => /\p{Script=Han}/u.test(c) && !JIS1.has(c));
+// グラビアアイドルのイメージビデオは、TMDB に「日本で劇場公開」の作品として登録されていることがあり、成人向けの印も付いていないので、上の条件を通ってしまう。
+// ジャンルがなく評価もほとんどない作品のうち、紹介文に「イメージ映像」「グラビア」などとあるもの、
+// または、出演者が女性1人だけでスタッフの登録がない1時間以上のものは外す（trailadder と同じ判定）
+const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
+  (/イメージ(映像|ビデオ|DVD)|グラビア|グラドル/.test(d.overview || "") ||
+   ((d.credits?.cast || []).length === 1 && d.credits.cast[0].gender === 1 && !(d.credits.crew || []).length && (d.runtime || 0) >= 60));
 
 // 日本時間の今日。範囲は1か月前〜2か月後（月末で日がずれるときは、その月の末日にする。trailadder の addMonths と同じ）
 const today = new Date(Date.now() + 9 * 3600e3);   // 日本時間の日付として扱う
@@ -62,13 +68,15 @@ for (const m of [first, ...rest].flatMap(p => p.results || [])) {
 
 // 2. 作品ごとに日本の公開日を確かめる（一覧の日付は国によって違うことがあるため）。劇場公開（3）を優先し、なければ限定公開（2）
 const list = [...found.values()];
-const items = [];
+const items = [], dropped = [];   // dropped：イメージビデオとして外した作品の番号
 let next = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (next < list.length) {
     const m = list[next++];
     try {
-      const jp = ((await get(`/movie/${m.id}/release_dates`)).results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
+      const info = await get(`/movie/${m.id}?language=ja-JP&append_to_response=release_dates,credits`);
+      if (gravure(info)) { dropped.push(m.id); console.log("外した作品：" + m.title); continue; }
+      const jp = (info.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
       const date = ((jp.find(d => d.type === 3) || jp.find(d => d.type === 2))?.release_date || "").slice(0, 10);
       if (date && date >= from && date <= to) {
         items.push({ id: m.id, title: m.title, original: m.original_title, date, poster: m.poster_path, pop: Math.round((m.popularity || 0) * 10) / 10 });
@@ -88,6 +96,7 @@ let archive = {};
 try { archive = JSON.parse(await readFile("data/releases-archive.json", "utf8")); } catch (e) {}
 for (const m of items)
   archive[m.id] = { t: m.title, ...(m.original && m.original !== m.title ? { o: m.original } : {}), d: m.date, ...(m.poster ? { p: m.poster } : {}) };
+for (const id of dropped) delete archive[id];
 const ids = Object.keys(archive).sort((a, b) => a - b);
 await writeFile("data/releases-archive.json", "{\n" + ids.map(id => JSON.stringify(id) + ":" + JSON.stringify(archive[id])).join(",\n") + "\n}\n");
 console.log(`${from} 〜 ${to}: ${items.length}本（控え：${ids.length}本）`);
