@@ -1,0 +1,5 @@
+// 調査用（一時的）：旧作の日本での公開歴
+import { readFile } from "node:fs/promises";
+const get = async p => { for (let i = 0; i < 4; i++) { const r = await fetch("https://api.themoviedb.org/3" + p, { headers: { Authorization: "Bearer " + process.env.TMDB_TOKEN } }); if (r.ok) return r.json(); await new Promise(s => setTimeout(s, 1500)); } return {}; };
+const L = JSON.parse(await readFile("data/year-2026.json", "utf8")); let n = 0;
+await Promise.all(Array.from({ length: 8 }, async () => { while (n < L.length) { const m = L[n++], d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=release_dates`); const jp = ((d.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || []).map(r => r.type + ":" + r.release_date.slice(0, 10) + (r.note ? "(" + r.note + ")" : "")).sort(); const old = +(d.release_date || "9").slice(0, 4) <= 2023, prev = jp.some(s => s.slice(2, 6) < "2026"); if (old || prev) console.log("PRB" + [m.date.slice(5), m.title, d.release_date, d.original_language, d.vote_count, jp.join(" "), prev ? "★" : ""].join(" | ")); } }));
