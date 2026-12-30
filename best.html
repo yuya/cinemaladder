@@ -161,6 +161,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 </main>
 <p class="in foot">作品情報とポスター画像はTMDBから取得しています。</p>
 
+<script src="/tags.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -418,7 +419,7 @@ $("#save").addEventListener("click", async () => {
   const a = document.createElement("a"); a.href = $("#pic").src; a.download = f.name; a.click();
 });
 const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => toast("コピーできませんでした"));
-$("#share").addEventListener("click", () => { const t = heading(y); navigator.share ? navigator.share({ title: t, text: t, url: link() }).catch(() => {}) : copy(link(), "リンクをコピーしました"); });
+$("#share").addEventListener("click", () => { const t = heading(y); const x = shareText(list, link()); navigator.share ? navigator.share({ title: t, text: x }).catch(() => {}) : copy(x, "文言とリンクをコピーしました"); });
 $("#copy").addEventListener("click", () => copy($("#code").value, "コードをコピーしました"));
 $("#demo").addEventListener("click", () => {
   const today = new Date().toISOString().slice(0, 10);

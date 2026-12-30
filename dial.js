@@ -1,5 +1,5 @@
 /* 手回し映写機のガラスのダイヤル（/flow で使う）。
-   部品（車輪・取っ手の腕）だけを回し、光は左上に固定して描く。
+   車輪と腕は渡された角度で回り、取っ手は軸のまわりを自分で回る。光は左上に固定して描く。
    汚れ（曇りのムラ・手垢・ほこり）は、最初に出したあとで1部品ずつ焼き、部品と一緒に回す。
    使い方：const d=Dial(canvas,ボタン,取っ手の角度);d.turn(角度) */
 const Dial=(cv,btn,D0)=>{
@@ -41,12 +41,24 @@ function glass(g,m,a,al=1,sh=6){const w=(m.sd=m.sd||soft(m,sh));g.save();g.globa
 let base,W={},rot=0;const still=()=>{const g=mk();g.save();g.shadowColor='#0009';g.shadowBlur=18;g.shadowOffsetY=12;cir(g,0,0,99,'#1c1c22');g.restore();cut(g,()=>cir(g,0,0,99,'#000'));let q=g.createRadialGradient(0,0,60,0,0,100);q.addColorStop(0,'#ffffff0d');q.addColorStop(.7,'#ffffff14');q.addColorStop(1,'#ffffff42');cir(g,0,0,99,q);q=g.createLinearGradient(-50,-90,50,95);q.addColorStop(0,'#ffffff3d');q.addColorStop(.42,'#ffffff08');q.addColorStop(1,'#0000004d');cir(g,0,0,99,q);
     g.lineWidth=1.3;g.strokeStyle=conic(g,['#fff','#ffffff55','#ffffff1f','#ffffff30','#ffffffd0','#ffffff40','#ffffff1a','#ffffff55','#fff']);g.beginPath();g.arc(0,0,98.6,0,T);g.stroke();g.lineWidth=.7;g.strokeStyle='#ffffff30';g.beginPath();g.arc(0,0,88,0,T);g.stroke();for(let i=0;i<6;i++){const x=Math.cos(i*T/6+.52)*93.3,y=Math.sin(i*T/6+.52)*93.3;cir(g,x,y,2,'#ffffff40');cir(g,x-.5,y-.6,.8,'#fff')}if(W.p)tex(g,W.p,0);base=g.canvas};
 const well=(()=>{const g=mk();let q=g.createLinearGradient(0,-41,0,41);q.addColorStop(0,'#08080b');q.addColorStop(.6,'#1b1b21');q.addColorStop(1,'#3a3a44');cir(g,0,0,40.5,q);g.lineWidth=1.1;q=g.createLinearGradient(0,-41,0,41);q.addColorStop(0,'#0009');q.addColorStop(1,'#ffffffb0');g.strokeStyle=q;g.beginPath();g.arc(0,0,40.6,0,T);g.stroke();return g.canvas})();
+/* 取っ手：軸（腕に付いたネジ）に通した、ふちに10本の溝があるガラスのつまみ。
+   腕と一緒には回らず、軸のまわりを自分で回る。光は左上に固定なので、山が光を横切って回っているのが見える */
+const lobe=(g,x,y,k,r)=>{g.beginPath();for(let i=0;i<=100;i++){const a=i/100*T,q=r+.75*Math.cos(10*(a-k));g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()};
+function grip(g,x,y,h,k){let q=g.createRadialGradient(x+4,y+9,7,x+4,y+9,29);q.addColorStop(0,'#000c');q.addColorStop(1,'#0000');cir(g,x+4,y+9,29,q);
+  for(let i=4;i>=0;i--){lobe(g,x,y-3+i*1.6,k,19);g.fillStyle=i>2?'#5e1226':'#8c213c';g.fill()}y-=5;
+  lobe(g,x,y,k,19);q=g.createRadialGradient(x+5,y+8,1,x,y,21);q.addColorStop(0,'#ffb3c2');q.addColorStop(.5,'#ea5f7b');q.addColorStop(1,'#a92c48');g.fillStyle=q;g.fill();g.save();g.clip();
+  for(let i=0;i<10;i++){const a=k+i*T/10,l=.5+.5*Math.cos(a+2.36),px=x+Math.cos(a)*16,py=y+Math.sin(a)*16;q=g.createRadialGradient(px-.8,py-1,.3,px,py,5.2);q.addColorStop(0,`rgba(255,240,244,${.22+.72*l})`);q.addColorStop(.45,`rgba(255,170,188,${.12+.4*l})`);q.addColorStop(1,'rgba(255,170,188,0)');cir(g,px,py,5.2,q);
+    const b=a+T/20,c=Math.cos(b),s=Math.sin(b);g.lineCap='round';g.lineWidth=1.5;g.strokeStyle='#6d122bc0';g.beginPath();g.moveTo(x+c*13.6,y+s*13.6);g.lineTo(x+c*20,y+s*20);g.stroke();g.lineWidth=.6;g.strokeStyle='#ffd3dc80';g.beginPath();g.moveTo(x+c*14+.9,y+s*14+1);g.lineTo(x+c*20+.9,y+s*20+1);g.stroke()}
+  q=g.createRadialGradient(x-5,y-6,1,x,y,13);q.addColorStop(0,'#ffe9ee');q.addColorStop(.4,'#f58aa0d9');q.addColorStop(.92,'#c23f5cd9');q.addColorStop(1,'#ffb9c7');cir(g,x,y,12.6,q);
+  g.restore();if(W.k)tex(g,W.k,k,x,y,.185);lobe(g,x,y,k,18.6);g.lineWidth=.9;g.strokeStyle=conic(g,['#fff','#ffffff80','#ffffff20','#ffffff30','#ffffff90','#ffffff30','#ffffff20','#ffffff90','#fff'],x,y);g.stroke();
+  cir(g,x+.5,y+1,6.6,'#4a0c1fcc');cir(g,x,y,5.8,conic(g,['#fff','#b9bdc4','#6d727a','#a4a8b0','#f0f1f4','#858a92','#555a62','#a0a4ac','#fff'],x,y));g.save();g.translate(x,y);g.rotate(h);g.fillStyle='#000a';g.fillRect(-4.4,-.85,8.8,1.7);g.restore()}
 const G=cv.getContext('2d');cv.width=cv.height=S;G.setTransform(U,0,0,U,S/2,S/2);
+let k=0,kv=0,av=0,last=0,raf=0;
 function draw(){const g=G,a=rot*D,h=a+D0*D,x=Math.cos(h)*76,y=Math.sin(h)*76;wipe(g);g.drawImage(base,-111,-111,222,222);
-  glass(g,wheel,a,.62);if(W.w)tex(g,W.w,a);glass(g,arm,h,1,8);if(W.a)tex(g,W.a,h);g.drawImage(well,-111,-111,222,222);
-  let q=g.createRadialGradient(x+3,y+9,6,x+3,y+9,25);q.addColorStop(0,'#0009');q.addColorStop(1,'#0000');cir(g,x+3,y+9,25,q);
-  q=g.createRadialGradient(x+4,y+7,1,x,y,18.5);q.addColorStop(0,'#ffc2cd');q.addColorStop(.5,'#f26d85e6');q.addColorStop(.86,'#a92c48e6');q.addColorStop(1,'#ff9fb0');cir(g,x,y,18.5,q);g.lineWidth=.9;g.strokeStyle='#ffffffb0';g.beginPath();g.arc(x,y,18,2.7,5.2);g.stroke();
-  g.save();g.translate(x-5.5,y-8.5);g.rotate(-.6);g.scale(1,.55);q=g.createRadialGradient(0,0,0,0,0,8.5);q.addColorStop(0,'#fff');q.addColorStop(.5,'#ffffffb8');q.addColorStop(1,'#fff0');cir(g,0,0,8.5,q);g.restore();if(W.k)tex(g,W.k,h,x,y,.18)}
+  glass(g,wheel,a,.62);if(W.w)tex(g,W.w,a);glass(g,arm,h,1,8);if(W.a)tex(g,W.a,h);g.drawImage(well,-111,-111,222,222);grip(g,x,y,h,k)}
+/* つまみは、腕の動きに引かれて逆向きに回り始め、腕が止まったあとも少し空回りして止まる */
+let seenRot=0;function step(n){const dt=Math.min(.05,Math.max(.004,(n-last)/1e3));last=n;const v=(rot-seenRot)*D/dt;seenRot=rot;av+=(v-av)*Math.min(1,dt*18);
+  const drive=Math.max(-16,Math.min(16,-1.5*av)),on=Math.abs(av)>.12;kv+=(on?drive-kv:-kv)*(1-Math.exp(-dt*(on?9:1.9)));k+=kv*dt;draw();raf=Math.abs(kv)>.05||Math.abs(av)>.02?requestAnimationFrame(step):0;if(!raf)kv=av=0}
 still();draw();
 [()=>{W.p=wearG(disc,L,2,1,[]);still()},()=>W.w=wearG(face,L,4,1,[[52,-38,.7,1],[-46,48,-.5,1.05]]),()=>W.a=wearG(arm,L,6,.8,[[50,0,1.5,.62]]),()=>W.k=wearG(knob,L,9,3,[[12,14,.5,5.2]]),()=>btn.style.setProperty('--tx',`url(${wearG(disc,L,12,2.4,[[22,20,-.45,4.4]],1).toDataURL()})`)].forEach((f,i)=>setTimeout(()=>{f();draw()},500+i*120));
-return{turn(r){if(r!==rot){rot=r;draw()}}}};
+return{turn(r){if(r===rot)return;rot=r;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},get grip(){return k}}};
