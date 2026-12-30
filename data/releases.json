@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:30:00.936Z",
+ "updated": "2026-12-30T01:52:29.924Z",
  "today": "2026-12-30",
  "anchor": "2026-12-25",
  "from": "2026-11-30",
@@ -350,19 +350,19 @@
    "pop": 3.7
   },
   {
-   "id": 1657317,
-   "title": "BYE BYE LOVE 探偵はBARにいる",
-   "original": "BYE BYE LOVE 探偵はBARにいる",
-   "date": "2026-12-25",
-   "poster": "/dfvluW2GfSHcZUIOteBuQnohHE5.jpg",
-   "pop": 3.6
-  },
-  {
    "id": 1621673,
    "title": "SUKIYAKI 上を向いて歩こう",
    "original": "SUKIYAKI 上を向いて歩こう",
    "date": "2026-12-25",
    "poster": "/75A08il8gi8ToPCEAFqWdCwoZ1.jpg",
+   "pop": 3.6
+  },
+  {
+   "id": 1657317,
+   "title": "BYE BYE LOVE 探偵はBARにいる",
+   "original": "BYE BYE LOVE 探偵はBARにいる",
+   "date": "2026-12-25",
+   "poster": "/dfvluW2GfSHcZUIOteBuQnohHE5.jpg",
    "pop": 3.6
   },
   {
@@ -622,19 +622,19 @@
    "pop": 2.3
   },
   {
-   "id": 1753605,
-   "title": "劇場版「虎に翼」",
-   "original": "劇場版「虎に翼」",
-   "date": "2027-01-15",
-   "poster": "/mRg5WCLGXJ1hsBRIyi8r4Si7H2k.jpg",
-   "pop": 1.2
-  },
-  {
    "id": 1804139,
    "title": "かすかな彼を抱きしめて",
    "original": "かすかな彼を抱きしめて",
    "date": "2027-01-15",
    "poster": "/9SRDPmA9XVeQ9bZyl1BCyvnatCq.jpg",
+   "pop": 1.2
+  },
+  {
+   "id": 1753605,
+   "title": "劇場版「虎に翼」",
+   "original": "劇場版「虎に翼」",
+   "date": "2027-01-15",
+   "poster": "/mRg5WCLGXJ1hsBRIyi8r4Si7H2k.jpg",
    "pop": 1.2
   },
   {
