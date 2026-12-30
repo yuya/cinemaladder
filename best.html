@@ -311,7 +311,7 @@ async function render() {
   /* 作品名：x と1行目のベースライン b を決めて置く。折り返しと大きさの決まりは titles.js */
   const name = (lines, x, b, f) => lines.forEach((l, z) => text(l, x, b + z * f * Titles.LH, Titles.TF(f), "#fff"));
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
-  const poster = (i, x, yy, w, sh = 0) => { const h = w * 1.5; c.save(); if (sh) { c.shadowColor = "#000a"; c.shadowBlur = sh; c.shadowOffsetY = sh / 3; } c.fillStyle = "#2a2a32"; c.beginPath(); c.roundRect(x, yy, w, h, Math.max(4, w * 0.03)); c.fill(); c.shadowColor = "#0000"; c.clip(); if (im[i]) cover(im[i], x, yy, w, h); c.restore(); };
+  const poster = (i, x, yy, w, sh = 0) => { const h = w * 1.5; c.save(); if (sh) { c.shadowColor = "#000a"; c.shadowBlur = sh; c.shadowOffsetY = sh / 3; } c.fillStyle = "#2a2a32"; c.beginPath(); c.rect(x, yy, w, h); c.fill(); c.shadowColor = "#0000"; c.clip(); if (im[i]) cover(im[i], x, yy, w, h); c.restore(); };
   const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
   /* 背景：黒に近いグレーから、右下の真っ黒へ斜めに */
   { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2f3030"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
