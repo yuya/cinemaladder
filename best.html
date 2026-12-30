@@ -327,7 +327,7 @@ async function render() {
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
     /* 順位は、作品名の1行目とベースラインをそろえる */
-    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = q + th / 2 + fs * 0.36 - (l.length - 1) * fs * Titles.LH / 2; text(String(i + 1), nx, b, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
+    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = q + th / 2 + fs * 0.36 - (l.length - 1) * fs * Titles.LH / 2; text(String(i + 1), nx, b + fs * Titles.DROP, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
@@ -340,7 +340,7 @@ async function render() {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t), "#fff");
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 + A.t * Titles.DROP, Titles.NF(A.t), "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
@@ -364,7 +364,7 @@ async function render() {
     /* 1位を大きく：右は 2〜5位、6〜10位の2段。上の段の空いた右端に、縦向きで見出し・ロゴ・出典を置く */
     const bw = wide ? 320 : 360, by = wide ? 44 : 50, gx = wide ? M + bw + 42 : M, gp = wide ? 14 : 16, w = (W - M - gx - gp * 4) / 5, y0 = wide ? by : 646, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 40 : 14);
     poster(0, M, by, bw, 36);
-    if (wide) { num(0, M - 14, by + bw * 1.5 + 40, 150); name(Titles.wrap(list[0].title, bw - 74, 24), M + 74, by + bw * 1.5 + 40, 24); }
+    if (wide) { num(0, M - 14, by + bw * 1.5 + 40 + 24 * Titles.DROP, 150); name(Titles.wrap(list[0].title, bw - 74, 24), M + 74, by + bw * 1.5 + 40, 24); }
     else { num(0, M + bw + 40, by + 250, 270); name(Titles.wrap(list[0].title, W - M * 2 - bw - 44, 50), M + bw + 44, by + 350, 50); }
     list.slice(1).forEach((m, k) => { const q = k < 4 ? k : k - 4, x = gx + q * (w + gp), yy = y0 + (k < 4 ? 0 : rh); poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); name(Titles.wrap(m.title, w, ts), x, yy + w * 1.5 + 6 + ts, ts); });
     /* 空いた右上：タイトルを2行に分け、いちばん長い行をポスターの高さに合わせる */
@@ -375,7 +375,7 @@ async function render() {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
     /* 行の高さは10本ぶんで固定（/flow のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
-    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = q + rh / 2 + z * 0.4 - (l.length - 1) * f * Titles.LH / 2; text(String(i + 1), x + z * 0.95, b, S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = q + rh / 2 + z * 0.4 - (l.length - 1) * f * Titles.LH / 2; text(String(i + 1), x + z * 0.95, b + f * Titles.DROP, S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
   blob = out; const old = $("#pic").src; $("#pic").src = URL.createObjectURL(blob); if (old) URL.revokeObjectURL(old);

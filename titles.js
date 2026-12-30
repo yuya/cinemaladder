@@ -18,5 +18,8 @@ const Titles = (() => {
   const cut = (s, w, W) => { const a = [...s]; while (a.length && W(a.join("") + "…") > w) a.pop(); return a.join("").replace(/[\s・：:／（(「『]+$/, "") + "…"; };
   /* 順位の数字の幅と、作品名までのすき間 */
   const num = (i, f) => { c.font = NF(f); return c.measureText(String(i + 1)).width + f * 0.45; };
-  return { wrap, num, TF, NF, LH: 1.3 };
+  /* 和文は基準線より下まで字がある（漢字で約 .077、かなで約 .03）のに、数字は基準線ちょうどで終わるので、数字を少し下げて見た目の下端をそろえる。
+     1行目に合わせるだけなので、2行になっても変わらない */
+  const DROP = 0.065;
+  return { DROP, wrap, num, TF, NF, LH: 1.3 };
 })();
