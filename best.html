@@ -5,12 +5,16 @@
 <meta name="robots" content="noindex">
 <title>映画トップ10を作る - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
+<link rel="stylesheet" href="/fonts/compl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
 <!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
 <style>
+/* 和文：禁則を厳しく、和欧の間は空けない（約物の詰めはフォント側に焼き込み済み。scripts/build-font.py） */
+body{line-break:strict;text-autospace:no-autospace}
+
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
-.steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 "LINE Seed JP","Hiragino Sans",sans-serif;color:#a9a9b5;white-space:nowrap}
+.steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 "Compl JP","Hiragino Sans",sans-serif;color:#a9a9b5;white-space:nowrap}
 .steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:6px;height:6px;border:solid #6d6d7a;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-right:3px}
 .steps button,.steps a{display:flex;align-items:center;gap:5px;height:36px;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:none}
 .steps i{display:grid;place-items:center;width:18px;height:18px;border-radius:9px;background:#34343e;color:#fff;font:700 11px/1 "Oswald",sans-serif}
@@ -18,7 +22,7 @@
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
 /* 余白は --s1〜--s6（4・8・12・16・24・32）だけ。文字は 13・15・16・19・28。押せる場所は44px以上 */
 :root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --r: 12px; --on: var(--surface); }
-:root[data-theme="dark"] { --on: #4a4a56; --bg: #17171c; --surface: #212128; --fg: #fff; --muted: #a9a9b5; --line: #34343e; --sk: #2a2a32; --accent: #e8607a; --accent-soft: #3a1d25; --font: "LINE Seed JP", "Hiragino Sans", sans-serif; --font-display: var(--font); --num: "Oswald", var(--font); } /* flow.html（ホイールの画面）と同じ黒と書体 */
+:root[data-theme="dark"] { --on: #4a4a56; --bg: #17171c; --surface: #212128; --fg: #fff; --muted: #a9a9b5; --line: #34343e; --sk: #2a2a32; --accent: #e8607a; --accent-soft: #3a1d25; --font: "Compl JP", "Hiragino Sans", sans-serif; --font-display: var(--font); --num: "Oswald", var(--font); } /* flow.html（ホイールの画面）と同じ黒と書体 */
 body { margin: 0; padding: var(--sat) 0 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); font-feature-settings: "palt" 1; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -294,7 +298,7 @@ $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s=
 const link = (x = "") => `${location.origin}/best?y=${y}&f=${list.map((m) => m.id).join("-")}${x}`;
 const pics = new Map();
 const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
-const EN = '"LINE Seed JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
+const EN = '"Compl JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
 /* 語（カタカナ・漢字＋送りがな・英数字のまとまり）の切れ目で折り返す。語が入りきらなければ字を小さくし、それでも余れば … で止める */
 const words = (t) => t.match(/[ァ-ヶー]+|[一-龯々]+[ぁ-ん]*|[\w'’&.\-]+|[ぁ-ん]+|\s+|./gu) || [];
 function fit(c, text, w, size, min, max, fam = "700 0px " + EN) {
@@ -326,11 +330,11 @@ async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "LINE Seed JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
+  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "Compl JP"`, txt), document.fonts.load(`800 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "Compl JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
-  const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は LINE Seed
+  const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は Compl JP
   /* 題名。al が center のとき x は中心 */
   const block = (m, x, top, w, size, min, max, al = "left", mid) => { const f = fit(c, m.title, w, size, min, max), lh = f.s * 1.3; let yy = (mid ? top - (f.lines.length * lh) / 2 : top) + f.s; for (const l of f.lines) { text(l, x, yy, S(0, f.s), "#fff", al); yy += lh; } return yy - f.s; };
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
@@ -350,7 +354,7 @@ async function render() {
     const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0000"); bg.addColorStop(1, "#000000b3"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     /* 段の分け方。縦長の10本は 3・4・3 */
     const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
-    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
+    const A = wide ? (rows[1] ? { w: 159, gx: 66, t: 16 } : { w: 200, gx: 26, t: 19 }) : { w: 227, gx: 24, t: 23 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
     /* 言葉の切れ目で2行に収まればそうし、だめなら文字単位で詰めて、残りを省く */
     const two = (t, w) => {
       const f = fit(c, t, w, A.t, A.t, 2, `400 0px ${EN}`); c.font = ft; const W1 = (x) => c.measureText(x).width; if (!/…$/.test(f.lines[f.lines.length - 1]) && f.lines.every((l) => W1(l) <= w)) return f.lines;
