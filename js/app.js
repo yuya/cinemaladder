@@ -562,6 +562,16 @@ function collapseTop() {
 /* TOP10 の一覧の出典（TMDB の上映中一覧）。下の data/trending.json は日本で上映中＋公開予定を人気順に並べたもの */
 const TOP_SOURCE = "https://www.themoviedb.org/movie/now-playing?language=ja-JP";
 let trendFailed = false;
+// 年末年始（12/1〜1/15）だけ出す、トップ10を選ぶページへのカード。
+// トップでは一番上に、作品を調べたページでは結果の邪魔にならないよう一番下に出す
+function bestHTML() {
+  const now = new Date(),
+    mo = now.getMonth(),
+    by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0;
+  return by === 2026
+    ? `<a class="bestcard" href="/flow"><img src="/brand/og-flow.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画トップ10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
+    : "";
+}
 function trendHTML() {
   // 閉じた details の中身は隠れるので、リンクは details の外（外枠の右上）に置く
   const link = `<a class="toplink" href="${TOP_SOURCE}" target="_blank" rel="noopener" aria-label="TMDBの上映中の映画一覧を開く" title="TMDBの上映中の映画一覧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`;
@@ -824,7 +834,7 @@ function loadInfo(id) {
   if (!infoCache.has(id))
     infoCache.set(
       id,
-      fetch(TMDB_PROXY.replace(/search$/, "movie") + "?id=" + E(id))
+      fetch(TMDB_PROXY.replace(/search$/, "movie") + "?v=2&id=" + E(id)) // v：返す項目を増やしたとき、ブラウザに残った古い返事（1日）を使わないための番号
         .then((r) => {
           if (!r.ok) throw new Error(r.status);
           return r.json();
@@ -873,7 +883,50 @@ function infoHTML(st, d) {
     body = `<p class="lang${st === "loading" ? " ld" : ""}">${st === "none" ? "この作品の情報は見つかりませんでした。" : st === "err" ? "作品情報を読み込めませんでした。時間をおいて開き直してください。" : "読み込み中…"}</p>`;
   return `<section class="info" id="info" aria-label="あらすじ・キャスト"${infoOpen ? "" : " hidden"}><div class="body">${body}</div></section>`;
 }
+/* 予告編・公式サイト・公式X。TMDB に登録があるものだけ出し、1つもなければ欄ごと消す。
+   YouTube には、予告編のボタンを押すまで接続しない（表示を速く保ち、見ない人の情報を送らないため） */
+function officialHTML(d) {
+  const out = (u, ic, t) =>
+    `<a href="${esc(u)}" target="_blank" rel="noopener">${ic}<span>${t}</span></a>`;
+  return (
+    (d.trailer
+      ? `<button type="button" id="tr" data-yt="${esc(d.trailer)}" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg><span>予告編</span></button>`
+      : "") +
+    (d.homepage
+      ? out(
+          d.homepage,
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>',
+          "公式サイト",
+        )
+      : "") +
+    (d.x
+      ? out("https://x.com/" + E(d.x), '<i class="fav-x" aria-hidden="true"></i>', "公式X")
+      : "")
+  );
+}
+function setOfficial(st, d) {
+  const el = $("#official");
+  if (!el || st === "loading") return;
+  const h = st === "ok" ? officialHTML(d) : "";
+  if (el.dataset.h === h) return; // 同じ中身なら触らない（再生中の予告編を止めないため）
+  el.dataset.h = h;
+  el.innerHTML = h;
+  el.hidden = !h;
+  $("#player")?.remove();
+}
+function toggleTrailer(b) {
+  const open = $("#player");
+  b.setAttribute("aria-expanded", String(!open));
+  b.lastElementChild.textContent = open ? "予告編" : "閉じる";
+  if (open) return open.remove();
+  const id = E(b.dataset.yt);
+  $("#official").insertAdjacentHTML(
+    "afterend",
+    `<div class="player" id="player"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&hl=ja" title="予告編" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTubeで開く</a></p></div>`,
+  );
+}
 function setInfo(st, d) {
+  setOfficial(st, d);
   const el = $("#info");
   if (!el) return;
   if (st === "none") {
@@ -1140,6 +1193,8 @@ function fillMovie(m) {
     const t = document.createElement("div");
     t.innerHTML = nowHTML(q, isExample, m);
     now.replaceWith(t.firstElementChild);
+    const of = $("#official");
+    if (of && !of.dataset.h) of.hidden = false; // 届くまでの場所を取っておく
     fitTitle();
   }
   const links = [...document.querySelectorAll("#out a.go")],
@@ -1258,10 +1313,12 @@ function render(q, isExample, movie) {
   syncNav(q, isExample, movie);
   setLD(null);
   let h =
+    (isExample ? bestHTML() : "") +
     trendHTML() +
     `<article class="movie" aria-labelledby="mt">` +
     nowHTML(q, isExample, movie) +
     pickedHTML(movie) +
+    `<div class="official" id="official"${movie?.id ? "" : " hidden"}></div>` +
     infoHTML("loading");
   GROUPS.forEach((gr, i) => {
     const hd = `<h2 id="g${i}">${gr.h}</h2>`;
@@ -1273,7 +1330,7 @@ function render(q, isExample, movie) {
       .join("")}</ul>${gr.items.some((it) => it.ic === "x") ? ngHTML() : ""}</section>`;
     // 広告枠：AdSense の審査に通ったら、ここに広告ユニットを置く（それまでは仮の枠を出さない）
   });
-  $("#out").innerHTML = h + `</article>`;
+  $("#out").innerHTML = h + `</article>` + (isExample ? "" : bestHTML());
   $("#out").classList.remove("boot");
   fitTitle();
   if (changed) playSwap();
@@ -1309,7 +1366,7 @@ function updateTop() {
   if (!d) return;
   const t = document.createElement("div");
   t.innerHTML = trendHTML();
-  const n = t.firstElementChild,
+  const n = t.querySelector(".topwrap"),
     w = d.closest(".topwrap");
   if (n && w) {
     n.querySelector("details").open = d.open;
@@ -1595,6 +1652,11 @@ $("#out").addEventListener("click", (e) => {
 $("#out").addEventListener("click", (e) => {
   if (e.target.id === "shuffle") {
     showTrending();
+    return;
+  }
+  const yt = e.target.closest("[data-yt]");
+  if (yt) {
+    toggleTrailer(yt);
     return;
   }
   const rb = e.target.closest("[data-ring]");

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:52:29.924Z",
+ "updated": "2026-12-30T01:52:11.654Z",
  "today": "2026-12-30",
  "anchor": "2026-12-25",
  "from": "2026-11-30",
@@ -102,19 +102,19 @@
    "pop": 1.6
   },
   {
-   "id": 1886640,
-   "title": "劇場版 心配無用ノ介 天下御免",
-   "original": "劇場版 心配無用ノ介 天下御免",
-   "date": "2026-12-05",
-   "poster": "/swAF45gV4GZ2WqFBfcP25yExIYI.jpg",
-   "pop": 0.5
-  },
-  {
    "id": 1816698,
    "title": "THE COVER GIRL",
    "original": "THE COVER GIRL",
    "date": "2026-12-05",
    "poster": "/qP8e5aJAru5E14aC5Lbmm3muDD9.jpg",
+   "pop": 0.5
+  },
+  {
+   "id": 1886640,
+   "title": "劇場版 心配無用ノ介 天下御免",
+   "original": "劇場版 心配無用ノ介 天下御免",
+   "date": "2026-12-05",
+   "poster": "/swAF45gV4GZ2WqFBfcP25yExIYI.jpg",
    "pop": 0.5
   },
   {
@@ -580,14 +580,6 @@
    "date": "2027-01-09",
    "poster": "/bxOY9Ypo6jqIbfq03kSrXog5Tn6.jpg",
    "pop": 0.2
-  },
-  {
-   "id": 1887178,
-   "title": "真中つぐ かまって！つぐ先生",
-   "original": "真中つぐ かまって！つぐ先生",
-   "date": "2027-01-10",
-   "poster": "/f4OdhZuGXP8EuSDQdWbf4kDGJln.jpg",
-   "pop": 0.1
   },
   {
    "id": 1440769,
