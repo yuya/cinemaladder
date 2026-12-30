@@ -562,6 +562,16 @@ function collapseTop() {
 /* TOP10 の一覧の出典（TMDB の上映中一覧）。下の data/trending.json は日本で上映中＋公開予定を人気順に並べたもの */
 const TOP_SOURCE = "https://www.themoviedb.org/movie/now-playing?language=ja-JP";
 let trendFailed = false;
+// 年末年始（12/1〜1/15）だけ出す、トップ10を選ぶページへのカード。
+// トップでは一番上に、作品を調べたページでは結果の邪魔にならないよう一番下に出す
+function bestHTML() {
+  const now = new Date(),
+    mo = now.getMonth(),
+    by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0;
+  return by === 2026
+    ? `<a class="bestcard" href="/flow"><img src="/brand/og-flow.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画トップ10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
+    : "";
+}
 function trendHTML() {
   // 閉じた details の中身は隠れるので、リンクは details の外（外枠の右上）に置く
   const link = `<a class="toplink" href="${TOP_SOURCE}" target="_blank" rel="noopener" aria-label="TMDBの上映中の映画一覧を開く" title="TMDBの上映中の映画一覧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`;
@@ -1303,6 +1313,7 @@ function render(q, isExample, movie) {
   syncNav(q, isExample, movie);
   setLD(null);
   let h =
+    (isExample ? bestHTML() : "") +
     trendHTML() +
     `<article class="movie" aria-labelledby="mt">` +
     nowHTML(q, isExample, movie) +
@@ -1319,7 +1330,7 @@ function render(q, isExample, movie) {
       .join("")}</ul>${gr.items.some((it) => it.ic === "x") ? ngHTML() : ""}</section>`;
     // 広告枠：AdSense の審査に通ったら、ここに広告ユニットを置く（それまでは仮の枠を出さない）
   });
-  $("#out").innerHTML = h + `</article>`;
+  $("#out").innerHTML = h + `</article>` + (isExample ? "" : bestHTML());
   $("#out").classList.remove("boot");
   fitTitle();
   if (changed) playSwap();
@@ -1355,7 +1366,7 @@ function updateTop() {
   if (!d) return;
   const t = document.createElement("div");
   t.innerHTML = trendHTML();
-  const n = t.firstElementChild,
+  const n = t.querySelector(".topwrap"),
     w = d.closest(".topwrap");
   if (n && w) {
     n.querySelector("details").open = d.open;

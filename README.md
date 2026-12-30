@@ -41,6 +41,17 @@
 
 Sass などのプリプロセッサは使っていない。変数（`var(--maxw)`）や入れ子はいまのブラウザがそのまま理解する。使う道具は縮めるための esbuild だけ。
 
+## トップ10のページ（/flow・/best）
+2026年の映画から10本を選び、1枚の画像とリンクにするページ。**`src/` の対象外で、直下のファイルを直接直す**（`npm run build` では作られない）。
+- `flow.html` … 選ぶ（カバーフローとダイヤル）・並べ替え・プレビュー・保存と共有。選んだ作品は端末の中（ローカルストレージ `cl_best_2026`）だけに残る
+- `best.html` … 共有リンク `/best?y=2026&f=番号-番号…` を開いたときの一覧。`flow.html` が `#make` を付けて中で開くと、保存する画像を Canvas で描く。どちらでもなければ `/flow` へ移る
+- `dial.js` … 手回し映写機のダイヤル（`Dial`）と、真ん中のレンズ（`Lens`）。`titles.js` … 画像に載せる作品名の折り返しと位置（プレビューと画像で共用）。`tags.js` … 共有の文言とハッシュタグ
+- `data/year-2026.json` … 選べる作品（Wikipedia の一覧と TMDB を突き合わせたもの。CC BY-SA 4.0）。`scripts/fetch-year.mjs`（Actions の「今年公開の作品一覧を作る」を手動で実行）で作る。Wikipedia から補った作品の番号は `scripts/year-ids.json`
+- `fonts/` … 画像の作品名の書体 Compl Sans JP Condensed Medium（SIL OFL 1.1）。`scripts/build-font.py` で作る
+- `brand/og-flow.jpg`・`.webp` … 共有用の画像とトップのカード。`scripts/og-flow.html` を Chrome で開いて 1200×630 で撮る
+- ポスターは TMDB から直接読む。読めないときだけ `/og/…`（Worker）を使う
+- トップのカード（`js/app.js` の `best`）は 12/1〜1/15 だけ出る。来年は `flow.html`・`best.html`・`js/app.js` の「2026」と作品一覧を作り直す
+
 ## ブランチと公開先（Cloudflare Workers）
 - 公開は Cloudflare の Workers Builds が行う（GitHub に push されるたびに動く。Actions のコミットでも動く）。Worker の名前は `cinemaladder`
 - `main` … 本番。https://cinemaladder.com で公開（https://cinemaladder.twilightwind.workers.dev でも同じものが見られる）

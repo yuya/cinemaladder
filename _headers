@@ -23,6 +23,10 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=86400
 
+# TOP10 の和文フォント
+/fonts/*
+  Cache-Control: public, max-age=604800
+
 # 各サイトのファビコンの元画像（表示には使っていない）
 /icons/*
   Cache-Control: public, max-age=604800

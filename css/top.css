@@ -1376,6 +1376,56 @@ details[open] > summary::before {
 .topwrap {
   position: relative;
 }
+/* 年末年始だけ出す、トップ10を選ぶページへのカード（「いま話題の映画」の上。リンクのプレビューのような形） */
+.bestcard {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+.bestcard img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bestcard span {
+  display: block;
+  padding: 12px 16px 14px;
+}
+.bestcard b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.bestcard small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.movie + .bestcard {
+  margin-top: 24px;
+}
+@media (min-width: 640px) {
+  .bestcard {
+    display: flex;
+    align-items: center;
+  }
+  .bestcard img {
+    flex: none;
+    width: 320px;
+  }
+  .bestcard span {
+    padding: 16px 24px;
+  }
+  .bestcard b {
+    font-size: 20px;
+  }
+}
 .top ol {
   list-style: none;
   margin: 8px 0 0;
