@@ -41,17 +41,22 @@ function glass(g,m,a,al=1,sh=6){const w=(m.sd=m.sd||soft(m,sh));g.save();g.globa
 let base,W={},rot=0;const still=()=>{const g=mk();g.save();g.shadowColor='#0009';g.shadowBlur=18;g.shadowOffsetY=12;cir(g,0,0,99,'#1c1c22');g.restore();cut(g,()=>cir(g,0,0,99,'#000'));let q=g.createRadialGradient(0,0,60,0,0,100);q.addColorStop(0,'#ffffff0d');q.addColorStop(.7,'#ffffff14');q.addColorStop(1,'#ffffff42');cir(g,0,0,99,q);q=g.createLinearGradient(-50,-90,50,95);q.addColorStop(0,'#ffffff3d');q.addColorStop(.42,'#ffffff08');q.addColorStop(1,'#0000004d');cir(g,0,0,99,q);
     g.lineWidth=1.3;g.strokeStyle=conic(g,['#fff','#ffffff55','#ffffff1f','#ffffff30','#ffffffd0','#ffffff40','#ffffff1a','#ffffff55','#fff']);g.beginPath();g.arc(0,0,98.6,0,T);g.stroke();g.lineWidth=.7;g.strokeStyle='#ffffff30';g.beginPath();g.arc(0,0,88,0,T);g.stroke();for(let i=0;i<6;i++){const x=Math.cos(i*T/6+.52)*93.3,y=Math.sin(i*T/6+.52)*93.3;cir(g,x,y,2,'#ffffff40');cir(g,x-.5,y-.6,.8,'#fff')}if(W.p)tex(g,W.p,0);base=g.canvas};
 const well=(()=>{const g=mk();let q=g.createLinearGradient(0,-41,0,41);q.addColorStop(0,'#08080b');q.addColorStop(.6,'#1b1b21');q.addColorStop(1,'#3a3a44');cir(g,0,0,40.5,q);g.lineWidth=1.1;q=g.createLinearGradient(0,-41,0,41);q.addColorStop(0,'#0009');q.addColorStop(1,'#ffffffb0');g.strokeStyle=q;g.beginPath();g.arc(0,0,40.6,0,T);g.stroke();return g.canvas})();
-/* 取っ手：軸（腕に付いたネジ）に通した、ふちに10本の溝があるガラスのつまみ。
-   腕と一緒には回らず、軸のまわりを自分で回る。光は左上に固定なので、山が光を横切って回っているのが見える */
-const lobe=(g,x,y,k,r)=>{g.beginPath();for(let i=0;i<=100;i++){const a=i/100*T,q=r+.75*Math.cos(10*(a-k));g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()};
-function grip(g,x,y,h,k){let q=g.createRadialGradient(x+4,y+9,7,x+4,y+9,29);q.addColorStop(0,'#000c');q.addColorStop(1,'#0000');cir(g,x+4,y+9,29,q);
-  for(let i=4;i>=0;i--){lobe(g,x,y-3+i*1.6,k,19);g.fillStyle=i>2?'#5e1226':'#8c213c';g.fill()}y-=5;
-  lobe(g,x,y,k,19);q=g.createRadialGradient(x+5,y+8,1,x,y,21);q.addColorStop(0,'#ffb3c2');q.addColorStop(.5,'#ea5f7b');q.addColorStop(1,'#a92c48');g.fillStyle=q;g.fill();g.save();g.clip();
-  for(let i=0;i<10;i++){const a=k+i*T/10,l=.5+.5*Math.cos(a+2.36),px=x+Math.cos(a)*16,py=y+Math.sin(a)*16;q=g.createRadialGradient(px-.8,py-1,.3,px,py,5.2);q.addColorStop(0,`rgba(255,240,244,${.22+.72*l})`);q.addColorStop(.45,`rgba(255,170,188,${.12+.4*l})`);q.addColorStop(1,'rgba(255,170,188,0)');cir(g,px,py,5.2,q);
-    const b=a+T/20,c=Math.cos(b),s=Math.sin(b);g.lineCap='round';g.lineWidth=1.5;g.strokeStyle='#6d122bc0';g.beginPath();g.moveTo(x+c*13.6,y+s*13.6);g.lineTo(x+c*20,y+s*20);g.stroke();g.lineWidth=.6;g.strokeStyle='#ffd3dc80';g.beginPath();g.moveTo(x+c*14+.9,y+s*14+1);g.lineTo(x+c*20+.9,y+s*20+1);g.stroke()}
-  q=g.createRadialGradient(x-5,y-6,1,x,y,13);q.addColorStop(0,'#ffe9ee');q.addColorStop(.4,'#f58aa0d9');q.addColorStop(.92,'#c23f5cd9');q.addColorStop(1,'#ffb9c7');cir(g,x,y,12.6,q);
-  g.restore();if(W.k)tex(g,W.k,k,x,y,.185);lobe(g,x,y,k,18.6);g.lineWidth=.9;g.strokeStyle=conic(g,['#fff','#ffffff80','#ffffff20','#ffffff30','#ffffff90','#ffffff30','#ffffff20','#ffffff90','#fff'],x,y);g.stroke();
-  cir(g,x+.5,y+1,6.6,'#4a0c1fcc');cir(g,x,y,5.8,conic(g,['#fff','#b9bdc4','#6d727a','#a4a8b0','#f0f1f4','#858a92','#555a62','#a0a4ac','#fff'],x,y));g.save();g.translate(x,y);g.rotate(h);g.fillStyle='#000a';g.fillRect(-4.4,-.85,8.8,1.7);g.restore()}
+/* 取っ手：半透明のピンクのガラス玉。軸のまわりを自分で回る。
+   光（左上の照り返し・右下に抜ける光・ふちの反射）は動かさず、玉に付いた薄い茶色の汚れだけを回して、回転が分かるようにする */
+const grime=(()=>{const n=132,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),I=g.createImageData(n,n),d=I.data;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x-n/2)/(n/2),v=(y-n/2)/(n/2),r=Math.hypot(u,v),i=(y*n+x)*4;if(r>1)continue;const a=vn(u*1.7+31,v*1.7+12),
+      /* 片側のふちに薄くたまった茶色と、指でのびた拭き跡（ふちに沿ってかすれる帯）。点々にはしない */
+      t=Math.atan2(v,u),side=ss(.2,1.05,u*.85+v*.5+(a-.5)*.35)*ss(.3,.9,r)*.85,w=t+2.3,band=Math.exp(-(((r-.56-w*.07+(a-.5)*.12)/.15)**2))*ss(-1.15,-.35,w)*ss(1.25,.2,w)*(.45+.55*vn(r*13+9,t*1.6+20))*.8,q=Math.min(.68,side+band)*ss(1,.9,r);
+    d[i]=104;d[i+1]=58;d[i+2]=30;d[i+3]=q*255}
+  g.putImageData(I,0,0);return c})();
+function grip(g,x,y,h,k){const R=18.5;let q=g.createRadialGradient(x+4,y+9,6,x+4,y+9,26);q.addColorStop(0,'#000b');q.addColorStop(1,'#0000');cir(g,x+4,y+9,26,q);
+  q=g.createRadialGradient(x+5,y+8,1,x,y,R);q.addColorStop(0,'#ffc6d1e0');q.addColorStop(.45,'#f0718ac4');q.addColorStop(.84,'#b23350d9');q.addColorStop(1,'#f08ba0e6');cir(g,x,y,R,q);
+  g.save();g.translate(x,y);g.rotate(k);g.drawImage(grime,-R,-R,R*2,R*2);if(W.k){g.globalAlpha=.6;g.scale(.18,.18);g.drawImage(W.k,-111,-111,222,222)}g.restore();
+  /* 右下に抜ける光 */
+  g.save();cir(g,x,y,R);g.clip();q=g.createRadialGradient(x+7,y+9.5,0,x+7,y+9.5,11);q.addColorStop(0,'#fff0f3a6');q.addColorStop(.5,'#ffb3c147');q.addColorStop(1,'#ffb3c100');cir(g,x+7,y+9.5,11,q);
+  /* 左上の光源の映り込み */
+  g.translate(x-6.2,y-8.4);g.rotate(-.62);g.scale(1,.56);q=g.createRadialGradient(0,0,0,0,0,9.4);q.addColorStop(0,'#fff');q.addColorStop(.52,'#ffffffe0');q.addColorStop(.7,'#ffffff57');q.addColorStop(1,'#fff0');cir(g,0,0,9.4,q);g.restore();
+  cir(g,x-11.6,y+1.2,1.25,'#ffffffb3');g.lineCap='round';g.lineWidth=1;g.strokeStyle='#ffffffb8';g.beginPath();g.arc(x,y,R-.7,2.75,5.1);g.stroke();g.lineWidth=.8;g.strokeStyle='#ffd9e08c';g.beginPath();g.arc(x,y,R-1.2,.2,1.35);g.stroke()}
 const G=cv.getContext('2d');cv.width=cv.height=S;G.setTransform(U,0,0,U,S/2,S/2);
 let k=0,kv=0,av=0,last=0,raf=0;
 function draw(){const g=G,a=rot*D,h=a+D0*D,x=Math.cos(h)*76,y=Math.sin(h)*76;wipe(g);g.drawImage(base,-111,-111,222,222);

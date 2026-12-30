@@ -6,7 +6,7 @@
 <title>2026年の映画トップ10を選ぶ - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/fonts/compl.css">
+<link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
 <!-- 動くモック。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
@@ -366,7 +366,7 @@ let x0=null;const pv=$("#pv");pv.onpointerdown=e=>{x0=e.clientX};pv.onpointerup=
 /* 下でつかんでいる作品を、プレビューでも囲んで示す */
 const mark=id=>pv.querySelectorAll(".t").forEach(t=>t.classList.toggle("on",+t.dataset.id===id));
 /* プレビューの拡大：画面の横幅いっぱいに出す。つまむ・2回たたく・ホイールでさらに拡大し、指で動かせる */
-function zoom(){const e=h('<div class="zo" role="dialog" aria-label="画像のプレビュー"><div class="bw"></div><button type="button" class="ic" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p>つまむか、2回たたくと拡大</p><div class="mm" aria-hidden="true"><div class="bw"></div><u></u></div></div>'),w=e.firstChild;document.body.append(e);const B=Board(w,s,{still:1,full:1});B.draw();const mm=e.querySelector(".mm"),mu=mm.lastChild,mw=s.r==="wide"?132:92;mm.style.width=mw+"px";mm.style.height=mw*B.el.offsetHeight/B.el.offsetWidth+"px";Board(mm.firstChild,s,{still:1,full:1}).draw();e.querySelector("p").style.bottom=(innerHeight+B.el.offsetHeight)/2+"px";let k=1,x=0,y=0,P=new Map(),g=null,tap=0,tx=0,ty=0;
+function zoom(){const e=h('<div class="zo" role="dialog" aria-label="画像のプレビュー"><div class="bw"></div><button type="button" class="ic" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p>画像を2回タップか、ピンチアウトで拡大</p><div class="mm" aria-hidden="true"><div class="bw"></div><u></u></div></div>'),w=e.firstChild;document.body.append(e);const B=Board(w,s,{still:1,full:1});B.draw();const mm=e.querySelector(".mm"),mu=mm.lastChild,mw=s.r==="wide"?132:92;mm.style.width=mw+"px";mm.style.height=mw*B.el.offsetHeight/B.el.offsetWidth+"px";Board(mm.firstChild,s,{still:1,full:1}).draw();e.querySelector("p").style.bottom=(innerHeight+B.el.offsetHeight)/2+"px";let k=1,x=0,y=0,P=new Map(),g=null,tap=0,tx=0,ty=0;
   const put=(an)=>{const b=B.el,W=innerWidth,H=innerHeight,bw=b.offsetWidth*k,bh=b.offsetHeight*k,cx=(W*k-bw)/2,cy=(H*k-bh)/2,lim=(v,o,z,S)=>z<=S?(S-z)/2-o:clamp(v,S-z-o,-o);x=lim(x,cx,bw,W);y=lim(y,cy,bh,H);w.style.transition=an&&!RM?"transform .28s cubic-bezier(.2,.9,.3,1)":"none";w.style.transform=`translate(${x}px,${y}px) scale(${k})`;{const l=clamp((-x-cx)/bw,0,1),t=clamp((-y-cy)/bh,0,1),r=clamp((W-x-cx)/bw,0,1),b=clamp((H-y-cy)/bh,0,1);Object.assign(mu.style,{left:l*100+"%",top:t*100+"%",width:(r-l)*100+"%",height:(b-t)*100+"%"})}e.classList.toggle("in",k>1.02)},
   at=(n,px,py,an)=>{n=clamp(n,1,5);x=px-(px-x)*n/k;y=py-(py-y)*n/k;k=n;put(an)},off=()=>{removeEventListener("keydown",key,true);e.remove()},key=q=>{if(q.key==="Escape"){q.stopPropagation();off()}else if(q.key==="+"||q.key==="-")at(k*(q.key==="+"?1.4:.7),innerWidth/2,innerHeight/2,1)};addEventListener("keydown",key,true);
   const base=()=>{const a=[...P.values()];g=a.length>1?{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2,x,y}:a.length?{p:{...a[0]},x,y}:null};

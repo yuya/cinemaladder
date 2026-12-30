@@ -64,7 +64,7 @@ def main(src):
     for p in glob.glob(os.path.join(OUT, "compl-*.woff2")):
         os.remove(p)
     css = ["/* scripts/build-font.py が作る。Compl Sans JP Condensed（SIL OFL 1.1、fonts/OFL.txt）に字詰めを焼き込んだもの */"]
-    for wt, name in ((400, "Regular"), (700, "Bold")):
+    for wt, name in ((500, "Medium"),):  # 作品名は Medium に統一。400〜900 のどれを指定しても Medium が出る
         path = os.path.join(src, f"ComplSansJP-Condensed-{name}.ttf")
         have = set(TTFont(path).getBestCmap())
         rest = sorted((sjis - common) & have)
@@ -82,8 +82,7 @@ def main(src):
             s.subset(f)
             fn = f"compl-{wt}-{i:02}.woff2"
             subset.save_font(f, os.path.join(OUT, fn), o)
-            w = "400" if wt == 400 else "700 900"
-            css.append(f'@font-face{{font-family:"Compl JP";font-weight:{w};font-display:swap;src:url(/fonts/{fn}) format("woff2");unicode-range:{ranges(cs)}}}')
+            css.append(f'@font-face{{font-family:"Compl JP";font-weight:400 900;font-display:swap;src:url(/fonts/{fn}) format("woff2");unicode-range:{ranges(cs)}}}')
     open(os.path.join(OUT, "compl.css"), "w").write("\n".join(css) + "\n")
 
 
