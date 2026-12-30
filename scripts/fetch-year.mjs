@@ -84,30 +84,42 @@ const tests = [(w, c) => w.n === c.n,
   (w, c) => gap(w.date, c.m.release_date || "2000") <= 10 && Math.min(w.n.length, c.n.length) >= 3 && (w.n.includes(c.n) || c.n.includes(w.n)),
   (w, c) => gap(w.date, c.m.release_date || "2000") <= 10 && digits(w.n) === digits(c.n) && dice(w.n, c.n) >= .7];
 for (const w of due) w.n = norm(w.t);
+// 外国映画は TMDB に日本語の題名がないことが多い。原題を調べて確かめた番号の表を先に使う（題名は Wikipedia のものを出す）。
+// 同じ題名の別の作品に当たってしまうものもここで正す（null は TMDB に見つからない作品）
+const IDS = JSON.parse(await readFile("scripts/year-ids.json", "utf8"));
+for (const w of due.filter(w => IDS[w.t])) {
+  const m = await get(`/movie/${IDS[w.t]}?language=ja-JP&append_to_response=credits`).catch(() => null);
+  console.log(`表から：${w.t} → ${m?.original_title} / ${(m?.credits?.crew || []).filter(c => c.job === "Director").map(c => c.name).join("・")} / ${m?.release_date} ${used.has(m?.id) ? "（重複）" : ""}`);
+  if (m && !used.has(m.id)) { w.m = m; w.ja = true; used.add(m.id); }
+}
 for (const ok of tests) for (const w of due) {
-  if (w.m) continue;
+  if (w.m || w.t in IDS) continue;
   const c = pool.filter(c => !used.has(c.m.id) && ok(w, c)).sort((a, b) => gap(w.date, a.m.release_date || "2000") - gap(w.date, b.m.release_date || "2000"))[0];
   if (c) { w.m = c.m; used.add(c.m.id); }
 }
 // 3. TMDB に日本の公開日がない作品は、題名で探して補う。成人映画は補わない
 const PINK = /どすけべ|人妻|淫|快楽|裸婦|痴情|愛欲|しゃぶ|ヌード(?!ル)|無防備/;
 const added = [], lost = [];
-// 外国映画は TMDB に日本語の題名がないことが多い。原題を調べて確かめた番号の表を先に使う（題名は Wikipedia のものを出す）
-const IDS = JSON.parse(await readFile("scripts/year-ids.json", "utf8"));
-for (const w of due.filter(w => !w.m && IDS[w.t])) {
-  const m = await get(`/movie/${IDS[w.t]}?language=ja-JP&append_to_response=credits`).catch(() => null);
-  console.log(`表から：${w.t} → ${m?.original_title} / ${(m?.credits?.crew || []).filter(c => c.job === "Director").map(c => c.name).join("・")} / ${m?.release_date} ${used.has(m?.id) ? "（重複）" : ""}`);
-  if (m && !used.has(m.id)) { w.m = m; w.ja = true; used.add(m.id); }
-}
-for (const w of due.filter(w => !w.m && !PINK.test(w.t))) {
+for (const w of due.filter(w => !w.m && !(w.t in IDS) && !PINK.test(w.t))) {
   const r = (await get("/search/movie?language=ja-JP&region=JP&include_adult=false&query=" + encodeURIComponent(w.t.replace(/[~～〜≪≫＜＞]/g, " "))).catch(() => ({}))).results || [];
   const c = r.filter(m => !used.has(m.id) && m.poster_path && readable(m.title) && (norm(m.title) === w.n || norm(m.original_title) === w.n) && !(m.release_date > to));
   // 同じ題名がいくつもあるときは、ここ3年の作品を優先する（古い同名作との取り違えを防ぐ）
   const near = c.filter(m => +(m.release_date || "").slice(0, 4) >= +YEAR - 3), hit = near.sort((a, b) => b.popularity - a.popularity)[0] || (c.length === 1 ? c[0] : null);
   if (hit) { w.m = hit; used.add(hit.id); added.push(`${hit.title}(${(hit.release_date || "").slice(0, 4)})`); } else lost.push(w.t);
 }
+// 4. 旧作の再上映（日本で2年以上前に劇場公開されたもの）は外す。日本で初めて公開される古い作品は残す
+const again = [], WD = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t));
+let wi = 0;
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (wi < WD.length) {
+    const w = WD[wi++], d = await get(`/movie/${w.m.id}/release_dates`).catch(() => null);
+    const jp = (d?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
+    if (jp.some(r => (r.type === 2 || r.type === 3) && !/festival|映画祭/i.test(r.note || "") && +r.release_date.slice(0, 4) <= +YEAR - 2)) { w.old = true; again.push(w.t); }
+  }
+}));
+console.log("旧作の再上映：" + again.join("／"));
 const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
-const out = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t)).map(({ m, date, t, ja }) => ({ id: m.id, title: ja || (!JP.test(m.title) && JP.test(t)) ? t : m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) }));
+const out = WD.filter(w => !w.old).map(({ m, date, t, ja }) => ({ id: m.id, title: ja || (!JP.test(m.title) && JP.test(t)) ? t : m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) }));
 console.log(`Wikipedia ${due.length}本 → 一致 ${out.length}本`);
 console.log(`補った作品 ${added.length}本：` + added.join("／"));
 console.log(`TMDB で見つからない作品 ${lost.length}本：` + lost.join("／"));
