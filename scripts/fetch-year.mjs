@@ -41,18 +41,21 @@ const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
 // ベスト10で流すのは「映画館で公開された映画」だけにする。外す理由を返す（残すなら空文字）
 const why = m => {
   const g = (m.genres || []).map(x => x.id), v = m.vote_count || 0, kw = (m.keywords?.keywords || []).map(k => k.name).join(","), co = (m.production_companies || []).map(c => c.name).join(",");
-  const known = v >= 10;   // 評価が集まっている作品は、登録の抜けがあっても残す
+  const pop = m.popularity || 0, known = v >= 10;   // 評価が集まっている作品は、登録の抜けがあっても残す
   const jp = (m.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [], th = jp.filter(r => r.type === 2 || r.type === 3);
   if (gravure(m)) return "イメージビデオ";
   if (/^舞台|舞台[\s「『]|ミュージカル\s?[「『]|THE STAGE|Rule the Stage|Action Stage|STAGE[『\s]|MUSICAL$|シネマ歌舞伎|歌舞伎|劇団「|宝塚/i.test(m.title) || /takarazuka|stage play|stage musical/i.test(kw + co) || th.some(r => /歌舞伎/.test(r.note || ""))) return "舞台";
   // 検索の候補（worker.js・fetch-titles.mjs）と同じ条件：テレビ映画と、評価の少ない「音楽」だけの作品（コンサートの収録など）
-  if (g.includes(10770)) return "テレビ映画";
+  // ただし劇場公開のドラマの映画版にも「テレビ映画」が付くことがあるので、注目されているものは残す
+  if (g.includes(10770) && !known && pop < 2.5) return "テレビ映画";
   if (g.length === 1 && g[0] === 10402 && v < 50) return "コンサート";
   if (!known && /\b(LIVE|TOUR|CONCERT|FANMEETING)\b|ライブビューイング|LIVE VIEWING/i.test(m.title)) return "コンサート";
   if (m.runtime > 0 && m.runtime < 40 && !known) return "短編";
   if (th.length && th.every(r => /festival|映画祭/i.test(r.note || "")) && !known) return "映画祭だけ";
-  // trailadder と同じ条件：YouTube に予告編がない
-  if (!known && !(m.videos?.results || []).some(x => x.site === "YouTube" && x.key)) return "予告編なし";
+  // 同じ作品がローマ字や英語の題名で二重に登録されているもの
+  if (m.original_language === "ja" && !known && /^[\x20-\x7e]+$/.test(m.title) && /[\u3040-\u30ff\u3400-\u9fff]/.test(m.original_title || "")) return "題名が日本語でない";
+  // trailadder と同じ条件：YouTube に予告編がない。全国公開の邦画でも TMDB に予告編がないことがあるので、少しでも見られている作品は残す
+  if (!known && pop < 1 && !(m.videos?.results || []).some(x => x.site === "YouTube" && x.key)) return "予告編なし";
   return "";
 };
 
