@@ -354,7 +354,7 @@ async function render() {
     const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0000"); bg.addColorStop(1, "#000000b3"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     /* 段の分け方。縦長の10本は 3・4・3 */
     const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
-    const A = wide ? (rows[1] ? { w: 159, gx: 66, t: 16 } : { w: 200, gx: 26, t: 19 }) : { w: 227, gx: 24, t: 23 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
+    const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
     /* 言葉の切れ目で2行に収まればそうし、だめなら文字単位で詰めて、残りを省く */
     const two = (t, w) => {
       const f = fit(c, t, w, A.t, A.t, 2, `400 0px ${EN}`); c.font = ft; const W1 = (x) => c.measureText(x).width; if (!/…$/.test(f.lines[f.lines.length - 1]) && f.lines.every((l) => W1(l) <= w)) return f.lines;
