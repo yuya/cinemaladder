@@ -50,7 +50,7 @@ export default {
       const id = url.searchParams.get("id") || "";
       if (!/^\d{1,9}$/.test(id)) return json({ error: "bad id" }, cors, 400);
       try {
-        const m = await tmdb(`/movie/${id}?language=ja-JP&append_to_response=credits,release_dates`);
+        const m = await tmdb(`/movie/${id}?language=ja-JP&append_to_response=credits,release_dates,external_ids,videos&include_video_language=ja,en,null`);
         let overview = (m.overview || "").trim(), overviewLang = "ja";
         if (!overview) {   // 日本語のあらすじが未登録なら英語で補う
           const en = await tmdb(`/movie/${id}?language=en-US`).catch(() => null);
@@ -71,6 +71,9 @@ export default {
           genres: (m.genres || []).map(g => GENRE_JA[g.id] || g.name),
           countries: (m.production_countries || []).map(c => c.iso_3166_1),
           directors: crew.filter(c => c.job === "Director").map(c => c.name).slice(0, 3),
+          homepage: /^https?:\/\//.test(m.homepage || "") ? m.homepage : "",   // 公式サイト（TMDB に登録があるものだけ）
+          x: /^\w{1,15}$/.test(m.external_ids?.twitter_id || "") ? m.external_ids.twitter_id : "",   // 公式 X のアカウント名
+          trailer: pickTrailer(m),   // 予告編（YouTube の動画 ID。なければ空）
           cast: (m.credits?.cast || []).slice(0, 6).map(c => c.name),
         };
         return json(out, { ...cors, "Cache-Control": "public, max-age=86400" });   // 作品情報はめったに変わらないので1日
@@ -129,6 +132,18 @@ export default {
     return json(out, { ...cors, "Cache-Control": "public, max-age=3600" });
   },
 };
+
+// 予告編を1本選ぶ。並べ方は trailadder の scripts/fetch-films.mjs と同じ
+// （予告編・ティザー → 日本語、原語か英語 → 予告編が先 → 公式 → 新しい順）。予告編・ティザーがなければ出さない
+function pickTrailer(m) {
+  const lr = v => v.iso_639_1 === "ja" ? 0 : (v.iso_639_1 === m.original_language || v.iso_639_1 === "en") ? 1 : 2;
+  const tr = v => v.type === "Trailer" ? 0 : 1;
+  const at = v => v.published_at || "";
+  const [v] = (m.videos?.results || [])
+    .filter(v => v.site === "YouTube" && /^[\w-]{6,20}$/.test(v.key || "") && (v.type === "Trailer" || v.type === "Teaser"))
+    .sort((a, b) => lr(a) - lr(b) || tr(a) - tr(b) || (b.official ? 1 : 0) - (a.official ? 1 : 0) || (at(a) < at(b) ? 1 : at(a) > at(b) ? -1 : 0));
+  return v ? v.key : "";
+}
 
 // 検索の表記ゆれ：[入力に含まれる言葉, TMDB での表記]
 const ALIASES = [
