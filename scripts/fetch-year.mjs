@@ -110,5 +110,4 @@ await mkdir("data", { recursive: true });
 await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify({ ...m, s: Math.round(score * 10) / 10 })).join(",\n") + "\n]\n");
 const per = {};
 for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
-for (const no of new Set(dropped.map(m => m.no))) { const a = dropped.filter(m => m.no === no); console.log(`外した作品［${no}］${a.length}本：` + a.map(m => `${m.title}(${m.p})`).join("／")); }
 console.log(`${YEAR}年：${out.length}本`, per);
