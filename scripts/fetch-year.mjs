@@ -31,6 +31,30 @@ const JIS1 = (() => {
 })();
 const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.original_title && !/[\u3040-\u30FF]/.test(m.title || "") &&
   [...(m.title || "")].some(c => /\p{Script=Han}/u.test(c) && !JIS1.has(c));
+// グラビアアイドルのイメージビデオは、TMDB に「日本で劇場公開」の作品として登録されていることがあり、成人向けの印も付いていないので、上の条件を通ってしまう。
+// ジャンルがなく評価もほとんどない作品のうち、紹介文に「イメージ映像」「グラビア」などとあるもの、
+// または、出演者が女性1人だけでスタッフの登録がない1時間以上のものは外す（trailadder と同じ判定）
+const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
+  (/イメージ(映像|ビデオ|DVD)|グラビア|グラドル/.test(d.overview || "") ||
+   ((d.credits?.cast || []).length === 1 && d.credits.cast[0].gender === 1 && !(d.credits.crew || []).length && (d.runtime || 0) >= 60));
+
+// ベスト10で流すのは「映画館で公開された映画」だけにする。外す理由を返す（残すなら空文字）
+const why = m => {
+  const g = (m.genres || []).map(x => x.id), v = m.vote_count || 0, kw = (m.keywords?.keywords || []).map(k => k.name).join(","), co = (m.production_companies || []).map(c => c.name).join(",");
+  const known = v >= 10;   // 評価が集まっている作品は、登録の抜けがあっても残す
+  const jp = (m.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [], th = jp.filter(r => r.type === 2 || r.type === 3);
+  if (gravure(m)) return "イメージビデオ";
+  if (/^舞台|舞台[\s「『]|ミュージカル\s?[「『]|THE STAGE|Rule the Stage|Action Stage|STAGE[『\s]|MUSICAL$|シネマ歌舞伎|歌舞伎|劇団「|宝塚/i.test(m.title) || /takarazuka|stage play|stage musical/i.test(kw + co) || th.some(r => /歌舞伎/.test(r.note || ""))) return "舞台";
+  // 検索の候補（worker.js・fetch-titles.mjs）と同じ条件：テレビ映画と、評価の少ない「音楽」だけの作品（コンサートの収録など）
+  if (g.includes(10770)) return "テレビ映画";
+  if (g.length === 1 && g[0] === 10402 && v < 50) return "コンサート";
+  if (!known && /\b(LIVE|TOUR|CONCERT|FANMEETING)\b|ライブビューイング|LIVE VIEWING/i.test(m.title)) return "コンサート";
+  if (m.runtime > 0 && m.runtime < 40 && !known) return "短編";
+  if (th.length && th.every(r => /festival|映画祭/i.test(r.note || "")) && !known) return "映画祭だけ";
+  // trailadder と同じ条件：YouTube に予告編がない
+  if (!known && !(m.videos?.results || []).some(x => x.site === "YouTube" && x.key)) return "予告編なし";
+  return "";
+};
 
 const YEAR = /^\d{4}$/.test(process.argv[2] || "") ? process.argv[2] : String(new Date(Date.now() + 9 * 3600e3).getUTCFullYear());
 const from = `${YEAR}-01-01`, to = [`${YEAR}-12-31`, new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)].sort()[0];
@@ -56,13 +80,16 @@ for (const m of results) {
 
 // 2. 作品ごとに日本の公開日を確かめる（一覧の日付は国によって違うことがあるため）。劇場公開（3）を優先し、なければ限定公開（2）
 const list = [...found.values()];
-const items = [];
+const items = [], dropped = [];   // dropped：外した作品と理由
 let next = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (next < list.length) {
     const m = list[next++];
     try {
-      const jp = ((await get(`/movie/${m.id}/release_dates`)).results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
+      const d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=release_dates,credits,keywords,videos&include_video_language=ja,en,null`);
+      const no = why(d);
+      if (no) { dropped.push({ no, title: m.title, v: m.vote_count || 0, p: Math.round(m.popularity * 10) / 10 }); continue; }
+      const jp = (d.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
       const date = ((jp.find(d => d.type === 3) || jp.find(d => d.type === 2))?.release_date || "").slice(0, 10);
       if (date && date >= from && date <= to) {
         items.push({ id: m.id, title: m.title, date, poster: m.poster_path, back: m.backdrop_path, score: Math.log1p(m.vote_count || 0) + 1.5 * Math.log1p(m.popularity || 0) });
@@ -70,12 +97,6 @@ await Promise.all(Array.from({ length: 8 }, async () => {
     } catch (e) { console.warn(m.title, e.message); }
   }
 }));
-// 調査用（一時的）：点数の低い作品の登録内容を出す
-{
-  const q = items.filter(m => m.score < 3); let n = 0;
-  await Promise.all(Array.from({ length: 8 }, async () => { while (n < q.length) { const m = q[n++]; const d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=keywords,credits,release_dates,images&include_image_language=ja,null`).catch(() => null); if (!d) continue;
-    console.log("DBG" + JSON.stringify([m.id, d.title, (d.genres || []).map(g => g.id), d.runtime, d.keywords.keywords.map(k => k.name), d.production_companies.map(c => c.name), d.credits.cast.map(c => [c.name, c.gender]).slice(0, 4), d.credits.cast.length, d.credits.crew.map(c => c.job).slice(0, 5), (d.release_dates.results.find(r => r.iso_3166_1 === "JP")?.release_dates || []).map(r => [r.type, r.note, r.certification]), (d.overview || "").slice(0, 90), d.adult, d.softcore, d.vote_count])); } }));
-}
 const out = items;
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
@@ -83,4 +104,5 @@ await mkdir("data", { recursive: true });
 await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify({ ...m, s: Math.round(score * 10) / 10 })).join(",\n") + "\n]\n");
 const per = {};
 for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
+for (const no of new Set(dropped.map(m => m.no))) { const a = dropped.filter(m => m.no === no); console.log(`外した作品［${no}］${a.length}本：` + a.map(m => `${m.title}(${m.p})`).join("／")); }
 console.log(`${YEAR}年：${out.length}本`, per);
