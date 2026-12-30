@@ -1,4 +1,4 @@
-// 指定した年に日本で商業公開された映画を集め（Wikipedia の一覧と TMDB を突き合わせる）、data/year-<年>.json に書き出す（「今年のトップ10」の作品を流す画面用。モック）。
+// 指定した年に日本で商業公開された映画を集め（Wikipedia の一覧と TMDB を突き合わせる）、data/year-<年>.json に書き出す（「今年のトップ10」の作品を流す画面用）。
 // 使い方：node scripts/fetch-year.mjs 2026
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 

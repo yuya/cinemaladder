@@ -3,12 +3,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>映画トップ10を作る - Cinemaladder（モック）</title>
+<script>/* 作品の並び（?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!new URLSearchParams(location.search).get("f")&&!(location.hash==="#make"&&self!==top))location.replace("/flow"+(location.hash==="#make"?"#rank":""))</script>
+<title>2026年の映画トップ10 - Cinemaladder</title>
+<meta name="description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
+<meta property="og:site_name" content="Cinemaladder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026年の映画トップ10">
+<meta property="og:description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
+<meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026年の映画トップ10を選ぶ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
-<!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
+<!-- 選んだトップ10の共有ページ（/best?y=2026&f=番号-番号…）と、保存する画像の描き手（flow.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
 <style>
 
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
@@ -108,17 +123,14 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 .view .lead { margin-bottom: var(--s4); }
 .view .chev { color: var(--muted); padding: 0 var(--s4); font-size: 19px; }
 .foot { color: var(--muted); font-size: 13px; padding-top: var(--s4); padding-bottom: var(--s6); }
-.demo { display: none; background: var(--accent-soft); font-size: 13px; }
-.demo .in { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 44px; }
 .toast { position: fixed; z-index: 9; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: var(--s3); background: var(--fg); color: var(--bg); padding: 0 var(--s4); min-height: 48px; border-radius: var(--r); width: max-content; max-width: calc(100vw - 32px); }
 .toast button { border: 0; background: none; min-height: 44px; padding: 0 var(--s2); color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.embed .head, .embed .demo, .embed .acts, .embed .lead { display: none; }
+.embed .head, .embed .acts, .embed .lead { display: none; }
 .embed h1 { font-size: 19px; margin: var(--s4) 0 var(--s3); }
 .embed .pick { min-height: 60px; }
 .embed .rank .ps { width: 28px; }
 @media (min-width: 640px) { .cand button { flex-basis: 104px; } .cand .ps { width: 104px; } }
 </style>
-<div class="demo"><div class="in"><span>確認用のモックです</span><button class="txt" id="demo" type="button">見本を入れる</button></div></div>
 <header class="head"><div class="in"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"></svg><span>Cinema<b>ladder</b></span></a></div></header>
 
 <main id="edit" class="edit" hidden>
@@ -171,7 +183,7 @@ const I = {
   grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
 };
 const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画トップ10";
-const img = (m) => `<span class="ps">${m.poster ? `<img src="/og${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+const img = (m) => `<span class="ps">${m.poster ? `<img src="https://image.tmdb.org/t/p/w154${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const meta = (m) => (m.date ? m.date.slice(0, 4) + "年" : "");
 const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");
 /* お知らせ。押せるもの（元に戻す）があるときは、次の操作まで消さない */
@@ -296,7 +308,7 @@ if (!LAYS.some((l) => l[0] === style)) style = "grid";
 $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s="${k}"><svg viewBox="0 0 92 58" aria-hidden="true">${g}</svg>${n}<small>${t}</small></button>`).join("");
 const link = (x = "") => `${location.origin}/best?y=${y}&f=${list.map((m) => m.id).join("-")}${x}`;
 const pics = new Map();
-const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
+const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.crossOrigin = "anonymous"; i.onerror = () => (i.src.includes("/t/p/") ? (i.src = "/og" + m.poster) : ok(null)); i.src = "https://image.tmdb.org/t/p/w500" + m.poster; /* 読めなければ自分のドメイン経由で */ })); return pics.get(m.id); };
 /* 生成画像の和文は Compl JP（scripts/build-font.py）。画像のタイトルと画面の文字は LINE Seed */
 const EN = '"Compl JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
 async function render() {
@@ -399,11 +411,6 @@ $("#save").addEventListener("click", async () => {
 const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => toast("コピーできませんでした"));
 $("#share").addEventListener("click", () => { const t = heading(y); const x = shareText(list, link(), y); navigator.share ? navigator.share({ title: t, text: x }).catch(() => {}) : copy(x, "文言とリンクをコピーしました"); });
 $("#copy").addEventListener("click", () => copy($("#code").value, "コードをコピーしました"));
-$("#demo").addEventListener("click", () => {
-  const today = new Date().toISOString().slice(0, 10);
-  list = films.filter((m) => m.poster && (y === "all" || (m.date?.startsWith(y) && m.date <= today))).slice(0, 10).map(({ id, title, date, poster }) => ({ id, title, date, poster }));
-  sel = -1; keep(); draw(); if (!$("#done").hidden) history.back();
-});
 
 /* ===== 開始 ===== */
 fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").outerHTML = s.replace("<svg", '<svg aria-hidden="true"'); }).catch(() => {});
@@ -415,7 +422,7 @@ fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").oute
   const v = (await Promise.all(ids.map(film))).filter(Boolean);
   document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = y === YEAR ? "/flow" : "/best?y=" + y;
   $("#vlist").innerHTML = v.map((m, i) => `<li><a class="pick" href="/?f=${m.id}"${P.get("embed") ? ' target="_blank" rel="noopener"' : ""}><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`).join("");
-  $("#demo").hidden = true; show("view");
+  show("view");
 })();
 </script>
 </html>

@@ -2,13 +2,27 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>2026年の映画トップ10を選ぶ - Cinemaladder（モック）</title>
+<title>2026年の映画トップ10を選ぶ - Cinemaladder</title>
+<meta name="description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
+<link rel="canonical" href="https://cinemaladder.com/flow">
+<meta property="og:site_name" content="Cinemaladder">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinemaladder.com/flow">
+<meta property="og:title" content="2026年の映画トップ10を選ぶ">
+<meta property="og:description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
+<meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026年の映画トップ10を選ぶ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
-<!-- 動くモック。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
+<!-- 今年の映画トップ10を選ぶページ（README の「トップ10のページ」を参照）。このファイルを直接直す（npm run build の対象外）。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
 /* いまどの段階か（1 作品を選ぶ › 2 並べて仕上げる） */
 .steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
@@ -156,7 +170,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .mm{position:absolute;right:14px;bottom:calc(18px + var(--sab));z-index:2;border:1.5px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px #000c;opacity:0;transition:opacity .25s;pointer-events:none;background:#000;touch-action:none;cursor:grab}.zo.in .mm{opacity:1;pointer-events:auto}.mm.on{cursor:grabbing}.mm.on u{border-color:#ff8ea4}.mm .bw,.mm u{pointer-events:none}.bi{display:block;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}.mm .bw{position:static;width:100%;height:100%;margin:0}.mm u{position:absolute;left:0;top:0;z-index:20;border:2px solid var(--pink);border-radius:2px;box-shadow:0 0 0 400px #0009}
 /* プレビューの拡大 */
 #pv{cursor:zoom-in}
-.zo{position:fixed;inset:0;z-index:30;background:#0b0b0df5;color:#fff;overflow:hidden;touch-action:none;animation:zo .2s}@keyframes zo{from{opacity:0}}.zo .bw{position:absolute;inset:0;margin:0;touch-action:none;transform-origin:0 0;cursor:grab}.zo .bd,.zo .bi{touch-action:none}.zo .ic{position:absolute;right:10px;top:calc(8px + var(--sat));z-index:2;border-radius:22px;background:#3f3f49}.zo p{font-size:13px;pointer-events:none;transition:opacity .3s}.zo.in p{opacity:0}
+.zo{position:fixed;inset:0;z-index:30;background:#0b0b0df5;color:#fff;overflow:hidden;touch-action:none;animation:zo .2s}@keyframes zo{from{opacity:0}}.zo.bye{opacity:0;transition:opacity .15s}.zo.bye *{pointer-events:none!important}.zo .bw{position:absolute;inset:0;margin:0;touch-action:none;transform-origin:0 0;cursor:grab}.zo .bd,.zo .bi{touch-action:none}.zo .ic{position:absolute;right:10px;top:calc(8px + var(--sat));z-index:2;border-radius:22px;background:#3f3f49}.zo p{font-size:13px;pointer-events:none;transition:opacity .3s}.zo.in p{opacity:0}
 /* 保存の板の画像：右下に虫めがね */
 .sv .zi{position:relative;display:block;width:auto;height:auto;margin:0;padding:0;border-radius:0;background:none;cursor:zoom-in}.zi i{position:absolute;right:-8px;bottom:-10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#17171c;box-shadow:0 2px 8px #000a}.zi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .sv a{display:grid;place-items:center;height:50px;border-radius:25px;margin-top:8px;background:#3f3f49;color:#fff;font-weight:700;text-decoration:none}.fin [data-c]{background:none!important;color:#c9c9d2}
@@ -209,7 +223,8 @@ const D0=42,arc=(a,n)=>{const f=a>0?1:-1;return`<g transform="rotate(${a}) trans
 $("#rl").innerHTML=`<g id="sway"><g id="dim" transform="rotate(${D0})">${[1,2,3].map(n=>arc(19+n*9,n)+arc(-19-n*9,n)).join("")}</g></g>`;const DL=Dial($("#crank"),D0),spin=r=>{DL.turn(r);$("#rl").style.transform=`rotate(${r}deg)`};
 /* ===== カバーフロー：見えている11枚だけを使い回す ===== */
 const pool=Array.from({length:11},()=>{const e=document.createElement("div");e.className="c";$("#cf").append(e);return{e,k:null}});
-const src=m=>m.poster?"/og"+m.poster:"",isIn=m=>pick.some(p=>p.id===m.id);
+/* ポスターは TMDB から直接読む（/og を通すと Worker の回数を使うため）。色を調べたりレンズに映したりするので crossorigin を付ける。読めなければ /og から */
+const src=m=>m.poster?"https://image.tmdb.org/t/p/w342"+m.poster:"",viaOg=im=>{if(im.dataset.og||!im.src.includes("/t/p/"))return false;im.dataset.og=1;im.src="/og/"+im.src.split("/").pop();return true},isIn=m=>pick.some(p=>p.id===m.id);
 const color=new Map(),paint=c=>{$("#st").style.backgroundColor=c;$("#wh").style.setProperty("--c",c.replace(/30%\)$/,"50%)"))};
 function tint(m,img){lens();if(color.has(m.id))return;try{const c=document.createElement("canvas");c.width=10;c.height=15;const x=c.getContext("2d");x.drawImage(img,0,0,10,15);const d=x.getImageData(0,0,10,15).data,b=new Float32Array(12),hs=new Float32Array(12);
   for(let i=0;i<d.length;i+=4){const[r,g,l]=[d[i]/255,d[i+1]/255,d[i+2]/255],M=Math.max(r,g,l),n=Math.min(r,g,l),s=M-n;if(s<.08)continue;let h=M===r?(g-l)/s%6:M===g?(l-r)/s+2:(r-g)/s+4;h=(h*60+360)%360;const k=h/30|0;b[k]+=s*s;hs[k]+=h*s*s}
@@ -219,7 +234,7 @@ const detent=p=>{if(!drag)return p;const n=Math.round(p),f=p-n;return n+Math.sig
 const coverW=()=>pool.find(o=>o.e.offsetWidth)?.e.offsetWidth||200;   // 隠れているカバーは幅が0なので、見えているものから測る
 function draw(){shown=detent(pos);const n=Math.round(shown),w=coverW(),g=Math.min(w*.76,innerWidth*.38),sp=clamp(Math.abs(vel)/30,0,1);
   for(let j=0;j<11;j++){const i=n-5+j,o=pool[((i%11)+11)%11],m=list[i];if(!m){o.e.style.display="none";o.k=null;continue}
-    const key=m.id+":"+isIn(m);if(o.k!==key){const same=o.k?.split(":")[0]===String(m.id);if(!same){o.e.classList.remove("wait");o.e.innerHTML=`<div>${esc(m.title)}<img src="${src(m)}" alt="" draggable="false"></div><span class="seal">選択中</span>`;const im=o.e.querySelector("img");im.onload=()=>tint(m,im);im.onerror=()=>im.remove();if(im.complete&&im.naturalWidth)tint(m,im)}o.e.classList.toggle("in",mode==="pick"&&isIn(m));o.e.dataset.i=i;o.k=key}o.e.dataset.i=i;
+    const key=m.id+":"+isIn(m);if(o.k!==key){const same=o.k?.split(":")[0]===String(m.id);if(!same){o.e.classList.remove("wait");o.e.innerHTML=`<div>${esc(m.title)}<img crossorigin="anonymous" src="${src(m)}" alt="" draggable="false"></div><span class="seal">選択中</span>`;const im=o.e.querySelector("img");im.onload=()=>tint(m,im);im.onerror=()=>viaOg(im)||im.remove();if(im.complete&&im.naturalWidth)tint(m,im)}o.e.classList.toggle("in",mode==="pick"&&isIn(m));o.e.dataset.i=i;o.k=key}o.e.dataset.i=i;
     const d=i-shown,a=Math.min(Math.abs(d),1),s=Math.sign(d);
     o.e.style.display="";o.e.style.zIndex=100-Math.round(Math.abs(d)*10)+0;
     o.e.style.transform=`translate(-50%,-50%) translate3d(${s*(a*g+Math.max(Math.abs(d)-1,0)*w*((innerWidth>700?.46:.3)+sp*.12))}px,0px,${-a*130}px) rotateY(${-s*a*(56+sp*10)}deg)`}
@@ -328,7 +343,8 @@ $("#ok").onclick=press;$("#ok").onpointerdown=e=>{const b=$("#ok").getBoundingCl
 const PV=(()=>{const h=x=>{const d=document.createElement("template");d.innerHTML=x.trim();return d.content.firstElementChild},ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},FM=id=>pick.find(m=>m.id===id)||{title:""},PO=id=>FM(id).poster?`<img src="${esc(src(FM(id)))}" alt="" draggable="false">`:"",TT=id=>FM(id).title,toast=()=>{};
 /* ===== 画像のレイアウト（本番の生成画像と同じ組み方） ===== */
 const NAMES={grid:"ギャラリー",only:"大きく3枚",three:"3枚＋全部",big:"1位を大きく",list:"リスト"},KS=Object.keys(NAMES);
-const TH={grid:[0,1,2,3,4,5,6,7,8,9].map(i=>{const r=i<3?0:i<6?1:2,c=r<2?i%3:i-6;return`<rect x="${2+c*10.5}" y="${2+r*18}" width="9" height="13.500"/>`}).join("")+'<rect x="37" y="2" width="4" height="31"/>',three:'<rect width="29" height="43"/><rect x="30" width="14" height="21"/><rect x="30" y="22" width="14" height="21"/>'+[0,1,2,3,4].map(i=>`<rect x="${1+i*9}" y="45" width="6" height="3.500"/><rect x="${1+i*9}" y="50" width="6" height="3.500"/>`).join(""),only:'<rect width="29" height="43"/><rect x="30" width="14" height="21"/><rect x="30" y="22" width="14" height="21"/><rect x="2" y="47" width="30" height="4"/>',big:'<rect x="2" y="2" width="16" height="24"/><rect x="21" y="5" width="16" height="4"/>'+[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${2+(i<4?i:i-4)*8.2}" y="${i<4?30:43}" width="7" height="10.500"/>`).join(""),list:[0,1,2,3,4,5,6].map(i=>`<rect x="3" y="${4+i*7}" width="27" height="3"/><rect x="36" y="${3+i*7}" width="4" height="5"/>`).join("")};
+/* レイアウトの見取り図。ポスターの場所だけを描く（題名などの棒は描かない） */
+const TH=(()=>{const R=(x,y,w,h=w*1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`,T=y=>R(0,y,29,43)+R(30,y,14,21)+R(30,y+22,14,21),N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");return{grid:N(10,i=>{const r=i<3?0:i<6?1:2,c=r<2?i%3:i-6;return R(2+c*10.5,2+r*18,9)}),only:T(6),three:T(0)+N(10,i=>R(1+(i%5)*9,45+(i/5|0)*5,6,3.5)),big:R(2,1,17)+N(9,i=>R(2+(i<4?i:i-4)*8.4,i<4?30:43,7)),list:N(5,i=>R(8,3+i*10.5,4,4)+R(30,1+i*10.5,5.500))}})();
 /* p:ポスター [x,y,幅]　n:順位 [x,上端,大きさ]　c:作品名 [x,1行目のベースライン,幅,大きさ]（best.html の render と同じ値）
    num:作品名と並べる順位 [x,大きさ]（ベースラインは作品名の1行目に合わせる）　up:順位も作品名も行の中央にそろえる（このとき c の2つ目は、ベースラインではなく行の中央）　at:作品名を順位の数字の右から始める */
 const under=(x,y,w,f)=>({p:[x,y,w],num:[x,f],c:[x,y+w*1.5+10+f*.95,w,f],at:1});
@@ -382,11 +398,11 @@ const mark=id=>pv.querySelectorAll(".t").forEach(t=>t.classList.toggle("on",+t.d
 /* プレビューの拡大：画面の横幅いっぱいに出す。つまむ・2回たたく・ホイールでさらに拡大し、指で動かせる */
 function zoom(img){const e=h('<div class="zo" role="dialog" aria-label="画像のプレビュー"><div class="bw"></div><button type="button" class="ic" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p>画像を2回タップか、ピンチアウトで拡大</p><div class="mm" aria-hidden="true"><div class="bw"></div><u></u></div></div>'),w=e.firstChild;document.body.append(e);const view=el=>{if(!img){const b=Board(el,s,{still:1,full:1});b.draw();return b.el}const i=new Image();i.src=img;i.alt="";i.draggable=false;i.className="bi";const[a,b]=SZ[s.r];i.style.width=`min(100cqw,${a/b*100}cqh)`;i.style.height=`min(${b/a*100}cqw,100cqh)`;el.append(i);return i},B={el:view(w)};const mm=e.querySelector(".mm"),mu=mm.lastChild,mw=s.r==="wide"?150:104;mm.style.width=mw+"px";mm.style.height=mw*B.el.offsetHeight/B.el.offsetWidth+"px";view(mm.firstChild);e.querySelector("p").style.bottom=(innerHeight+B.el.offsetHeight)/2+"px";let k=1,x=0,y=0,P=new Map(),g=null,tap=0,tx=0,ty=0;
   const put=(an)=>{const b=B.el,W=innerWidth,H=innerHeight,bw=b.offsetWidth*k,bh=b.offsetHeight*k,cx=(W*k-bw)/2,cy=(H*k-bh)/2,lim=(v,o,z,S)=>z<=S?(S-z)/2-o:clamp(v,S-z-o,-o);x=lim(x,cx,bw,W);y=lim(y,cy,bh,H);w.style.transition=an&&!RM?"transform .28s cubic-bezier(.2,.9,.3,1)":"none";w.style.transform=`translate(${x}px,${y}px) scale(${k})`;{const l=clamp((-x-cx)/bw,0,1),t=clamp((-y-cy)/bh,0,1),r=clamp((W-x-cx)/bw,0,1),b=clamp((H-y-cy)/bh,0,1);Object.assign(mu.style,{left:l*100+"%",top:t*100+"%",width:(r-l)*100+"%",height:(b-t)*100+"%"})}e.classList.toggle("in",k>1.02)},
-  at=(n,px,py,an)=>{n=clamp(n,1,5);x=px-(px-x)*n/k;y=py-(py-y)*n/k;k=n;put(an)},off=()=>{removeEventListener("keydown",key,true);e.remove()},key=q=>{if(q.key==="Escape"){q.stopPropagation();off()}else if(q.key==="+"||q.key==="-")at(k*(q.key==="+"?1.4:.7),innerWidth/2,innerHeight/2,1)};addEventListener("keydown",key,true);
+  at=(n,px,py,an)=>{n=clamp(n,1,5);x=px-(px-x)*n/k;y=py-(py-y)*n/k;k=n;put(an)},off=()=>{removeEventListener("keydown",key,true);e.remove()},shutZ=()=>{removeEventListener("keydown",key,true);e.classList.add("bye");e.onclick=q=>q.stopPropagation();setTimeout(()=>e.remove(),420)}/* 指を離したあとの「押した」が下の画面に届かないよう、見えなくしてから少し残す */,key=q=>{if(q.key==="Escape"){q.stopPropagation();off()}else if(q.key==="+"||q.key==="-")at(k*(q.key==="+"?1.4:.7),innerWidth/2,innerHeight/2,1)};addEventListener("keydown",key,true);
   const base=()=>{const a=[...P.values()];g=a.length>1?{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2,x,y}:a.length?{p:{...a[0]},x,y}:null};
   w.onpointerdown=q=>{w.setPointerCapture(q.pointerId);P.set(q.pointerId,{x:q.clientX,y:q.clientY});if(P.size===1){tx=q.clientX;ty=q.clientY;e.mv=0}else e.mv=1;base()};
   w.onpointermove=q=>{if(!P.has(q.pointerId))return;P.set(q.pointerId,{x:q.clientX,y:q.clientY});const a=[...P.values()];if(Math.hypot(q.clientX-tx,q.clientY-ty)>8)e.mv=1;if(a.length>1&&g?.d){const n=clamp(g.k*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/g.d,1,5),mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;x=mx-(g.mx-g.x)*n/g.k;y=my-(g.my-g.y)*n/g.k;k=n;put()}else if(g?.p&&k>1){x=g.x+a[0].x-g.p.x;y=g.y+a[0].y-g.p.y;put()}};
-  w.onpointerup=w.onpointercancel=q=>{if(!P.delete(q.pointerId))return;base();if(e.mv||P.size||q.type!=="pointerup")return;{const r=B.el.getBoundingClientRect();if(q.clientX<r.left||q.clientX>r.right||q.clientY<r.top||q.clientY>r.bottom)return setTimeout(off,10)}if(q.timeStamp-tap<320){tap=0;at(k>1.02?1:2.6,q.clientX,q.clientY,1)}else tap=q.timeStamp};
+  w.onpointerup=w.onpointercancel=q=>{if(!P.delete(q.pointerId))return;base();if(e.mv||P.size||q.type!=="pointerup")return;{const r=B.el.getBoundingClientRect();if(q.clientX<r.left||q.clientX>r.right||q.clientY<r.top||q.clientY>r.bottom)return shutZ()}if(q.timeStamp-tap<320){tap=0;at(k>1.02?1:2.6,q.clientX,q.clientY,1)}else tap=q.timeStamp};
   e.addEventListener("wheel",q=>{q.preventDefault();q.stopPropagation();at(k*Math.exp(-q.deltaY/300),q.clientX,q.clientY)},{passive:false});/* 全体図のピンクの枠を動かすと、見ている所も動く。枠の外を押すと、そこへ移る */
   {let o=null;const go=q=>{const r=mm.getBoundingClientRect(),W=innerWidth,H=innerHeight,bw=B.el.offsetWidth*k,bh=B.el.offsetHeight*k;x=W/2-(W*k-bw)/2-((q.clientX-r.left)/r.width+o[0])*bw;y=H/2-(H*k-bh)/2-((q.clientY-r.top)/r.height+o[1])*bh;put()};
     mm.onpointerdown=q=>{q.preventDefault();mm.setPointerCapture(q.pointerId);const u=mu.getBoundingClientRect(),r=mm.getBoundingClientRect(),i=q.clientX>u.left-8&&q.clientX<u.right+8&&q.clientY>u.top-8&&q.clientY<u.bottom+8;o=i?[(u.left+u.width/2-q.clientX)/r.width,(u.top+u.height/2-q.clientY)/r.height]:[0,0];mm.classList.add("on");if(!i)go(q)};
@@ -445,7 +461,7 @@ const POS="cl_flow_pos",keepPos=()=>{const m=list[cur];if(ready&&mode==="pick"&&
 /* 作品の詳細を板で開く。中身は本体の /?f=番号 そのもの（同じサイトなので、検索欄やフッターなど板に要らない部分だけ隠す）。
    iframe は毎回作り直す（使い回すとブラウザの「戻る」の履歴が増えるため） */
 const SH=$("#sh");
-function sheet(m){if(SH.open)return;const f=document.createElement("iframe");f.title=m.title+"の詳細";f.onload=()=>{try{const d=f.contentDocument,c=d.createElement("style");c.textContent="body>header,.envbadge,.topwrap,.guide,body>footer,.ringnav,.now>.k{display:none!important}main{padding-top:4px!important}";d.head.append(c);d.documentElement.dataset.theme="dark"}catch{}f.classList.add("ok")};f.src="/?f="+m.id;SH.append(f);SH.style.removeProperty("--y");SH.showModal();tone(260,520,.16,.12)}
+function sheet(m){if(SH.open)return;const f=document.createElement("iframe");f.title=m.title+"の詳細";f.onload=()=>{try{const d=f.contentDocument,c=d.createElement("style");c.textContent="body>header,.envbadge,.topwrap,.bestcard,.guide,body>footer,.ringnav,.now>.k{display:none!important}main{padding-top:4px!important}";d.head.append(c);d.documentElement.dataset.theme="dark"}catch{}f.classList.add("ok")};f.src="/?f="+m.id;SH.append(f);SH.style.removeProperty("--y");SH.showModal();tone(260,520,.16,.12)}
 function unsheet(){if(!SH.open||SH.classList.contains("out"))return;const end=()=>{SH.classList.remove("out");SH.close();SH.querySelector("iframe")?.remove()};if(RM)return end();SH.classList.add("out");setTimeout(end,210)}
 $("#sx").onclick=unsheet;SH.addEventListener("cancel",e=>{e.preventDefault();unsheet()});SH.addEventListener("click",e=>{if(e.target===SH)unsheet()});
 for(const t of["keydown","wheel"])SH.addEventListener(t,e=>e.stopPropagation(),{passive:true});

@@ -1,9 +1,8 @@
-name: 今年公開の作品一覧を作る（best ブランチのモック用）
+# 「今年のトップ10」で選べる作品の一覧（data/year-2026.json）を作り直す。Actions の画面から、ブランチを選んで手動で実行する
+name: 今年公開の作品一覧を作る
 
 on:
-  push:
-    branches: [best]
-    paths: [scripts/fetch-year.mjs, scripts/year-ids.json, .github/workflows/year.yml]
+  workflow_dispatch:
 
 permissions:
   contents: write
