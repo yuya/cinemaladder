@@ -91,11 +91,12 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #dim path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.25;filter:drop-shadow(0 1px 2px #000b)}
 .idle #dim path{animation:run 1.6s linear infinite}.idle #dim .n2{animation-delay:.18s}.idle #dim .n3{animation-delay:.36s}
 @keyframes run{0%,60%,100%{opacity:.2}25%{opacity:1}}
-/* 押せるボタン：上がふくらんだ円柱。側面（下の厚み）があり、押すと厚みの分だけ沈む */
-#wh>#ok{--a:#fff;--b:#f1efeb;--d:#cfcac2;--e:#857e74;--h:6px;inset:32%;width:auto;height:auto;border-radius:50%;background:radial-gradient(circle at 38% 20%,var(--a),var(--b) 46%,var(--d));color:var(--ink);font:700 18px/1.1 var(--jp);transform:translateY(-4px);box-shadow:inset 0 2px 1.5px #ffffffe6,inset 0 -5px 7px -2px #0000003d,0 calc(var(--h)/2) 0 var(--e),0 var(--h) 0 var(--e),0 calc(var(--h) + 1px) 0 #0008,0 calc(var(--h)*2) 13px #000c;transition:transform .16s cubic-bezier(.3,1.7,.5,1),box-shadow .16s;z-index:2}
-#wh>#ok::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(60% 34% at 50% 17%,#ffffffb3,#fff0),var(--tx,none) center/100%}
-#wh>#ok:active,#wh>#ok.dn{--h:1px;transform:translateY(1px);transition-duration:.05s}
-#wh>#ok.off{--a:#8b8b98;--b:#646471;--d:#484853;--e:#26262d;color:#fff}#wh>#ok.off::before{opacity:.35}#wh>#ok:disabled{--a:#3b3b45;--b:#33333c;--d:#2a2a32;--e:#1b1b21;--h:1px;color:#8b8b98;cursor:default;transform:translateY(1px)}#wh>#ok:disabled::before{opacity:.12}
+/* 映写レンズのボタン（絵は dial.js の Lens）。押すと、指の下から光が広がり、ゼリーのように少しふくらむ */
+#wh>#ok{--px:0;--py:0;inset:32%;width:auto;height:auto;padding:0;border-radius:50%;background:none;color:#fff;font:700 18px/1.1 var(--jp);box-shadow:0 6px 16px #0008,0 1px 3px #0007;transition:transform .5s cubic-bezier(.3,2.1,.5,1);z-index:2;overflow:hidden}
+#lens{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;transition:filter .25s}#ok span{position:relative;pointer-events:none;text-shadow:0 1px 3px #000b,0 0 10px #0009;transition:opacity .25s}
+#wh>#ok::after{content:"";position:absolute;left:calc(50% + var(--px)*50%);top:calc(50% + var(--py)*50%);width:220%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffffb8,#ffffff52 40%,#fff0);translate:-50% -50%;scale:.25;opacity:0;transition:opacity .45s,scale .45s;pointer-events:none}
+#wh>#ok.dn{transform:translate(calc(var(--px)*4px),calc(var(--py)*4px)) scale(1.07);transition:transform .16s ease-out}#wh>#ok.dn::after{opacity:1;scale:1;transition-duration:.12s,.35s}
+#wh>#ok:disabled{cursor:default}#wh>#ok:disabled #lens{filter:grayscale(.85) brightness(.5)}#wh>#ok:disabled span{opacity:.55}
 /* 進む・戻るは、矢印の形そのものをボタンにする */
 .sd{position:absolute;bottom:calc(16px + var(--sab));width:92px;height:56px;padding:0 18px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%233f3f49%22 stroke=%22%238b8b97%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%;color:#fff;font-weight:700;font-size:14px;line-height:1.2;filter:drop-shadow(0 4px 8px #0008);transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
 .sd:active{transform:scale(.94)}.sd:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%232a2a32%22 stroke=%22%234a4a56%22 stroke-width=%221.5%22/%3E%3C/svg%3E");color:#ffffffb3;cursor:default}
@@ -180,7 +181,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <p id="how">ドラッグして<br>並べ替え</p>
   <div id="undo" role="status" hidden>リセットしました<button>元に戻す</button></div>
   <button class="sd" id="back" hidden>選びなおす</button>
-  <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選択"><i id="halo"></i><canvas id="crank"></canvas><div class="gl"></div><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><button id="ok"></button></div>
+  <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選択"><i id="halo"></i><canvas id="crank"></canvas><div class="gl"></div><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><button id="ok"><canvas id="lens"></canvas><span></span></button></div>
   <button class="sd" id="next"></button>
 </div>
 <div id="ad" hidden><div role="dialog" aria-labelledby="an"><div class="ah"><b id="an"></b><button type="button" class="ic" id="as" aria-label="作品名で探す"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="ic" id="ax" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="ab"></div></div></div>
@@ -205,12 +206,12 @@ $("#snd").onclick=e=>{sound=!sound;e.currentTarget.setAttribute("aria-pressed",s
 addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
 /* ===== ホイールの絵：目盛りと、指を置くくぼみ。回っているのが見える ===== */
 const D0=42,arc=(a,n)=>{const f=a>0?1:-1;return`<g transform="rotate(${a}) translate(76 0)"><path class="n${n}" d="M-5 ${-3*f}L0 ${2*f}L5 ${-3*f}"/></g>`};
-$("#rl").innerHTML=`<g id="sway"><g id="dim" transform="rotate(${D0})">${[1,2,3].map(n=>arc(19+n*9,n)+arc(-19-n*9,n)).join("")}</g></g>`;const DL=Dial($("#crank"),$("#ok"),D0),spin=r=>{DL.turn(r);$("#rl").style.transform=`rotate(${r}deg)`};
+$("#rl").innerHTML=`<g id="sway"><g id="dim" transform="rotate(${D0})">${[1,2,3].map(n=>arc(19+n*9,n)+arc(-19-n*9,n)).join("")}</g></g>`;const DL=Dial($("#crank"),D0),spin=r=>{DL.turn(r);$("#rl").style.transform=`rotate(${r}deg)`};
 /* ===== カバーフロー：見えている11枚だけを使い回す ===== */
 const pool=Array.from({length:11},()=>{const e=document.createElement("div");e.className="c";$("#cf").append(e);return{e,k:null}});
 const src=m=>m.poster?"/og"+m.poster:"",isIn=m=>pick.some(p=>p.id===m.id);
 const color=new Map(),paint=c=>{$("#st").style.backgroundColor=c;$("#wh").style.setProperty("--c",c.replace(/30%\)$/,"50%)"))};
-function tint(m,img){if(color.has(m.id))return;try{const c=document.createElement("canvas");c.width=10;c.height=15;const x=c.getContext("2d");x.drawImage(img,0,0,10,15);const d=x.getImageData(0,0,10,15).data,b=new Float32Array(12),hs=new Float32Array(12);
+function tint(m,img){lens();if(color.has(m.id))return;try{const c=document.createElement("canvas");c.width=10;c.height=15;const x=c.getContext("2d");x.drawImage(img,0,0,10,15);const d=x.getImageData(0,0,10,15).data,b=new Float32Array(12),hs=new Float32Array(12);
   for(let i=0;i<d.length;i+=4){const[r,g,l]=[d[i]/255,d[i+1]/255,d[i+2]/255],M=Math.max(r,g,l),n=Math.min(r,g,l),s=M-n;if(s<.08)continue;let h=M===r?(g-l)/s%6:M===g?(l-r)/s+2:(r-g)/s+4;h=(h*60+360)%360;const k=h/30|0;b[k]+=s*s;hs[k]+=h*s*s}
   const k=b.indexOf(Math.max(...b));color.set(m.id,b[k]>.05?`hsl(${hs[k]/b[k]} 58% 30%)`:"#34343f")}catch{color.set(m.id,"#34343f")}if(list[Math.round(pos)]?.id===m.id)paint(color.get(m.id))}
 let shown=0;
@@ -222,7 +223,9 @@ function draw(){shown=detent(pos);const n=Math.round(shown),w=coverW(),g=Math.mi
     const d=i-shown,a=Math.min(Math.abs(d),1),s=Math.sign(d);
     o.e.style.display="";o.e.style.zIndex=100-Math.round(Math.abs(d)*10)+0;
     o.e.style.transform=`translate(-50%,-50%) translate3d(${s*(a*g+Math.max(Math.abs(d)-1,0)*w*((innerWidth>700?.46:.3)+sp*.12))}px,0px,${-a*130}px) rotateY(${-s*a*(56+sp*10)}deg)`}
-  if(n!==cur){const dir=n>cur?1:-1;cur=n;if(ready){rest();click(clamp(Math.abs(vel)/20,0,1));buzz(4)}if(!coast&&ready&&mode!=="rank")settle();label(dir)}}
+  if(n!==cur){const dir=n>cur?1:-1;cur=n;if(ready){rest();click(clamp(Math.abs(vel)/20,0,1));buzz(4)}if(!coast&&ready&&mode!=="rank")settle();label(dir)}lens()}
+/* 真ん中のレンズに、いまの作品のポスターを映す */
+const LN=Lens($("#lens"));let lq=0;const lens=()=>{if(lq||mode==="rank")return;lq=requestAnimationFrame(()=>{lq=0;try{if(LN.draw(shown,k=>{const o=pool[((k%11)+11)%11],i=o?.k&&+o.e.dataset.i===k&&o.e.querySelector("img");return i&&i.complete&&i.naturalWidth?i:null}))lens()}catch{}})};
 let ready=false;
 /* 題名の長さから文字の大きさを決める（18px〜14px）。半角は全角の約 0.58 文字分。
    14px でも入らないときは真ん中を … にして、末尾（「第2幕」「PART2」など、見分けに要るところ）を残す */
@@ -236,7 +239,7 @@ function label(dir){const m=list[cur];if(!m)return;fit(m.title);
 /* 枠と「選択／解除」は、送っている途中で通り過ぎる作品には反応させない。
    行き先が決まっていればその作品、指で回している間は手が止まった作品だけを見る（-1 は「まだ決まっていない」） */
 let dw=0;const eye=()=>mode==="rank"?cur:coast?coast.l:dw?-1:cur,mark=()=>{clearTimeout(dw);dw=0;if(mode!=="rank"&&ready){okLabel();film()}},settle=()=>{clearTimeout(dw);dw=setTimeout(mark,220)};
-function okLabel(){const m=list[eye()],b=$("#ok");if(adding){const i=m&&isIn(m);b.textContent=i?"選択中":"決定";b.classList.toggle("off",!!i);b.disabled=!!i;return}b.textContent=m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.disabled=mode==="pick"&&pick.length>=MAX&&!(m&&isIn(m))}   // 10本そろったら、選んだ作品の「解除」だけ押せる
+function okLabel(){const m=list[eye()],b=$("#ok"),tx=b.lastChild;if(adding){const i=m&&isIn(m);tx.textContent=i?"選択中":"決定";b.classList.toggle("off",!!i);b.disabled=!!i;return}tx.textContent=m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.disabled=mode==="pick"&&pick.length>=MAX&&!(m&&isIn(m))}   // 10本そろったら、選んだ作品の「解除」だけ押せる
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
 const max=()=>list.length-1;
@@ -320,7 +323,7 @@ async function fetchFrame(m,el,slot,done){if(!el||!slot||RM)return done();
   const e=add("fly",m.poster?`<img src="${esc(src(m))}" alt="">`:"");e.style.width=R.width+"px";e.style.height=R.height+"px";const E="cubic-bezier(.6,0,.2,1)";
   await Promise.all([go(f,[box(R,16,6),box(S,3,1)],360,E),go(e,[{transform:`translate(${R.left}px,${R.top}px)`},{transform:`translate(${S.left}px,${S.top}px) scale(${S.width/R.width},${S.height/R.height})`}],360,E)]);
   done();f.remove();e.remove()}
-$("#ok").onclick=press;
+$("#ok").onclick=press;$("#ok").onpointerdown=e=>{const b=$("#ok").getBoundingClientRect(),f=(v,a,s)=>clamp((v-a)/s*2-1,-1,1);$("#ok").style.setProperty("--px",f(e.clientX,b.left,b.width));$("#ok").style.setProperty("--py",f(e.clientY,b.top,b.height));if(!$("#ok").disabled)$("#ok").classList.add("dn")};for(const t of["pointerup","pointercancel","pointerleave"])$("#ok").addEventListener(t,()=>setTimeout(()=>$("#ok").classList.remove("dn"),90));
 /* ===== ステップ2のプレビュー：画像と同じ組み方を画面の部品で描き、入れ替えるとその場で動く ===== */
 const PV=(()=>{const h=x=>{const d=document.createElement("template");d.innerHTML=x.trim();return d.content.firstElementChild},ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},FM=id=>pick.find(m=>m.id===id)||{title:""},PO=id=>FM(id).poster?`<img src="${esc(src(FM(id)))}" alt="" draggable="false">`:"",TT=id=>FM(id).title,toast=()=>{};
 /* ===== 画像のレイアウト（本番の生成画像と同じ組み方） ===== */
