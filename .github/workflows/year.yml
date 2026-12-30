@@ -3,7 +3,7 @@ name: 今年公開の作品一覧を作る（best ブランチのモック用）
 on:
   push:
     branches: [best]
-    paths: [scripts/probe.mjs]
+    paths: [scripts/probe.txt]
 
 permissions:
   contents: write
