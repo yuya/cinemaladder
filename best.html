@@ -285,8 +285,8 @@ try { style = localStorage.getItem("cl_best_style2") || style; } catch (e) {}
 const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;
 const LAYS = [
   ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(8 + i * 16, 7, 12, 18) + R(8 + i * 16, 33, 12, 18)).join("")],
-  ["podium", "表彰台", "トップ3", R(34, 7, 24, 36) + R(11, 17, 18, 27) + R(63, 17, 18, 27)],
-  ["three", "大きく3枚", "トップ3", R(4, 7, 27, 41) + R(32.500, 7, 27, 41) + R(61, 7, 27, 41)],
+  ["podium", "表彰台", "トップ10", R(34, 7, 24, 36) + R(11, 17, 18, 27) + R(63, 17, 18, 27)],
+  ["three", "大きく3枚", "トップ10", R(4, 7, 27, 41) + R(32.500, 7, 27, 41) + R(61, 7, 27, 41)],
   ["big", "1位を大きく", "トップ10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
   ["film", "フィルム", "トップ10", [0, 1, 2, 3, 4].map((i) => R(5 + i * 17, 6, 13, 20) + R(5 + i * 17, 32, 13, 20)).join("")],
   ["text", "リスト", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 8 + i * 9.500, 26, 3.500) + R(36, 6 + i * 9.500, 5, 7.500) + R(50, 8 + i * 9.500, 26, 3.500) + R(79, 6 + i * 9.500, 5, 7.500)).join("")],
@@ -296,7 +296,7 @@ $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s=
 const link = (x = "") => `${location.origin}/best?y=${y}&f=${list.map((m) => m.id).join("-")}${x}`;
 const pics = new Map();
 const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
-/* 生成画像の和文だけ Compl JP（scripts/build-font.py）。画面の文字は LINE Seed */
+/* 生成画像の和文は Compl JP（scripts/build-font.py）。画像のタイトルと画面の文字は LINE Seed */
 const EN = '"Compl JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
 /* 語（カタカナ・漢字＋送りがな・英数字のまとまり）の切れ目で折り返す。語が入りきらなければ字を小さくし、それでも余れば … で止める */
 const words = (t) => t.match(/[ァ-ヶー]+|[一-龯々]+[ぁ-ん]*|[\w'’&.\-]+|[ぁ-ん]+|\s+|./gu) || [];
@@ -316,20 +316,11 @@ function fit(c, text, w, size, min, max, fam = "700 0px " + EN) {
     }
   }
 }
-/* 1位のポスターから、いちばん目立つ色を拾って暗めにする（flow.html の tint と同じ考え方） */
-function tint(img) {
-  if (!img) return "#2b2b35";
-  try {
-    const v = document.createElement("canvas"); v.width = 10; v.height = 15; const x = v.getContext("2d"); x.drawImage(img, 0, 0, 10, 15); const d = x.getImageData(0, 0, 10, 15).data, b = new Float32Array(12), hs = new Float32Array(12);
-    for (let i = 0; i < d.length; i += 4) { const [r, g, l] = [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255], M = Math.max(r, g, l), s = M - Math.min(r, g, l); if (s < 0.08) continue; let h = M === r ? ((g - l) / s) % 6 : M === g ? (l - r) / s + 2 : (r - g) / s + 4; h = (h * 60 + 360) % 360; const k = (h / 30) | 0; b[k] += s * s; hs[k] += h * s * s; }
-    const k = b.indexOf(Math.max(...b)); return b[k] > 0.05 ? `hsl(${hs[k] / b[k]} 58% 27%)` : "#2b2b35";
-  } catch (e) { return "#2b2b35"; }
-}
 async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "Compl JP"`, txt), document.fonts.load(`800 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "Compl JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
+  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, heading(y).replace("トップ", "TOP")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "Compl JP"`, txt), document.fonts.load(`800 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "Compl JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
@@ -339,18 +330,21 @@ async function render() {
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
   const poster = (i, x, yy, w, sh = 0) => { const h = w * 1.5; c.save(); if (sh) { c.shadowColor = "#000a"; c.shadowBlur = sh; c.shadowOffsetY = sh / 3; } c.fillStyle = "#2a2a32"; c.beginPath(); c.roundRect(x, yy, w, h, Math.max(4, w * 0.03)); c.fill(); c.shadowColor = "#0000"; c.clip(); if (im[i]) cover(im[i], x, yy, w, h); c.restore(); };
   const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
-  /* 背景：1位のポスターの色に染めて網点をかける（ホイールの画面と同じ） */
-  c.fillStyle = tint(im[0]); c.fillRect(0, 0, W, H); c.fillStyle = "#0000001f"; for (let yy = 4; yy < H; yy += 9) for (let x = 4; x < W; x += 9) { c.beginPath(); c.arc(x, yy, 2, 0, 7); c.fill(); }
-  const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0.3, "#0000"); gr.addColorStop(1, "#000a"); c.fillStyle = gr; c.fillRect(0, 0, W, H);
-  const M = wide ? 48 : 60, top3 = style === "podium" || style === "three", head = heading(y).replace("トップ10", top3 ? "トップ3" : "トップ10");
-  const title = () => text(head, M, wide ? 66 : 96, S(0, wide ? 36 : 54, 800), "#fff");
+  /* 背景：黒に近いグレーから、右下の真っ黒へ斜めに */
+  { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2f3030"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  const M = wide ? 48 : 60, head = heading(y).replace("トップ", "TOP"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
+  const title = () => text(head, M, wide ? 66 : 96, TF(wide ? 34 : 50), "#fff");
   /* 署名（ロゴと TMDB の表記）。x は右端 */
   const sign = (x, yy, s = wide ? 24 : 32) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width, b = c.measureText("ladder").width; text("Cinema", x - a - b, yy, c.font, "#fff"); text("ladder", x - b, yy, c.font, "#E8607A"); };
-  const credit = () => { if (style !== "three" && style !== "grid") text("Images: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 14 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
+  const credit = () => { if (style !== "three" && style !== "grid" && style !== "big") text("Source: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 14 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
+  /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
+  const mini = (x0, y0, w0, th, gp, fs, ln, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
+    const no = `600 ${fs}px "Oswald",${EN}`; c.font = no; const nx = x + tw + fs * 0.6, nw = c.measureText(String(i + 1)).width + fs * 0.4, f = fit(c, m.title, iw - (nx - x) - nw - fs * 0.4, fs, fs, ln, `400 0px ${EN}`), y1 = q + th / 2 - (f.lines.length * fs * 1.28) / 2 + fs * 0.95; text(String(i + 1), nx, y1, no, "#fff"); f.lines.forEach((l, z) => text(l, nx + nw, y1 + z * fs * 1.28, S(0, fs, 400), "#ffffffe6")); }); };
+  /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
+  const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
+  const logoL = (s) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width; text("Cinema", 0, 0, c.font, "#fff"); text("ladder", a, 0, c.font, "#E8607A"); };
   if (style === "grid") {
     /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「1 題名」を添える。文字の大きさは全作品で同じにし、ポスターの幅からはみ出さない。2行に入らない分は「…」 */
-    c.fillStyle = "#141418"; c.fillRect(0, 0, W, H); c.fillStyle = "#ffffff14"; for (let yy = 4; yy < H; yy += 9) for (let x = 4; x < W; x += 9) { c.beginPath(); c.arc(x, yy, 2, 0, 7); c.fill(); }
-    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0000"); bg.addColorStop(1, "#000000b3"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     /* 段の分け方。縦長の10本は 3・4・3 */
     const rows = wide ? (n <= 5 ? [n] : [Math.ceil(n / 2), n >> 1]) : { 1: [1], 2: [2], 3: [3], 4: [2, 2], 5: [2, 3], 6: [3, 3], 7: [3, 4], 8: [4, 4], 9: [3, 3, 3], 10: [3, 4, 3] }[n];
     const A = wide ? (rows[1] ? { w: 161, gx: 64, t: 14 } : { w: 200, gx: 26, t: 17 }) : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24, ft = S(0, A.t, 400);
@@ -374,27 +368,23 @@ async function render() {
     const sz = wide ? 15 : 19; c.save(); c.translate(W - (wide ? 28 : 31), H - (wide ? 20 : 28)); c.rotate(Math.PI / 2); sign(0, 0, sz); c.font = `800 ${sz}px ${LOGO}`; text("Source: TMDB", -c.measureText("Cinemaladder").width - 12, 0, S(0, wide ? 11 : 14, 400), "#ffffff8c", "right"); c.restore();
   } else if (style === "podium") {
     title(); sign(W - M, wide ? 64 : 92);
-    const P = wide ? [[600, 98, 272], [262, 180, 208], [938, 180, 208]] : [[540, 150, 410], [285, 872, 232], [795, 872, 232]];
-    [1, 2, 0].forEach((i) => { if (!list[i]) return; const [cx, yy, w] = P[i], x = cx - w / 2; poster(i, x, yy, w, 40); num(i, x - w * 0.09, yy + w * 0.46, w * (i ? 0.56 : 0.62)); block(list[i], cx, yy + w * 1.5 + 16, wide ? (i ? 300 : 340) : i ? 440 : 900, wide ? (i ? 22 : 28) : i ? 28 : 44, wide ? 16 : 20, !wide && !i ? 1 : 2, "center"); });
+    const P = wide ? [[600, 262], [340, 212], [860, 212]] : [[540, 500], [153, 250], [927, 250]], b0 = wide ? 484 : 930;
+    [1, 2, 0].forEach((i) => { if (!list[i]) return; const [cx, w] = P[i], x = cx - w / 2, yy = b0 - w * 1.5; poster(i, x, yy, w, 40); num(i, x + w * 0.05, b0 - w * 0.06, w * 0.46); });
+    wide ? mini(M, 512, W - M * 2, 42, 14, 13, 2, 8) : mini(30, 992, W - 60, 96, 10, 17, 4, 34);
   } else if (style === "three") {
     /* 大きく3枚：ポスターは2:3のまま置き、顔や題字が切れないようにする。横長は同じ大きさで3枚、縦長は1位を大きく、右に2位・3位を重ねる */
-    c.fillStyle = "#17171c"; c.fillRect(0, 0, W, H);
-    const B = wide ? [[0, 0, 400], [400, 0, 400], [800, 0, 400]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
-    list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; c.save(); c.beginPath(); c.rect(x, yy, w, h); c.clip(); c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); const g = c.createLinearGradient(0, yy + h * 0.68, 0, yy + h); g.addColorStop(0, "#0000"); g.addColorStop(1, "#000d"); c.fillStyle = g; c.fillRect(x, yy, w, h); c.restore();
-      const ns = wide ? (i ? 104 : 140) : i ? 130 : 250, bt = yy + h - (wide ? 20 : 26), p = wide ? 20 : 26; num(i, x + p, bt, ns);
-      if (wide) { c.font = S(0, ns, 800); const nw = c.measureText(String(i + 1)).width; block(m, x + p + nw + 14, bt - (i ? 38 : 46), w - p * 2 - nw - 14, i ? 25 : 30, 17, 3, "left", true); } });
-    if (wide) { text(head, 20, H - 8, S(0, 17, 800), "#fff"); sign(W - 20, H - 9, 17); text("Images: TMDB", W - 146, H - 9, S(0, 11, 400), "#ffffff8c", "right"); }
-    else { list.slice(0, 3).forEach((m, i) => { const q = 1132 + i * 56; text(String(i + 1), M + 26, q + 15, S(0, 42, 800), "#fff", "right"); block(m, M + 48, q, W - M * 2 - 48, i ? 32 : 38, 22, 1, "left", true); }); text(head, M, H - 28, S(0, 26, 800), "#ffffffcc"); sign(W - M, H - 28, 28); text("Images: TMDB", W - M - 208, H - 28, S(0, 16, 400), "#ffffff8c", "right"); }
+    const B = wide ? [[48, 22, 312], [427, 22, 312], [806, 22, 312]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
+    list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; if (wide) poster(i, x, yy, w, 24); else { c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); } num(i, x + w * 0.05, yy + h - w * 0.06, wide ? 130 : i ? 130 : 250); });
+    if (wide) { mini(48, 512, 1070, 42, 12, 13, 2, 8); vert(1146, 24, () => text(head, 0, 0, TF(24), "#fff")); vert(1148, H - 26, () => sign(0, 0, 22)); vert(1148, H - 26 - 160, () => text("Source: TMDB", 0, 0, S(0, 12, 400), "#ffffffa6", "right")); }
+    else { mini(24, 1100, W - 48, 84, 12, 17, 3, 18); text(head, 24, H - 20, TF(22), "#fff"); sign(W - 24, H - 20, 24); text("Source: TMDB", W - 24 - 178, H - 20, S(0, 15, 400), "#ffffffa6", "right"); }
   } else if (style === "big") {
-    title(); sign(W - M, wide ? 64 : 92);
-    const bw = wide ? 300 : 326, by = wide ? 98 : 136, gx = wide ? M + bw + 46 : M, w = wide ? 134 : 179, gp = wide ? 14 : 16, y0 = wide ? by : 652, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 10 : 12);
+    /* 1位を大きく：右は 2〜5位、6〜10位の2段。上の段の空いた右端に、縦向きで見出し・ロゴ・出典を置く */
+    const bw = wide ? 320 : 360, by = wide ? 44 : 50, gx = wide ? M + bw + 42 : M, gp = wide ? 14 : 16, w = (W - M - gx - gp * 4) / 5, y0 = wide ? by : 646, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 40 : 14);
     poster(0, M, by, bw, 36);
-    if (wide) { num(0, M - 14, by + bw * 1.5 + 34, 150); block(list[0], M + 74, by + bw * 1.5 + 10, bw - 74, 24, 15, 2); }
-    else { num(0, M + bw + 40, by + 230, 260); block(list[0], M + bw + 44, by + 280, W - M * 2 - bw - 44, 56, 30, 4); }
-    list.slice(1).forEach((m, k) => { const x = gx + (k % 5) * (w + gp), yy = y0 + Math.floor(k / 5) * rh; poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); block(m, x, yy + w * 1.5 + 6, w, ts, wide ? 12 : 14, 2); });
-    /* 2段目の空いた右側に、文字の一覧を置く */
-    const used = Math.max(0, n - 6), lx = gx + used * (w + gp) + (used ? 6 : 0), lw = W - M - lx, ly = y0 + rh, lh = Math.min((w * 1.5 + 30) / n, wide ? 34 : 44), fs = Math.min(lh * 0.66, lw / 9.5);
-    list.forEach((m, i) => { const q = ly + (i + 0.72) * lh; text(String(i + 1), lx + fs * 1.05, q, S(0, fs * 1.05, 800), "#fff", "right"); let t = m.title; const fw = lw - fs * 1.6; c.font = S(0, fs, 400); if (c.measureText(t).width > fw) { while (t && c.measureText(t + "…").width > fw) t = t.slice(0, -1); t = t.trim() + "…"; } text(t, lx + fs * 1.6, q, S(0, fs, 400), "#ffffffe6"); });
+    if (wide) { num(0, M - 14, by + bw * 1.5 + 40, 150); block(list[0], M + 74, by + bw * 1.5 + 12, bw - 74, 24, 15, 2); }
+    else { num(0, M + bw + 40, by + 250, 270); block(list[0], M + bw + 44, by + 300, W - M * 2 - bw - 44, 56, 30, 4); }
+    list.slice(1).forEach((m, k) => { const q = k < 4 ? k : k - 4, x = gx + q * (w + gp), yy = y0 + (k < 4 ? 0 : rh); poster(k + 1, x, yy, w, 14); num(k + 1, x - 6, yy + w * 1.5 - 6, w * 0.44); block(m, x, yy + w * 1.5 + 6, w, ts, wide ? 12 : 14, 2); });
+    const vx = gx + 4 * (w + gp), z = w / 138, fs = (c.font = TF(20), 20 * w * 1.5 / c.measureText(head).width); /* タイトルの長さをポスターの高さに合わせる */ vert(vx + w - fs * 0.95, y0, () => text(head, 0, 0, TF(fs), "#fff")); vert(vx + w - fs * 0.95 - 40 * z, y0, () => logoL(25 * z)); vert(vx + w - fs * 0.95 - 68 * z, y0, () => text("Source: TMDB", 0, 0, S(0, 13 * z, 400), "#ffffffa6"));
   } else if (style === "film") {
     title(); sign(W - M, wide ? 64 : 92);
     c.save(); c.translate(0, wide ? 32 : 10);
@@ -413,7 +403,7 @@ async function render() {
   credit();
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
   blob = out; const old = $("#pic").src; $("#pic").src = URL.createObjectURL(blob); if (old) URL.revokeObjectURL(old);
-  $("#pic").alt = heading(y).replace("トップ10", /podium|three/.test(style) ? "トップ3" : "トップ10") + "。" + list.slice(0, /podium|three/.test(style) ? 3 : MAX).map((m, i) => `${i + 1}位 ${m.title}`).join("、"); $("#save").disabled = false;
+  $("#pic").alt = heading(y) + "。" + list.map((m, i) => `${i + 1}位 ${m.title}`).join("、"); $("#save").disabled = false;
 }
 const press = () => { $$("[data-s]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === style)); $$("[data-r]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === ratio)); $("#save").disabled = true; render(); };
 $$("[data-s]").forEach((b) => b.addEventListener("click", () => { style = b.dataset.s; try { localStorage.setItem("cl_best_style2", style); } catch (e) {} press(); }));
