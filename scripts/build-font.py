@@ -1,8 +1,8 @@
-"""TOP10 の画面と画像に使う和文フォントを作る（fonts/compl-*.woff2 と fonts/compl.css）。
+"""TOP10 の生成画像に使う和文フォントを作る（fonts/compl-*.woff2 と fonts/compl.css）。
 
 元は Compl Sans JP Condensed（https://github.com/kawaokaakiraka/compl-sans-jp-condensed、SIL OFL 1.1）。
 ・フォントに入っている詰め情報（palt）を字幅そのものに焼き込む。Canvas は CSS の font-feature-settings を受け付けないため、
-  画面でも画像でも同じように「・」「：」「（」などの前後が詰まるようにする
+  こうして「・」「：」「（」などの前後が詰まるようにする
 ・よく使う文字（かな・英数・記号・2026年の作品名）と、ほかの漢字に分け、必要な分だけ読み込ませる
 使い方: python3 scripts/build-font.py <ComplSansJP-Condensed-*.ttf のあるフォルダ>
 """

@@ -5,13 +5,9 @@
 <meta name="robots" content="noindex">
 <title>2026年の映画トップ10を選ぶ - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/fonts/compl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
 <!-- 動くモック。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
-/* 和文：禁則を厳しく、和欧の間は空けない（約物の詰めはフォント側に焼き込み済み。scripts/build-font.py） */
-body{line-break:strict;text-autospace:no-autospace}
-
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
 .steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
 .steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:6px;height:6px;border:solid #6d6d7a;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-right:3px}
@@ -20,7 +16,7 @@ body{line-break:strict;text-autospace:no-autospace}
 .steps [aria-current]{color:#fff;font-weight:700}.steps [aria-current] i{background:#e8607a;color:#17171c}
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
 
-:root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"Compl JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","Compl JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","LINE Seed JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -328,7 +324,7 @@ function weeks(){if(mode!=="pick"||!all.length)return;if(WN!==all.length)group()
   if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();x.roundRect(now*cw-1,0,cw+2,base+2,3);x.fill()}
   const top=[];W.forEach((a,k)=>{const cx=(k+.5)*cw;for(let j=0;j*per<a.length;j++){const g=a.slice(j*per,j*per+per),cy=base-ph*(j+.5);dot(cx,cy,ph*.31,k===now?"#fff":"#ffffff80");if(g.some(i=>isIn(all[i])))top.push([cx,cy,ph*.55,"#ffd23f"]);if(g.includes(cur))top.push([cx,cy,ph*.75,"#ffffff55"],[cx,cy,ph*.46,g.some(i=>isIn(all[i]))?"#ffd23f":"#fff"])}});
   top.forEach(d=>dot(...d));
-  x.font='700 11px "Oswald","Compl JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
+  x.font='700 11px "Oswald","LINE Seed JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
   for(let i=1;i<=12;i++){const mid=(Date.UTC(2026,i-1,15)-Y0)/DAY;x.fillStyle=i===mo?"#fff":"#ffffffa6";x.fillText(i,((mid+OFF)/7)*cw,h-4)}
   yr.setAttribute("aria-valuemax",NW);yr.setAttribute("aria-valuenow",now+1);if(now>=0)yr.setAttribute("aria-valuetext",wkText(now))}
 const wkText=w=>{const d=wkDay(w);return`${d.getUTCMonth()+1}月${d.getUTCDate()}日からの週・${W[w].length}本`};
