@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <title>映画トップ10を作る - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&family=Shippori+Mincho:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
 <!-- 動くモック。採用するときは src/・css/・js/ に分けて作り直す -->
 <style>
@@ -278,8 +278,8 @@ $("#q").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#sug").h
 document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".find")) $("#sug").hidden = true; });
 
 /* ===== 画像 ===== */
-let style = "big", ratio = "wide", blob = null, run = 0;
-try { style = localStorage.getItem("cl_best_style") || style; } catch (e) {}
+let style = "grid", ratio = "wide", blob = null, run = 0;
+try { style = localStorage.getItem("cl_best_style2") || style; } catch (e) {}
 const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;
 const LAYS = [
   ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(20 + i * 14, 8, 11, 16) + R(20 + i * 14, 33, 11, 16) + R(23 + i * 14, 26, 5, 1.5) + R(23 + i * 14, 51, 5, 1.5)).join("") + R(6, 9, 9, 3) + R(6, 14, 7, 3)],
@@ -290,12 +290,11 @@ const LAYS = [
   ["flow", "カバーフロー", "トップ10", R(32, 6, 28, 42) + [0, 1, 2, 3].map((i) => R(24 - i * 7, 10, 5, 34) + R(63 + i * 7, 10, 5, 34)).join("")],
   ["text", "文字だけ", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 7 + i * 10, 36, 4) + R(49, 7 + i * 10, 36, 4)).join("")],
 ];
-if (!LAYS.some((l) => l[0] === style)) style = "big";
+if (!LAYS.some((l) => l[0] === style)) style = "grid";
 $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s="${k}"><svg viewBox="0 0 92 58" aria-hidden="true">${g}</svg>${n}<small>${t}</small></button>`).join("");
 const link = (x = "") => `${location.origin}/best?y=${y}&f=${list.map((m) => m.id).join("-")}${x}`;
 const pics = new Map();
 const pic = (m) => { if (!pics.has(m.id)) pics.set(m.id, !m.poster ? Promise.resolve(null) : new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/og" + m.poster; })); return pics.get(m.id); };
-const MIN = '600 0px "Shippori Mincho","Hiragino Mincho ProN",serif'; // ギャラリーの題名
 const EN = '"LINE Seed JP","Hiragino Sans",sans-serif', LOGO = '"Urbanist",sans-serif';
 /* 語（カタカナ・漢字＋送りがな・英数字のまとまり）の切れ目で折り返す。語が入りきらなければ字を小さくし、それでも余れば … で止める */
 const words = (t) => t.match(/[ァ-ヶー]+|[一-龯々]+[ぁ-ん]*|[\w'’&.\-]+|[ぁ-ん]+|\s+|./gu) || [];
@@ -328,7 +327,7 @@ async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`600 30px "Shippori Mincho"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
+  await Promise.all([document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`700 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px "LINE Seed JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), ...(style === "grid" ? [document.fonts.load(`400 30px "LINE Seed JP"`, txt), document.fonts.load(`600 30px Oswald`, "0123456789")] : [])]).catch(() => {});
   const im = style === "text" ? [await pic(list[0])] : await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
@@ -347,16 +346,16 @@ async function render() {
   const sign = (x, yy, s = wide ? 24 : 32) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width, b = c.measureText("ladder").width; text("Cinema", x - a - b, yy, c.font, "#fff"); text("ladder", x - b, yy, c.font, "#E8607A"); };
   const credit = () => { if (style !== "text" && style !== "grid") text("Images: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 16 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
   if (style === "grid") {
-    /* ギャラリー：くすんだ淡い単色に、同じ大きさのポスターを均等に並べ、小さな番号と明朝の題名を下に添える。地の色は1位のポスターの色合いから */
+    /* ギャラリー：くすんだ淡い単色に、同じ大きさのポスターを均等に並べ、小さな番号と題名を下に添える。地の色は1位のポスターの色合いから */
     const hue = /hsl\(([\d.]+)/.exec(tint(im[0]))?.[1], ink = "#23232b", soft = "#23232bb3";
     c.fillStyle = hue ? `hsl(${hue} 17% 75%)` : "#b7b9c4"; c.fillRect(0, 0, W, H);
-    const mn = (px) => MIN.replace("0px", px + "px"), nf = (px) => `600 ${px}px "Oswald",${EN}`;
+    const mn = (px, wt = 700) => S(0, px, wt), nf = (px) => `600 ${px}px "Oswald",${EN}`;
     const A = wide ? { x: 316, y: 34, w: 132, gx: 44, row: 291, cols: 5, skip: 0, num: 15, t: 15, min: 11 } : { x: 60, y: 72, w: 190, gx: 66, row: 412, cols: 4, skip: 2, num: 21, t: 21, min: 15 };
     list.forEach((m, i) => {
       const k = i + A.skip, x = A.x + (k % A.cols) * (A.w + A.gx), yy = A.y + Math.floor(k / A.cols) * A.row, h = A.w * 1.5, cx = x + A.w / 2;
       c.save(); c.shadowColor = "#1a1a2e66"; c.shadowBlur = A.w * 0.09; c.shadowOffsetY = A.w * 0.025; c.fillStyle = "#8a8c98"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.restore();
       text(String(i + 1).padStart(2, "0"), cx, yy + h + A.num * 1.75, nf(A.num), ink, "center");
-      const f = fit(c, m.title, A.w + A.gx * 0.7, A.t, A.min, 2, MIN); f.lines.forEach((l, q) => text(l, cx, yy + h + A.num * 1.75 + A.t * 0.5 + (q + 0.92) * f.s * 1.3, mn(f.s), ink, "center"));
+      const f = fit(c, m.title, A.w + A.gx * 0.7, A.t, A.min, 2, `400 0px ${EN}`); f.lines.forEach((l, q) => text(l, cx, yy + h + A.num * 1.75 + A.t * 0.5 + (q + 0.92) * f.s * 1.3, mn(f.s, 400), ink, "center"));
     });
     /* 見出しと署名：横長は左の列、縦長は左上の2マス */
     const big = wide ? 40 : 66, hd = y === "all" ? "オールタイム" : null, ty = wide ? 34 : 72;
@@ -412,7 +411,7 @@ async function render() {
   $("#pic").alt = heading(y).replace("トップ10", /podium|three/.test(style) ? "トップ3" : "トップ10") + "。" + list.slice(0, /podium|three/.test(style) ? 3 : MAX).map((m, i) => `${i + 1}位 ${m.title}`).join("、"); $("#save").disabled = false;
 }
 const press = () => { $$("[data-s]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === style)); $$("[data-r]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === ratio)); $("#save").disabled = true; render(); };
-$$("[data-s]").forEach((b) => b.addEventListener("click", () => { style = b.dataset.s; try { localStorage.setItem("cl_best_style", style); } catch (e) {} press(); }));
+$$("[data-s]").forEach((b) => b.addEventListener("click", () => { style = b.dataset.s; try { localStorage.setItem("cl_best_style2", style); } catch (e) {} press(); }));
 $$("[data-r]").forEach((b) => b.addEventListener("click", () => { ratio = b.dataset.r; press(); }));
 const show = (id, focus) => { for (const s of ["edit", "done", "view"]) $("#" + s).hidden = s !== id; $("#steps").hidden = id !== "done" || y !== YEAR; $(".toast")?.remove(); scrollTo(0, 0); if (focus) $("#" + id + " h1").focus({ preventScroll: true }); };
 $("#make").addEventListener("click", () => {

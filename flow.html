@@ -55,7 +55,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* フィルム：選んだ10本 */
 #film{position:relative;z-index:4;background:#17171c;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background-image:radial-gradient(circle,#0000 0,#0000 0),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:auto,100% 4px,100% 4px;background-position:0 0,3px 3px,3px calc(100% - 3px);background-repeat:no-repeat}
 #film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:700 13px/1 var(--num);position:relative;overflow:hidden}
-#film button.f{color:#0000}#film button.cur{box-shadow:0 0 0 3px var(--pink)}
+/* 選ぶ画面のコマには番号を出さない（順位に見えてしまうため）。番号は順位の画面だけ */body:not(.rank) #film button{color:#0000}#film button.cur{box-shadow:0 0 0 3px var(--pink)}
 #film.done{overflow:clip}#film.done::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#ffd27acc 48%,#fff 52%,#0000 70%);animation:leak 1.1s ease-out both;pointer-events:none}
 @keyframes leak{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 /* 順位の画面：ホイールを消し、フィルムを5コマ×2段に大きくする。コマを指で動かして並べ替える。コマを押すか長押しすると、選んでいるコマ以外が揺れる（.wig）。何もないところを押すと止まる */
