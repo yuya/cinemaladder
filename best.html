@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>映画ベスト10を作る - Cinemaladder（モック）</title>
+<title>映画トップ10を作る - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;700;800&family=Urbanist:wght@700;800&display=swap">
 <link rel="stylesheet" href="/css/base.css">
@@ -140,7 +140,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
     <h1 id="vh"></h1>
     <p class="lead">作品を押すと、レビューサイトや配信サービスを探せます。</p>
     <ol class="rank" id="vlist"></ol>
-    <div class="acts"><a class="btn p" id="mine">自分のベスト10を作る</a></div>
+    <div class="acts"><a class="btn p" id="mine">自分のトップ10を作る</a></div>
   </div>
 </main>
 <p class="in foot">作品情報とポスター画像はTMDBから取得しています。</p>
@@ -152,7 +152,7 @@ const P = new URLSearchParams(location.search), YEAR = "2026", MAX = 10;
 const I = {
   grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
 };
-const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画ベスト10";
+const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画トップ10";
 const img = (m) => `<span class="ps">${m.poster ? `<img src="/og${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const meta = (m) => (m.date ? m.date.slice(0, 4) + "年" : "");
 const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");

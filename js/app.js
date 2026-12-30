@@ -568,11 +568,11 @@ function trendHTML() {
   const tab = (id, label) =>
     `<button type="button" role="tab" data-ttab="${id}" aria-selected="${topTab === id}">${label}</button>`;
   const head = `<aside class="topwrap" aria-label="いま話題の映画">${link}<details class="top" id="top"${trendOpen ? " open" : ""}><summary>いま話題の映画</summary><div class="tbody"><div class="ttabs" role="tablist" aria-label="一覧の種類">${tab("top", "人気TOP10")}${tab("rel", "公開日順")}</div>`;
-  // 年末年始（12/1〜1/15）だけ、ベスト10を作るページへの入口を出す
+  // 年末年始（12/1〜1/15）だけ、トップ10を作るページへの入口を出す
   const now = new Date(),
     mo = now.getMonth(),
     by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0,
-    best = by ? `<a class="bestlink" href="flow"><b>${by}年の映画ベスト10を選ぶ</b><span>リールを回して思い出す</span></a>` : "";
+    best = by ? `<a class="bestlink" href="flow"><b>${by}年の映画トップ10を選ぶ</b><span>リールを回して思い出す</span></a>` : "";
   const tail = `</div></details>${best}</aside>`;
   const skel = (n) =>
     `<ol aria-busy="true">${'<li><div class="sk"><span class="rk"></span><span class="noimg"></span><span><i></i><i></i></span></div></li>'.repeat(n)}</ol>`;

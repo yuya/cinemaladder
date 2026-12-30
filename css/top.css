@@ -1294,7 +1294,7 @@ details[open] > summary::before {
 .topwrap {
   position: relative;
 }
-/* 年末年始だけ出す、ベスト10を作るページへの入口（「いま話題の映画」の下） */
+/* 年末年始だけ出す、トップ10を作るページへの入口（「いま話題の映画」の下） */
 .bestlink {
   display: flex;
   align-items: center;
