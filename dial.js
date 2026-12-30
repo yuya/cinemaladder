@@ -61,7 +61,7 @@ function draw(){const g=G,a=rot*D,h=a+D0*D,x=Math.cos(h)*76,y=Math.sin(h)*76;wip
   glass(g,wheel,a,.62);if(W.w)tex(g,W.w,a);glass(g,arm,h,1,8);if(W.a)tex(g,W.a,h);g.drawImage(well,-111,-111,222,222);grip(g,x,y,k)}
 /* つまみは、腕の動きに引かれて逆向きに回り始め、腕が止まったあとも少し空回りして止まる */
 let seenRot=0;function step(n){const dt=Math.min(.05,Math.max(.004,(n-last)/1e3));last=n;const v=(rot-seenRot)*D/dt;seenRot=rot;av+=(v-av)*Math.min(1,dt*18);
-  const drive=Math.max(-16,Math.min(16,-1.5*av)),on=Math.abs(av)>.12;kv+=(on?drive-kv:-kv)*(1-Math.exp(-dt*(on?9:1.9)));k+=kv*dt;draw();raf=Math.abs(kv)>.05||Math.abs(av)>.02?requestAnimationFrame(step):0;if(!raf)kv=av=0}
+  const drive=Math.max(-37,Math.min(37,-3.45*av)),on=Math.abs(av)>.12;kv+=(on?drive-kv:-kv)*(1-Math.exp(-dt*(on?9:1.9)));k+=kv*dt;draw();raf=Math.abs(kv)>.05||Math.abs(av)>.02?requestAnimationFrame(step):0;if(!raf)kv=av=0}
 still();draw();
 [()=>{W.p=wearG(disc,L,2,1,[]);still()},()=>W.w=wearG(face,L,4,1,[[52,-38,.7,1],[-46,48,-.5,1.05]]),()=>W.a=wearG(arm,L,6,.8,[[50,0,1.5,.62]]),()=>btn.style.setProperty('--tx',`url(${wearG(disc,L,12,2.4,[[22,20,-.45,4.4]],1).toDataURL()})`)].forEach((f,i)=>setTimeout(()=>{f();draw()},500+i*120));
 return{turn(r){if(r===rot)return;rot=r;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}},get grip(){return k}}};
