@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .c.in .seal{opacity:1}
 .ti{position:relative;z-index:3;min-height:62px;padding:0 20px 4px;text-align:center}
 #tt{margin:0;font:700 18px/1.3 var(--jp);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
-#dt{margin:2px 0 0;font-size:13px;opacity:.85}
+#dl{margin:2px 0 0;font-size:13px}#dt{opacity:.85}
 /* フィルム：選んだ10本 */
 #film{position:relative;z-index:4;background:#17171c;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background-image:radial-gradient(circle,#0000 0,#0000 0),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:auto,100% 4px,100% 4px;background-position:0 0,3px 3px,3px calc(100% - 3px);background-repeat:no-repeat}
 #film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:800 13px/1 var(--jp);position:relative;overflow:hidden}
@@ -69,6 +69,15 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #next{right:14px}#back{left:14px}
 #next.go{background:#fffffff0;color:var(--ink);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{rotate:0deg}78%{rotate:-4deg}86%{rotate:4deg}}
+/* ホイールの両わき：いまの作品を調べに行くリンク。縁に沿って少し弧にする */
+#wh,.lk{--w:min(54vw,30vh,310px)}
+.lk{position:absolute;top:50%;translate:0 -50%;display:grid;gap:2px;transition:opacity .2s}
+#lkl{right:calc(50% + var(--w)/2 + 6px)}#lkr{left:calc(50% + var(--w)/2 + 6px);top:16px;translate:none}
+.lk a{width:44px;height:44px;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
+.lk a:active{transform:scale(.88)}
+.lk i{width:34px;height:34px;border-radius:50%;background:#fff center/23px no-repeat;box-shadow:inset 0 0 0 1px #ffffff,0 3px 9px #7a1f3459}
+#lkl a:first-child,#lkl a:last-child,#lkr a:first-child{translate:12px 0}#lkr a:first-child{translate:-12px 0}
+#of a{display:inline-block;padding:12px 8px;margin:-12px 0;color:#fff;font-weight:700;text-underline-offset:3px}
 #ms{position:absolute;left:0;right:0;top:-2px;z-index:3;display:none}
 /* ひとこと・さがす */
 #say{position:absolute;z-index:6;left:50%;top:-20px;translate:-50% 0;background:var(--cream);color:var(--ink);padding:9px 16px;border-radius:20px;font-weight:700;white-space:nowrap;box-shadow:0 4px 0 #0003;pointer-events:none;opacity:0}
@@ -87,7 +96,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <div class="hd"><a class="logo" href="/">Cinemaladder</a><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
   <div id="mo" aria-hidden="true"></div>
   <div id="cf"></div>
-  <div class="ti" aria-live="polite"><p id="tt"></p><p id="dt"></p></div>
+  <div class="ti" aria-live="polite"><p id="tt"></p><p id="dl"><span id="dt"></span><span id="of"></span></p></div>
   <div id="yr" role="slider" tabindex="0" aria-label="公開された週" aria-valuemin="1"><canvas></canvas></div>
 </div>
 <div id="film" aria-label="選んだ作品"></div>
@@ -95,6 +104,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <div id="say" role="status"></div>
   <button class="sd" id="back" hidden>選びなおす</button>
   <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選ぶ"><div class="gl"></div><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><svg id="hint" viewBox="-100 -100 200 200" aria-hidden="true"><path id="pt" d="M-61 0A61 61 0 0 1 61 0" fill="none"/><path id="pb" d="M-71 0A71 71 0 0 0 71 0" fill="none"/><text class="a"><textPath href="#pt" startOffset="50%">まわす</textPath></text><text class="z"><textPath href="#pb" startOffset="50%">まわす</textPath></text></svg><button id="ok"></button></div>
+  <nav class="lk" id="lkl" aria-label="この作品を調べる"></nav><nav class="lk" id="lkr" aria-label="この作品の情報"></nav>
   <button class="sd" id="next"></button>
 </div>
 <div id="fd" hidden><form><input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search"><button type="button" class="ic" id="fx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="res"></div><p style="margin:0;font-size:12px;color:#ffffffa6">作品の一覧は、<a style="color:inherit" href="https://ja.wikipedia.org/wiki/2026%E5%B9%B4%E3%81%AE%E6%97%A5%E6%9C%AC%E5%85%AC%E9%96%8B%E6%98%A0%E7%94%BB" target="_blank" rel="noopener">Wikipedia「2026年の日本公開映画」</a>（CC BY-SA 4.0）をもとにしています。画像と作品情報は TMDB から取得しています。</p></div>
@@ -136,7 +146,7 @@ function label(dir){const m=list[cur];if(!m)return;$("#tt").textContent=m.title;
   $("#dt").textContent=mode==="rank"?"":yr.on&&W[ws]?wkText(ws):m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
   if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
   const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
-  $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks()}
+  $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks();links()}
 function okLabel(){const m=list[cur],b=$("#ok");b.textContent=mode==="rank"?(held>=0?"置く":"つかむ"):m&&isIn(m)?"外す":"選ぶ";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.classList.toggle("grab",held>=0)}
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
@@ -187,9 +197,17 @@ $("#ok").onclick=press;
 /* ===== 順位決め：つかんで、回して、置く ===== */
 function grab(){if(held<0){held=cur;tone(300,520,.12,.2);buzz(15);say("回すと順位が動きます")}else{pos=held;coast=null;held=-1;tone(150,60,.16,.45,"sine");tone(660,660,.14,.1,"triangle",60);buzz([20]);const el=front();el&&wa(el.firstChild,[{transform:"scale(1.06)"},{transform:"scale(.95)",offset:.5},{transform:"none"}],{duration:300});say(`${cur+1}位`)}okLabel();film();run()}
 function carry(){if(held<0)return;const n=clamp(Math.round(pos),0,max());if(n===held)return;const m=list.splice(held,1)[0];list.splice(n,0,m);held=n;pick=[...list];save();pool.forEach(o=>o.k=null);cur=n;month=0;click(.5);buzz(6);label(1)}
-function go(m){mode=m;held=-1;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);$("#back").hidden=m==="pick";$("#yr").style.visibility=m==="pick"?"":"hidden";$("#mo").replaceChildren();if(m==="rank"){list=[...pick];pos=max();say("つかんで、回して、置く");ready=true;draw();to(0,3.4)}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw()}$("#wh").setAttribute("aria-valuemax",list.length);run()}
+function go(m){mode=m;held=-1;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);$("#back").hidden=m==="pick";$("#lkl").hidden=$("#lkr").hidden=m!=="pick";$("#yr").style.visibility=m==="pick"?"":"hidden";$("#mo").replaceChildren();if(m==="rank"){list=[...pick];pos=max();say("つかんで、回して、置く");ready=true;draw();to(0,3.4)}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw()}$("#wh").setAttribute("aria-valuemax",list.length);run()}
 $("#next").onclick=()=>{if(mode==="pick")return go("rank");save();rot+=1080;$("#rl").style.transition="transform .7s cubic-bezier(.5,0,.8,.4)";$("#rl").style.transform=`rotate(${rot}deg)`;tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
 $("#back").onclick=()=>go("pick");
+/* ===== 作品を調べるリンク（検索の住所は js/app.js の GROUPS と同じ） ===== */
+const EN=encodeURIComponent,LK=[["l","Filmarks","/icons/filmarks.png",m=>"https://filmarks.com/search/movies?q="+EN(m.title)],["l","映画.com","/icons/eiga.png",m=>"https://eiga.com/search/"+EN(m.title)+"/"],["l","Movie Walker","/icons/moviewalker.png",m=>"https://press.moviewalker.jp/search/free_search.cgi?keyword="+EN(m.title)],["l","映画ランド","/icons/eigaland.png",m=>"https://eigaland.com/movie?sort=openDate&q="+EN(m.title)],["r","Cinemaladder の作品ページ","/favicon.svg",m=>"/?f="+m.id],["r","Yahoo!検索","/icons/yahoo.png",m=>"https://search.yahoo.co.jp/search?p="+EN(m.title+" 映画")+"&ei=UTF-8"]];
+for(const[s,n,ic]of LK)$("#lk"+s).insertAdjacentHTML("beforeend",`<a target="_blank" rel="noopener" title="${n}" aria-label="${n}で開く"><i style="background-image:url(${ic})"></i></a>`);
+const LA=[...document.querySelectorAll(".lk a")],info=new Map();let lt;
+/* 公式サイトと公式 X は、作品の上で止まってから取りに行く（回している間は取らない） */
+function links(){const m=list[cur];if(!m)return;LK.forEach((l,i)=>LA[i].href=l[3](m));clearTimeout(lt);const o=$("#of");o.replaceChildren();if(mode!=="pick")return;
+  const show=d=>{if(list[cur]?.id!==m.id||!d)return;o.innerHTML=(d.homepage?`<a href="${esc(d.homepage)}" target="_blank" rel="noopener">公式サイト</a>`:"")+(d.x?`<a href="https://x.com/${esc(d.x)}" target="_blank" rel="noopener">公式X</a>`:"")};
+  if(info.has(m.id))return show(info.get(m.id));lt=setTimeout(async()=>{const d=await fetch("/api/movie?id="+m.id).then(r=>r.ok?r.json():null).catch(()=>null);if(d)info.set(m.id,d);show(d)},450)}
 /* ===== 週のバー：なぞるとその週でいちばん話題の作品へ。選んだ作品の点には灯りがともる ===== */
 const yr=$("#yr"),cv=$("#yr canvas"),DAY=864e5,Y0=Date.UTC(2026,0,1),OFF=(new Date(Y0).getUTCDay()+2)%7,NW=Math.floor((364+OFF)/7)+1;
 const wkOf=m=>m.date?.startsWith("2026")?Math.floor(((Date.parse(m.date)-Y0)/DAY+OFF)/7):-1,wkDay=w=>new Date(Math.max(Y0,Y0+(w*7-OFF)*DAY));

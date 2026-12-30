@@ -50,7 +50,7 @@ export default {
       const id = url.searchParams.get("id") || "";
       if (!/^\d{1,9}$/.test(id)) return json({ error: "bad id" }, cors, 400);
       try {
-        const m = await tmdb(`/movie/${id}?language=ja-JP&append_to_response=credits,release_dates`);
+        const m = await tmdb(`/movie/${id}?language=ja-JP&append_to_response=credits,release_dates,external_ids`);
         let overview = (m.overview || "").trim(), overviewLang = "ja";
         if (!overview) {   // 日本語のあらすじが未登録なら英語で補う
           const en = await tmdb(`/movie/${id}?language=en-US`).catch(() => null);
@@ -71,6 +71,8 @@ export default {
           genres: (m.genres || []).map(g => GENRE_JA[g.id] || g.name),
           countries: (m.production_countries || []).map(c => c.iso_3166_1),
           directors: crew.filter(c => c.job === "Director").map(c => c.name).slice(0, 3),
+          homepage: /^https?:\/\//.test(m.homepage || "") ? m.homepage : "",   // 公式サイト（日本語版の登録があるものだけ）
+          x: /^\w{1,15}$/.test(m.external_ids?.twitter_id || "") ? m.external_ids.twitter_id : "",   // 公式 X のアカウント名
           cast: (m.credits?.cast || []).slice(0, 6).map(c => c.name),
         };
         return json(out, { ...cors, "Cache-Control": "public, max-age=86400" });   // 作品情報はめったに変わらないので1日
