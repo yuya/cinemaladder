@@ -71,30 +71,33 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #film button[data-d]{z-index:9;cursor:grabbing;box-shadow:0 0 0 3px var(--pink),0 14px 26px #000c!important;scale:1.14}
 .rank #dk{min-height:calc(76px + var(--sab));padding:0 0 var(--sab);place-items:center}.rank .sd{bottom:calc(10px + var(--sab))}
 #how{margin:0;font-size:13px;color:#ffffffb3;text-align:center;line-height:1.4}body:not(.rank) #how{display:none}
-/* 下：黒い面に置いた、ガラスのホイール。#dk に z-index や isolation を付けない（リセットの知らせが #film の下に潜る） */
+/* 下：黒い面に置いた、ガラスの手回しダイヤル（絵は dial.js）。#dk に z-index や isolation を付けない（リセットの知らせが #film の下に潜る） */
 #dk{flex:none;position:relative;display:grid;place-items:center;padding:16px 0 calc(16px + var(--sab));background:#17171c}
-#wh{position:relative;width:var(--w);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;transition:transform .35s cubic-bezier(.3,1.7,.5,1);box-shadow:0 5px 11px #0009;--gx:50%;--gy:50%}
+#wh{position:relative;width:var(--w);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;transition:transform .35s cubic-bezier(.3,1.7,.5,1);--gx:50%;--gy:50%}
 #wh.on{cursor:grabbing;transform:scale(1.035)}
 #wh>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 #wh>:not(#ok){pointer-events:none}
 /* ガラスの厚み：上は明るく、下はうっすら影。中央の穴のふちにも光を回す */
-.gl{background:radial-gradient(circle,#0000 34%,#ffffff59 35%,#ffffff1f 44%,#ffffff12 66%,#ffffff24 88%,#ffffff57 99%),linear-gradient(160deg,#ffffff47,#ffffff0f 45%,#0000004d);box-shadow:inset 0 2px 3px #ffffffd9,inset 0 -2px 4px #ffffff80,inset 0 16px 22px #ffffff2e,inset 0 -18px 26px #0006}
-.gl::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:conic-gradient(from -50deg,#fff,#ffffff40 18%,#ffffff1a 32%,#ffffffd9 50%,#ffffff33 66%,#ffffff1a 82%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#crank{left:-5.5%!important;top:-5.5%!important;width:111%!important;height:111%!important;border-radius:0!important}
+#halo{inset:-13%!important;width:auto!important;height:auto!important;background:var(--c,#34343f);opacity:.5;transition:background-color .5s;-webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000)}
+
 .gl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at var(--gx) var(--gy),#ffffff80,#ffffff1f 22%,#0000 40%);opacity:0;transition:opacity .3s}
 #wh.on .gl::after{opacity:1}
 #rl{will-change:transform;overflow:visible}
 #hint{overflow:visible;fill:#fff;font:700 15px var(--jp);letter-spacing:.2em;text-anchor:middle;filter:drop-shadow(0 1px 2px #0009)}
 #hint text{opacity:0;transition:opacity .3s}#hint.t .a,#hint.b .z{opacity:1}
 #hint,#dim{transition:opacity .7s}#wh:not(.idle) #hint,#wh:not(.idle) #dim{opacity:0;transition-duration:.2s}
-/* 指を置くくぼみと、その両側の矢印。放っておくと出て、左右に少し揺れて「回せる」ことを見せる。回し始めたら消える */
+/* 取っ手の両側の矢印。放っておくと出て、左右に少し揺れて「回せる」ことを見せる。回し始めたら消える */
 #dim path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
-.idle #sway{animation:sway 3.2s cubic-bezier(.45,0,.4,1) infinite}
+.idle #sway,.idle #crank{animation:sway 3.2s cubic-bezier(.45,0,.4,1) infinite}
 .idle #dim path{animation:run 1.6s linear infinite}.idle #dim .n2{animation-delay:.18s}.idle #dim .n3{animation-delay:.36s}
 @keyframes sway{0%,38%,100%{transform:rotate(0)}52%{transform:rotate(16deg)}74%{transform:rotate(-16deg)}88%{transform:rotate(0)}}
 @keyframes run{0%,60%,100%{opacity:.35}25%{opacity:1}}
-#wh>#ok{inset:32%;width:auto;height:auto;border-radius:50%;background:#fffffff0;color:var(--ink);font:700 18px/1.1 var(--jp);-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);box-shadow:inset 0 1.5px 1px #ffffff8c,inset 0 -1.5px 2px #ffffff38,0 5px 16px #0008;transition:transform .25s cubic-bezier(.3,1.9,.5,1),background .2s;z-index:2}
-#wh>#ok:active,#wh>#ok.dn{transform:scale(.92)}
-#wh>#ok:disabled{background:#2e2e37;color:#7d7d8a;cursor:default;transform:none}#wh>#ok.off{background:#5a5a66;color:#fff}
+/* 押せるボタン：上がふくらんだ円柱。側面（下の厚み）があり、押すと厚みの分だけ沈む */
+#wh>#ok{--a:#fff;--b:#f1efeb;--d:#cfcac2;--e:#857e74;--h:6px;inset:32%;width:auto;height:auto;border-radius:50%;background:radial-gradient(circle at 38% 20%,var(--a),var(--b) 46%,var(--d));color:var(--ink);font:700 18px/1.1 var(--jp);transform:translateY(-4px);box-shadow:inset 0 2px 1.5px #ffffffe6,inset 0 -5px 7px -2px #0000003d,0 calc(var(--h)/2) 0 var(--e),0 var(--h) 0 var(--e),0 calc(var(--h) + 1px) 0 #0008,0 calc(var(--h)*2) 13px #000c;transition:transform .16s cubic-bezier(.3,1.7,.5,1),box-shadow .16s;z-index:2}
+#wh>#ok::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:radial-gradient(60% 34% at 50% 17%,#ffffffb3,#fff0),var(--tx,none) center/100%}
+#wh>#ok:active,#wh>#ok.dn{--h:1px;transform:translateY(1px);transition-duration:.05s}
+#wh>#ok.off{--a:#8b8b98;--b:#646471;--d:#484853;--e:#26262d;color:#fff}#wh>#ok.off::before{opacity:.35}#wh>#ok:disabled{--a:#3b3b45;--b:#33333c;--d:#2a2a32;--e:#1b1b21;--h:1px;color:#8b8b98;cursor:default;transform:translateY(1px)}#wh>#ok:disabled::before{opacity:.12}
 /* 進む・戻るは、矢印の形そのものをボタンにする */
 .sd{position:absolute;bottom:calc(16px + var(--sab));width:92px;height:56px;padding:0 18px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%233f3f49%22 stroke=%22%238b8b97%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%;color:#fff;font-weight:700;font-size:14px;line-height:1.2;filter:drop-shadow(0 4px 8px #0008);transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
 .sd:active{transform:scale(.94)}.sd:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%232a2a32%22 stroke=%22%234a4a56%22 stroke-width=%221.5%22/%3E%3C/svg%3E");color:#ffffffb3;cursor:default}
@@ -147,12 +150,13 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
   <p id="how">ドラッグして<br>並べ替え</p>
   <div id="undo" role="status" hidden>リセットしました<button>元に戻す</button></div>
   <button class="sd" id="back" hidden>選びなおす</button>
-  <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選択"><div class="gl"></div><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><svg id="hint" viewBox="-100 -100 200 200" aria-hidden="true"><path id="pt" d="M-61 0A61 61 0 0 1 61 0" fill="none"/><path id="pb" d="M-71 0A71 71 0 0 0 71 0" fill="none"/><text class="a"><textPath href="#pt" startOffset="50%">まわす</textPath></text><text class="z"><textPath href="#pb" startOffset="50%">まわす</textPath></text></svg><button id="ok"></button></div>
+  <div id="wh" role="slider" tabindex="0" aria-label="作品を送る。左右の矢印キーで1本ずつ、Enterで選択"><i id="halo"></i><canvas id="crank"></canvas><div class="gl"></div><svg id="rl" viewBox="-100 -100 200 200" aria-hidden="true"></svg><svg id="hint" viewBox="-100 -100 200 200" aria-hidden="true"><path id="pt" d="M-61 0A61 61 0 0 1 61 0" fill="none"/><path id="pb" d="M-71 0A71 71 0 0 0 71 0" fill="none"/><text class="a"><textPath href="#pt" startOffset="50%">まわす</textPath></text><text class="z"><textPath href="#pb" startOffset="50%">まわす</textPath></text></svg><button id="ok"></button></div>
   <nav class="lk" id="lkl" aria-label="この作品を調べる"></nav><nav class="lk" id="lkr" aria-label="この作品の情報"></nav>
   <button class="sd" id="next"></button>
 </div>
 <dialog id="sh" aria-label="作品の詳細"><div class="sg"><span>作品の詳細</span><button type="button" class="ic" id="sx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></dialog>
 <div id="fd" hidden><form><input id="q" type="search" placeholder="作品名を入力" aria-label="作品名" autocomplete="off" enterkeyhint="search"><button type="button" class="ic" id="fx" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form><div id="res"></div><p style="margin:0;font-size:12px;color:#ffffffa6">作品の一覧は、<a style="color:inherit" href="https://ja.wikipedia.org/wiki/2026%E5%B9%B4%E3%81%AE%E6%97%A5%E6%9C%AC%E5%85%AC%E9%96%8B%E6%98%A0%E7%94%BB" target="_blank" rel="noopener">Wikipedia「2026年の日本公開映画」</a>（CC BY-SA 4.0）をもとにしています。画像と作品情報は TMDB から取得しています。</p></div>
+<script src="/dial.js"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,KEY="cl_best_2026",STEP=24,MAX=10;
@@ -168,15 +172,15 @@ const buzz=v=>{try{navigator.vibrate?.(v)}catch{}};
 $("#snd").onclick=e=>{sound=!sound;e.currentTarget.setAttribute("aria-pressed",sound);wake();tone(520,780,.12,.12)};
 addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
 /* ===== ホイールの絵：目盛りと、指を置くくぼみ。回っているのが見える ===== */
-const D0=42,arc=(a,n)=>{const f=a>0?1:-1;return`<g transform="rotate(${a}) translate(67 0)"><path class="n${n}" d="M-5 ${-3*f}L0 ${2*f}L5 ${-3*f}"/></g>`};
-$("#rl").innerHTML=`<g id="sway">${Array.from({length:60},(_,i)=>`<path d="M0-94v${i%5?4:7}" stroke="#fff" stroke-opacity="${i%5?.5:.95}" stroke-width="${i%5?1:1.8}" stroke-linecap="round" transform="rotate(${i*6})"/>`).join("")}<g id="dim" transform="rotate(${D0})"><defs><radialGradient id="dg" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".65" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient></defs><circle cx="67" r="16" fill="url(#dg)" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>${[1,2,3].map(n=>arc(15+n*8,n)+arc(-15-n*8,n)).join("")}</g></g>`;
+const D0=42,arc=(a,n)=>{const f=a>0?1:-1;return`<g transform="rotate(${a}) translate(76 0)"><path class="n${n}" d="M-5 ${-3*f}L0 ${2*f}L5 ${-3*f}"/></g>`};
+$("#rl").innerHTML=`<g id="sway"><g id="dim" transform="rotate(${D0})">${[1,2,3].map(n=>arc(17+n*8,n)+arc(-17-n*8,n)).join("")}</g></g>`;const DL=Dial($("#crank"),$("#ok"),D0),spin=r=>{DL.turn(r);$("#rl").style.transform=`rotate(${r}deg)`};
 /* ===== カバーフロー：見えている11枚だけを使い回す ===== */
 const pool=Array.from({length:11},()=>{const e=document.createElement("div");e.className="c";$("#cf").append(e);return{e,k:null}});
 const src=m=>m.poster?"/og"+m.poster:"",isIn=m=>pick.some(p=>p.id===m.id);
-const color=new Map();
+const color=new Map(),paint=c=>{$("#st").style.backgroundColor=c;$("#wh").style.setProperty("--c",c.replace(/30%\)$/,"50%)"))};
 function tint(m,img){if(color.has(m.id))return;try{const c=document.createElement("canvas");c.width=10;c.height=15;const x=c.getContext("2d");x.drawImage(img,0,0,10,15);const d=x.getImageData(0,0,10,15).data,b=new Float32Array(12),hs=new Float32Array(12);
   for(let i=0;i<d.length;i+=4){const[r,g,l]=[d[i]/255,d[i+1]/255,d[i+2]/255],M=Math.max(r,g,l),n=Math.min(r,g,l),s=M-n;if(s<.08)continue;let h=M===r?(g-l)/s%6:M===g?(l-r)/s+2:(r-g)/s+4;h=(h*60+360)%360;const k=h/30|0;b[k]+=s*s;hs[k]+=h*s*s}
-  const k=b.indexOf(Math.max(...b));color.set(m.id,b[k]>.05?`hsl(${hs[k]/b[k]} 58% 30%)`:"#34343f")}catch{color.set(m.id,"#34343f")}if(list[Math.round(pos)]?.id===m.id)$("#st").style.backgroundColor=color.get(m.id)}
+  const k=b.indexOf(Math.max(...b));color.set(m.id,b[k]>.05?`hsl(${hs[k]/b[k]} 58% 30%)`:"#34343f")}catch{color.set(m.id,"#34343f")}if(list[Math.round(pos)]?.id===m.id)paint(color.get(m.id))}
 let shown=0;
 const detent=p=>{if(!drag)return p;const n=Math.round(p),f=p-n;return n+Math.sign(f)*Math.pow(Math.abs(f)*2,1.7)/2};   // 指で回している間は、1本ごとに引っかかる
 const coverW=()=>pool.find(o=>o.e.offsetWidth)?.e.offsetWidth||200;   // 隠れているカバーは幅が0なので、見えているものから測る
@@ -194,7 +198,7 @@ const len=a=>a.reduce((n,c)=>n+(/[\x20-\x7e]/.test(c)?.58:1),0);
 const fit=t=>{const e=$("#tt"),w=Math.min(innerWidth,700)-36;let a=[...t.replace(/\u3000/g," ")];if(len(a)>w/14){const z=a.slice(-7);let h=a.slice(0,-7);while(h.length&&len(h)+len(z)+1>w/14)h.pop();a=[...h,"…",...z]}e.textContent=a.join("");e.title=t;e.style.fontSize=clamp(w/len(a),14,18)+"px"};
 function label(dir){const m=list[cur];if(!m)return;fit(m.title);
   $("#dt").textContent=mode==="rank"?"":yr.on&&W[ws]?wkText(ws):m.date?`${m.date.slice(0,4)!=="2026"?m.date.slice(0,4)+"年":""}${+m.date.slice(5,7)}月${+m.date.slice(8,10)}日公開`:"";
-  if(color.has(m.id))$("#st").style.backgroundColor=color.get(m.id);
+  if(color.has(m.id))paint(color.get(m.id));
   const v=mode==="rank"?cur+1:+m.date?.slice(5,7)||0;if(v!==month){month=v;const b=$("#mo"),old=b.lastElementChild,s=document.createElement("span");s.innerHTML=v?`${v}<small>${mode==="rank"?"位":"月"}</small>`:"";b.append(s);const o={duration:380,easing:"cubic-bezier(.2,1.2,.4,1)"};wa(s,[{transform:`translateY(${dir*100}%)`},{transform:"none"}],o);const a=old&&wa(old,[{transform:"none"},{transform:`translateY(${-dir*100}%)`}],o);if(a)a.onfinish=()=>old.remove();else old?.remove();while(b.children.length>3)b.firstChild.remove();}
   $("#wh").setAttribute("aria-valuetext",m.title);$("#wh").setAttribute("aria-valuenow",cur+1);okLabel();film();weeks();links()}
 function okLabel(){const m=list[cur],b=$("#ok");b.textContent=m&&isIn(m)?"解除":"選択";b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.disabled=mode==="pick"&&pick.length>=MAX&&!!m&&!isIn(m)}   // 10本そろったら、選んだ作品の「解除」だけ押せる
@@ -204,7 +208,7 @@ const max=()=>list.length-1;
 function loop(t){const dt=Math.min(.04,(t-last)/1e3||.016);last=t;let on=!!drag;
   if(coast){coast.t+=dt;const e=coast.l-(coast.l-coast.a)*Math.exp(-coast.k*coast.t),dp=e-pos;vel=dp/dt;rot+=dp*STEP;pos=e;if(Math.abs(coast.l-pos)<.002){pos=coast.l;coast=null;vel=0}on=true}
   else if(drag)vel*=.9;
-  $("#rl").style.transform=`rotate(${rot}deg)`;draw();raf=on?requestAnimationFrame(loop):0}
+  spin(rot);draw();raf=on?requestAnimationFrame(loop):0}
 const run=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 function to(l,k=7){l=clamp(Math.round(l),0,max());if(Math.abs(l-pos)>24)pos=l-Math.sign(l-pos)*18;if(RM){rot+=(l-pos)*STEP;pos=l;coast=null}else coast={a:pos,l,k,t:0};run()}
 function fling(v){const l=clamp(Math.round(pos+v/3),0,max()),d=l-pos;coast={a:pos,l,k:Math.abs(d)<.5?10:clamp(Math.abs(v/d),2.2,9),t:0};run()}
@@ -303,7 +307,7 @@ function go(m){const F=$("#film"),els=[...F.children],a=els.map(e=>e.getBounding
   if(m==="rank"){list=[...pick];pos=0;ready=true;draw()}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw();rest()}
   $("#wh").setAttribute("aria-valuemax",list.length);
   if(!RM)els.forEach((e,i)=>{const b=e.getBoundingClientRect(),o=a[i];if(o.width&&b.width)e.animate([{transform:`translate(${o.left+o.width/2-b.left-b.width/2}px,${o.top+o.height/2-b.top-b.height/2}px) scale(${o.width/b.width})`},{transform:"none"}],{duration:420,delay:i*14,easing:"cubic-bezier(.2,1,.3,1)",fill:"backwards"})});run()}
-$("#next").onclick=()=>{if(mode==="pick")return go("rank");save();rot+=1080;$("#rl").style.transition="transform .7s cubic-bezier(.5,0,.8,.4)";$("#rl").style.transform=`rotate(${rot}deg)`;tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
+$("#next").onclick=()=>{if(mode==="pick")return go("rank");save();{const a=rot,t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/700);rot=a+1080*p**2.2;spin(rot);if(p<1)requestAnimationFrame(f)};if(!RM)requestAnimationFrame(f)}tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
 $("#back").onclick=()=>go("pick");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g!==mode)g==="pick"?go("pick"):$("#next").click()});
 /* ===== 作品を調べるリンク（検索の住所は js/app.js の GROUPS と同じ） ===== */
