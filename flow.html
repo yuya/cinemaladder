@@ -5,10 +5,18 @@
 <meta name="robots" content="noindex">
 <title>2026年の映画トップ10を選ぶ - Cinemaladder（モック）</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
 <!-- 動くモック。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
-:root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+/* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
+.steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
+.steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:6px;height:6px;border:solid #6d6d7a;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-right:3px}
+.steps button,.steps a{display:flex;align-items:center;gap:5px;height:36px;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:none}
+.steps i{display:grid;place-items:center;width:18px;height:18px;border-radius:9px;background:#34343e;color:#fff;font:700 11px/1 var(--num)}
+.steps [aria-current]{color:#fff;font-weight:700}.steps [aria-current] i{background:#e8607a;color:#17171c}
+.steps .ok{color:#fff}.steps button:disabled{cursor:default}
+
+:root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","LINE Seed JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -20,13 +28,13 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #st::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 1.2px,#0002 1.4px) 0 0/5px 5px,linear-gradient(#0000 55%,#0007);pointer-events:none}
 .hd{flex:none;display:flex;align-items:center;height:calc(48px + var(--sat));padding:var(--sat) 6px 0 14px;background:#17171c;color:#fff}
 .tr{position:relative;z-index:3;height:52px;padding:7px 14px 0 120px;text-align:right;display:flex;flex-direction:column}
-.tr h1{margin:0;font:700 15px/20px var(--jp);white-space:nowrap}
+.tr h1{margin:0;font:700 15px/20px var(--num);white-space:nowrap}
 #cnt{margin:0;font-size:13px;line-height:20px;white-space:nowrap}#reset{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0 12px 10px;margin:-12px 0}
 /* ロゴはトップ（css/top.css の .logo）と同じ */
 .logo{display:flex;align-items:center;height:44px;margin-right:auto;color:#fff;text-decoration:none;font:800 19px/44px var(--logo);letter-spacing:.01em}.logo .lad{color:#e8607a}.logo .name{display:inline-flex;align-items:center}.logo .mark{width:24px;height:24px;margin-right:7px;flex:none;border-radius:6px;box-shadow:0 0 0 1px #2c2c35}
 .ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
-#mo{position:absolute;z-index:3;left:14px;width:130px;top:2px;height:56px;overflow:hidden;font:800 50px/56px var(--jp);letter-spacing:-.05em;color:#fff;pointer-events:none}
+#mo{position:absolute;z-index:3;left:14px;width:130px;top:2px;height:56px;overflow:hidden;font:700 50px/56px var(--num);letter-spacing:-.01em;color:#fff;pointer-events:none}
 #mo span{position:absolute;inset:0;white-space:nowrap}#mo small{font-size:.42em;letter-spacing:0;margin-left:.12em}
 #cf{flex:1;position:relative;z-index:2;perspective:820px;touch-action:none;cursor:grab}
 .c{position:absolute;left:50%;top:47%;height:min(97%,100vw);aspect-ratio:2/3;transform-style:preserve-3d;will-change:transform;-webkit-box-reflect:below 3px linear-gradient(#0000 78%,#0006)}
@@ -46,7 +54,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #dl{margin:0;height:20px;font-size:13px;line-height:20px;white-space:nowrap}#dt{opacity:.85}
 /* フィルム：選んだ10本 */
 #film{position:relative;z-index:4;background:#17171c;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background-image:radial-gradient(circle,#0000 0,#0000 0),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:auto,100% 4px,100% 4px;background-position:0 0,3px 3px,3px calc(100% - 3px);background-repeat:no-repeat}
-#film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:800 13px/1 var(--jp);position:relative;overflow:hidden}
+#film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:700 13px/1 var(--num);position:relative;overflow:hidden}
 #film button.f{color:#0000}#film button.cur{box-shadow:0 0 0 3px var(--pink)}
 #film.done{overflow:clip}#film.done::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#ffd27acc 48%,#fff 52%,#0000 70%);animation:leak 1.1s ease-out both;pointer-events:none}
 @keyframes leak{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
@@ -60,7 +68,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .rank #film.wig button.f:not(.cur){animation:wig .3s ease-in-out infinite alternate}.rank #film button:nth-child(3n+2){animation-duration:.27s!important;animation-delay:-.11s!important}.rank #film button:nth-child(3n){animation-duration:.33s!important;animation-delay:-.2s!important}
 @keyframes wig{from{rotate:-1.3deg}to{rotate:1.3deg}}
 #film button[data-d]{z-index:9;cursor:grabbing;box-shadow:0 0 0 3px var(--pink),0 14px 26px #000c!important;scale:1.14}
-.rank #dk{min-height:calc(76px + var(--sab));padding:0 0 var(--sab);place-items:center}.rank .sd{bottom:calc(12px + var(--sab))}
+.rank #dk{min-height:calc(76px + var(--sab));padding:0 0 var(--sab);place-items:center}.rank .sd{bottom:calc(10px + var(--sab))}
 #how{margin:0;font-size:13px;color:#ffffffb3;text-align:center;line-height:1.4}body:not(.rank) #how{display:none}
 /* 下：黒い面に置いた、ガラスのホイール。#dk に z-index や isolation を付けない（リセットの知らせが #film の下に潜る） */
 #dk{flex:none;position:relative;display:grid;place-items:center;padding:16px 0 calc(16px + var(--sab));background:#17171c}
@@ -86,10 +94,11 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #wh>#ok{inset:32%;width:auto;height:auto;border-radius:50%;background:#fffffff0;color:var(--ink);font:700 18px/1.1 var(--jp);-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);box-shadow:inset 0 1.5px 1px #ffffff8c,inset 0 -1.5px 2px #ffffff38,0 5px 16px #0008;transition:transform .25s cubic-bezier(.3,1.9,.5,1),background .2s;z-index:2}
 #wh>#ok:active,#wh>#ok.dn{transform:scale(.92)}
 #wh>#ok:disabled{background:#2e2e37;color:#7d7d8a;cursor:default;transform:none}#wh>#ok.off{background:#5a5a66;color:#fff}
-.sd{position:absolute;bottom:calc(18px + var(--sab));min-width:64px;min-height:52px;padding:0 14px;border-radius:26px;background:#ffffff29;color:#fff;-webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);font-weight:700;font-size:14px;line-height:1.2;box-shadow:inset 0 1.5px 1px #ffffff80,inset 0 -1.5px 2px #ffffff33,0 5px 14px #0008;transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
-.sd:active{transform:scale(.94)}.sd:disabled{background:#ffffff14;color:#ffffffb3;cursor:default}
-#next{right:14px}#back{left:14px}
-#next.go{background:#fffffff0;color:var(--ink);animation:nudge 1.6s ease-in-out infinite}
+/* 進む・戻るは、矢印の形そのものをボタンにする */
+.sd{position:absolute;bottom:calc(16px + var(--sab));width:92px;height:56px;padding:0 18px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%233f3f49%22 stroke=%22%238b8b97%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%;color:#fff;font-weight:700;font-size:14px;line-height:1.2;filter:drop-shadow(0 4px 8px #0008);transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
+.sd:active{transform:scale(.94)}.sd:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%232a2a32%22 stroke=%22%234a4a56%22 stroke-width=%221.5%22/%3E%3C/svg%3E");color:#ffffffb3;cursor:default}
+#next{right:8px}#back{left:8px;width:118px;padding:0 6px 0 20px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 118 56%22%3E%3Cpath transform=%22translate%28118 0%29 scale%28-1 1%29%22 d=%22M14 2H86Q92 2 96 6.500L113 24.500Q116 28 113 31.500L96 49.500Q92 54 86 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%233f3f49%22 stroke=%22%238b8b97%22 stroke-width=%221.5%22/%3E%3C/svg%3E")}
+#next.go,.rank #next{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%23ffffff%22 stroke=%22%23ffffff%22 stroke-width=%221.5%22/%3E%3C/svg%3E");color:var(--ink)}#next.go{color:var(--ink);animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{rotate:0deg}78%{rotate:-4deg}86%{rotate:4deg}}
 /* ホイールの両わき：いまの作品を調べに行くリンク。縁に沿って少し弧にする */
 #wh,.lk{--w:min(54vw,30vh,310px)}
@@ -110,11 +119,12 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
 #yr{position:relative;z-index:3;width:min(100%,680px);height:70px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
 #yr canvas{display:block;width:100%;height:100%}
-@media(max-height:640px){.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh,.lk{--w:min(54vw,27vh,310px)!important}.lk{gap:0}.lk a{height:41px}#dk{padding-top:12px;padding-bottom:calc(12px + var(--sab))}}
+@media(max-height:640px){.steps,.steps button{height:30px}.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh,.lk{--w:min(54vw,27vh,310px)!important}.lk{gap:0}.lk a{height:41px}#dk{padding-top:12px;padding-bottom:calc(12px + var(--sab))}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <header class="hd"><a class="logo" href="/" aria-label="Cinemaladderトップへ"><span class="name"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#141418"/><path d="M15.75 26Q13.79 26 12.07 25.22Q10.35 24.44 9.05 23.07Q7.75 21.69 7.01 19.88Q6.27 18.07 6.27 16Q6.27 13.92 7.01 12.11Q7.75 10.3 9.05 8.93Q10.35 7.56 12.07 6.78Q13.79 6 15.75 6Q18.09 6 20.06 7.08Q22.03 8.16 23.33 9.97L19.93 11.79Q19.17 10.89 18.08 10.34Q16.99 9.8 15.75 9.8Q14.58 9.8 13.55 10.28Q12.51 10.77 11.73 11.62Q10.95 12.47 10.51 13.59Q10.08 14.71 10.08 16Q10.08 17.28 10.51 18.4Q10.95 19.52 11.74 20.37Q12.52 21.23 13.55 21.71Q14.58 22.2 15.75 22.2Q17 22.2 18.09 21.65Q19.17 21.1 19.93 20.19L23.33 22.03Q22.03 23.83 20.06 24.91Q18.09 26 15.75 26Z" fill="#FFFFFF"/><rect x="22.13" y="6" width="3.6" height="20" fill="#E8607A"/></svg>Cinema<span class="lad">ladder</span></span></a><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
+<ol class="steps" aria-label="作る流れ"><li><button data-go="pick"><i>1</i>作品を選ぶ</button></li><li><button data-go="rank"><i>2</i>順位を決める</button></li><li><button data-go="make"><i>3</i>画像を作る</button></li></ol>
 <div id="st">
   <div class="tr"><h1>2026年の映画トップ10</h1><p id="cnt" hidden><span id="cn"></span><button id="reset">リセット</button></p></div>
   <div id="mo" aria-hidden="true"></div>
@@ -209,7 +219,8 @@ const save0=()=>{try{localStorage.setItem(KEY,JSON.stringify(pick.map(({id,title
 const save=()=>{save0();$("#cnt").hidden=!pick.length;$("#cn").textContent=`${pick.length}/${MAX}本`};
 const front=()=>pool.find(o=>o.k&&+o.e.dataset.i===cur)?.e;
 function film(){const f=$("#film");if(!f.children.length)f.innerHTML=Array.from({length:MAX},(_,i)=>`<button data-n="${i}"></button>`).join("");[...f.children].forEach((b,i)=>{const m=flying.has(pick[i]?.id)?null:pick[i];b.className=(m?"f":"")+(m&&list[cur]?.id===m.id?" cur":"");b.style.backgroundImage=m?`url("${src(m)}")`:"";b.textContent=i+1;b.dataset.n=i;b.disabled=!m;b.setAttribute("aria-label",m?`${i+1}位 ${m.title}${mode==="rank"?"。左右の矢印キーで順位を動かす":""}`:`${i+1} 空き`)});
-  const n=$("#next");weeks();n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX)}
+  const n=$("#next");weeks();n.innerHTML=mode==="rank"?"画像を<br>作る":pick.length<3?`あと${3-pick.length}本`:"順位を<br>決める";n.disabled=pick.length<3;n.classList.toggle("go",mode==="pick"&&pick.length===MAX);
+  document.querySelectorAll("[data-go]").forEach(b=>{const g=b.dataset.go,on=g===mode;on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.disabled=!on&&(g==="rank"?pick.length<3:g==="make"&&mode!=="rank");b.classList.toggle("ok",mode==="rank"&&g==="pick")})}
 $("#film").onclick=e=>{const b=e.target.closest("button");if(mode==="rank"||!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
 function press(){rest();if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(mode==="rank")return;const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
   if(at>=0){const slot=$("#film").children[at],S=slot.getBoundingClientRect(),w=slot.offsetWidth+3,busy=flying.has(m.id);pick.splice(at,1);save();draw();okLabel();film();if(busy||RM)return tone(300,140,.16,.16);
@@ -272,6 +283,7 @@ function go(m){const F=$("#film"),els=[...F.children],a=els.map(e=>e.getBounding
   if(!RM)els.forEach((e,i)=>{const b=e.getBoundingClientRect(),o=a[i];if(o.width&&b.width)e.animate([{transform:`translate(${o.left+o.width/2-b.left-b.width/2}px,${o.top+o.height/2-b.top-b.height/2}px) scale(${o.width/b.width})`},{transform:"none"}],{duration:420,delay:i*14,easing:"cubic-bezier(.2,1,.3,1)",fill:"backwards"})});run()}
 $("#next").onclick=()=>{if(mode==="pick")return go("rank");save();rot+=1080;$("#rl").style.transition="transform .7s cubic-bezier(.5,0,.8,.4)";$("#rl").style.transform=`rotate(${rot}deg)`;tone(200,1200,.6,.12);setTimeout(()=>location.href="/best#make",RM?0:620)};
 $("#back").onclick=()=>go("pick");
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g!==mode)g==="pick"?go("pick"):$("#next").click()});
 /* ===== 作品を調べるリンク（検索の住所は js/app.js の GROUPS と同じ） ===== */
 const EN=encodeURIComponent,LK=[["l","Filmarks","/icons/filmarks.png",m=>"https://filmarks.com/search/movies?q="+EN(m.title)],["l","映画.com","/icons/eiga.png",m=>"https://eiga.com/search/"+EN(m.title)+"/"],["l","Movie Walker","/icons/moviewalker.png",m=>"https://press.moviewalker.jp/search/free_search.cgi?keyword="+EN(m.title)],["l","映画ランド","/icons/eigaland.png",m=>"https://eigaland.com/movie?sort=openDate&q="+EN(m.title)],["r","Cinemaladder の作品ページ","/favicon.svg",m=>"/?f="+m.id],["r","Yahoo!検索","/icons/yahoo.png",m=>"https://search.yahoo.co.jp/search?p="+EN(m.title+" 映画")+"&ei=UTF-8"]];
 for(const[s,n,ic]of LK)$("#lk"+s).insertAdjacentHTML("beforeend",`<a target="_blank" rel="noopener" title="${n}" aria-label="${n}で開く"><i style="background-image:url(${ic})"></i></a>`);
@@ -293,7 +305,7 @@ function weeks(){if(mode!=="pick"||!all.length)return;if(WN!==all.length)group()
   if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();x.roundRect(now*cw-1,0,cw+2,base+2,3);x.fill()}
   const top=[];W.forEach((a,k)=>{const cx=(k+.5)*cw;for(let j=0;j*per<a.length;j++){const g=a.slice(j*per,j*per+per),cy=base-ph*(j+.5);dot(cx,cy,ph*.31,k===now?"#fff":"#ffffff80");if(g.some(i=>isIn(all[i])))top.push([cx,cy,ph*.55,"#ffd23f"]);if(g.includes(cur))top.push([cx,cy,ph*.75,"#ffffff55"],[cx,cy,ph*.46,g.some(i=>isIn(all[i]))?"#ffd23f":"#fff"])}});
   top.forEach(d=>dot(...d));
-  x.font='700 11px "LINE Seed JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
+  x.font='700 11px "Oswald","LINE Seed JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
   for(let i=1;i<=12;i++){const mid=(Date.UTC(2026,i-1,15)-Y0)/DAY;x.fillStyle=i===mo?"#fff":"#ffffffa6";x.fillText(i,((mid+OFF)/7)*cw,h-4)}
   yr.setAttribute("aria-valuemax",NW);yr.setAttribute("aria-valuenow",now+1);if(now>=0)yr.setAttribute("aria-valuetext",wkText(now))}
 const wkText=w=>{const d=wkDay(w);return`${d.getUTCMonth()+1}月${d.getUTCDate()}日からの週・${W[w].length}本`};
