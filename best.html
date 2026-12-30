@@ -339,7 +339,7 @@ async function render() {
   const credit = () => { if (style !== "three" && style !== "grid" && style !== "big") text("Source: TMDB", W - M, style === "film" ? (wide ? 84 : 118) : H - (wide ? 14 : 24), S(0, wide ? 13 : 18, 400), "#ffffffa6", "right"); };
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, ln, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
-    const no = `600 ${fs}px "Oswald",${EN}`; c.font = no; const nx = x + tw + fs * 0.6, nw = c.measureText(String(i + 1)).width + fs * 0.4, f = fit(c, m.title, iw - (nx - x) - nw - fs * 0.4, fs, fs, ln, `400 0px ${EN}`), y1 = q + th / 2 - (f.lines.length * fs * 1.28) / 2 + fs * 0.95; text(String(i + 1), nx, y1, no, "#fff"); f.lines.forEach((l, z) => text(l, nx + nw, y1 + z * fs * 1.28, S(0, fs, 400), "#ffffffe6")); }); };
+    const no = `600 ${fs}px "Oswald",${EN}`; c.font = no; const nx = x + tw + fs * 0.6, nw = c.measureText(String(i + 1)).width + fs * 0.4, f = fit(c, m.title, iw - (nx - x) - nw, fs, fs, ln, `400 0px ${EN}`), y1 = q + th / 2 - (f.lines.length * fs * 1.28) / 2 + fs * 0.95; text(String(i + 1), nx, y1, no, "#fff"); f.lines.forEach((l, z) => text(l, nx + nw, y1 + z * fs * 1.28, S(0, fs, 400), "#ffffffe6")); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   const logoL = (s) => { c.font = `800 ${s}px ${LOGO}`; const a = c.measureText("Cinema").width; text("Cinema", 0, 0, c.font, "#fff"); text("ladder", a, 0, c.font, "#E8607A"); };
@@ -370,7 +370,7 @@ async function render() {
     title(); sign(W - M, wide ? 64 : 92);
     const P = wide ? [[600, 262], [340, 212], [860, 212]] : [[540, 500], [153, 250], [927, 250]], b0 = wide ? 484 : 930;
     [1, 2, 0].forEach((i) => { if (!list[i]) return; const [cx, w] = P[i], x = cx - w / 2, yy = b0 - w * 1.5; poster(i, x, yy, w, 40); num(i, x + w * 0.05, b0 - w * 0.06, w * 0.46); });
-    wide ? mini(M, 512, W - M * 2, 42, 14, 13, 2, 8) : mini(30, 992, W - 60, 96, 10, 17, 4, 34);
+    wide ? mini(M, 512, W - M * 2, 42, 14, 13, 2, 8) : mini(30, 992, W - 60, 90, 10, 16, 4, 40);
   } else if (style === "three") {
     /* 大きく3枚：ポスターは2:3のまま置き、顔や題字が切れないようにする。横長は同じ大きさで3枚、縦長は1位を大きく、右に2位・3位を重ねる */
     const B = wide ? [[48, 22, 312], [427, 22, 312], [806, 22, 312]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
