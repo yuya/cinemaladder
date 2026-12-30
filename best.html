@@ -339,7 +339,7 @@ async function render() {
   /* 上に横書きで置くとき（リスト） */
   const top = () => { const z = wide ? 44 : 60, yy = wide ? 66 : 98; text(head, M, yy, TF(z), "#fff"); sign(W - M, yy, z); };
   /* 90度回して右端に置くとき。タイトルは上、ロゴと出典は下 */
-  const side = (x, y0, y1, z) => { vert(x, y0, () => text(head, 0, 0, TF(z), "#fff")); vert(x, y1, () => sign(0, z * 0.36, z)); };
+  const side = (x, y0, y1, z) => { vert(x, y0, () => text(head, 0, 0, TF(z), "#fff")); vert(x, y1, () => sign(0, 0, z)); }; // ロゴと出典の2行を、タイトルの字の幅の中央にそろえる
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, ln, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
     const no = `600 ${fs}px "Oswald",${EN}`; c.font = no; const nx = x + tw + fs * 0.6, nw = c.measureText(String(i + 1)).width + fs * 0.4, f = fit(c, m.title, iw - (nx - x) - nw, fs, fs, ln, `400 0px ${EN}`), y1 = q + th / 2 - (f.lines.length * fs * 1.28) / 2 + fs * 0.95; text(String(i + 1), nx, q + th / 2 + fs * 0.41, no, "#fff"); /* 順位は、題名が2行でも縦の中央に */ f.lines.forEach((l, z) => text(l, nx + nw, y1 + z * fs * 1.28, S(0, fs, 400), "#fff")); }); };
