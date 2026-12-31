@@ -133,6 +133,11 @@ console.log(`Wikipedia ${due.length}本 → 一致 ${out.length}本`);
 console.log(`補った作品 ${added.length}本：` + added.join("／"));
 console.log(`TMDB で見つからない作品 ${lost.length}本：` + lost.join("／"));
 console.log("Wikipedia にないので外した作品：" + pool.filter(c => !used.has(c.m.id)).sort((a, b) => b.m.popularity - a.m.popularity).slice(0, 60).map(c => c.m.title).join("／"));
+{ const rest = pool.filter(c => !used.has(c.m.id)), rows = []; let k = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => { while (k < rest.length) { const { m } = rest[k++], d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=${INFO}`).catch(() => null);
+    const jp = (d?.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [], th = jp.filter(r => r.type === 2 || r.type === 3).map(r => ({ d: r.release_date.slice(0, 10), t: r.type, n: r.note || "" })).sort((a, b) => a.d.localeCompare(b.d));
+    rows.push({ id: m.id, title: m.title, orig: m.original_title, lang: m.original_language, first: d?.release_date || "", jp: th, pop: m.popularity, votes: m.vote_count, genres: (d?.genres || []).map(g => g.name), run: d?.runtime || 0, poster: !!m.poster_path, lewd: !!(d && (lewdTitle(d) || lewdInfo(d))), ok: !!d }); } }));
+  for (const r of rows) console.log("ROW " + JSON.stringify(r)); process.exit(0); }
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });

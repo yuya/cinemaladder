@@ -1,0 +1,17 @@
+name: probe
+on:
+  push:
+    branches: [tmp-probe]
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/fetch-year.mjs 2026
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
