@@ -286,7 +286,7 @@ $("#q").addEventListener("input", () => {
   if (!n) return ($("#sug").hidden = true);
   const local = films.filter((m) => norm(m.title).includes(n) || norm(m.original).includes(n)).slice(0, 12); sug(local, true);
   timer = setTimeout(async () => {
-    const r = await fetch("/api/search?v=2&q=" + encodeURIComponent(q)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    const r = await fetch("/api/search?v=2&year=2026&q=" + encodeURIComponent(q)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     if (s !== seq) return;
     const seen = new Set(local.map((m) => m.id)); for (const m of r) if (!byId.has(m.id)) byId.set(m.id, m);
     sug([...local, ...r.filter((m) => !seen.has(m.id))].slice(0, 20));
