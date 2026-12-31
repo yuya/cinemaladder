@@ -15,6 +15,7 @@
   --accent: #b4233c;
   --accent-soft: #f8e4e8;
   --sk: #e6e6ec;
+  --tmdb: brightness(0);
   --font:
     "Inter", "IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui,
     sans-serif;
@@ -35,6 +36,7 @@
     --accent: #e8607a;
     --accent-soft: #3a1d25;
     --sk: #2a2a32;
+    --tmdb: brightness(0) invert(1);
     color-scheme: dark;
   }
 }
@@ -47,10 +49,24 @@
   --accent: #e8607a;
   --accent-soft: #3a1d25;
   --sk: #2a2a32;
+  --tmdb: brightness(0) invert(1);
   color-scheme: dark;
 }
 * {
   box-sizing: border-box;
+}
+/* 出典（TMDB のロゴと決まりの文言）。ロゴ brand/tmdb.svg は TMDB の公式の配布データ。TMDB の決まりで使える白（明るい画面では黒）で見せる。形は変えない */
+.credit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tmdb {
+  flex: none;
+}
+.tmdb img {
+  display: block;
+  filter: var(--tmdb);
 }
 
 /* ===== 日本語の組版（全ページ共通） =====
