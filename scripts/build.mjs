@@ -33,6 +33,8 @@ async function instaTags() {
     const tag = typeof v === "string" ? v : v?.tag;
     if (!/^\d+$/.test(id)) throw new Error(`data/insta-tags.json：作品番号「${id}」が数字ではありません`);
     if (typeof tag !== "string" || !/^[\p{L}\p{N}_]+$/u.test(tag)) throw new Error(`data/insta-tags.json：${id} のタグ「${tag}」に、ハッシュタグに使えない文字（# や空白・記号）があります`);
+    // 作品名から記号を除いただけのタグは、表がなくても同じものになる（js/app.js）。トップページを軽く保つため、埋め込まない
+    if (typeof v === "object" && tag === (v.title || "").replace(/[^\p{L}\p{N}_]/gu, "")) continue;
     tags[id] = tag;
   }
   return tags;
