@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex">
 <script>/* 作品の並び（?t= か ?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!/[?&][tf]=./.test(location.search)&&!(location.hash==="#make"&&self!==top))location.replace("/2026best"+(location.hash==="#make"?"#rank":""))</script>
 <title>2026年の映画トップ10 - Cinemaladder</title>
-<meta name="description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
+<meta name="description" content="選んだ2026年の映画トップ10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
 <meta property="og:site_name" content="Cinemaladder">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026年の映画トップ10">
-<meta property="og:description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
+<meta property="og:description" content="選んだ2026年の映画トップ10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
 <meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -168,7 +168,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 <main id="view" class="view" hidden>
   <div class="in">
     <h1 id="vh"></h1>
-    <p class="lead">作品を押すと、レビューサイトや配信サービスを探せます。</p>
+    <p class="lead">作品を選ぶと、各レビューサイト等へのまとめが見られます。</p>
     <ol class="rank" id="vlist"></ol>
     <div class="acts"><a class="btn p" id="mine">自分のトップ10を作る</a></div>
   </div>
@@ -187,7 +187,7 @@ const I = {
 };
 const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画トップ10";
 const img = (m) => `<span class="ps">${m.poster ? `<img src="https://image.tmdb.org/t/p/w154${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
-const meta = (m) => (m.date ? m.date.slice(0, 4) + "年" : "");
+const meta = (m) => { const d = (m.date || "").split("-").map(Number); return d.length === 3 ? `${d[0]}年${d[1]}月${d[2]}日公開` : d[0] ? d[0] + "年" : ""; };
 const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");
 /* お知らせ。押せるもの（元に戻す）があるときは、次の操作まで消さない */
 let tt = 0;
