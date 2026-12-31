@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:43:00.651Z",
+ "updated": "2026-12-31T05:17:57.344Z",
  "today": "2026-12-31",
  "anchor": "2026-12-25",
  "from": "2026-11-30",
@@ -230,19 +230,19 @@
    "pop": 0.3
   },
   {
-   "id": 1759805,
-   "title": "走馬灯",
-   "original": "走馬灯",
-   "date": "2026-12-12",
-   "poster": "/8Gs1ALPgqDQw9KWvODUSUBkwPfB.jpg",
-   "pop": 0.3
-  },
-  {
    "id": 1800641,
    "title": "キセキの第九",
    "original": "キセキの第九",
    "date": "2026-12-12",
    "poster": "/vvUGRMBs9cP1r4A8oCvwqa5Sehv.jpg",
+   "pop": 0.3
+  },
+  {
+   "id": 1759805,
+   "title": "走馬灯",
+   "original": "走馬灯",
+   "date": "2026-12-12",
+   "poster": "/8Gs1ALPgqDQw9KWvODUSUBkwPfB.jpg",
    "pop": 0.3
   },
   {
@@ -516,14 +516,6 @@
    "date": "2027-01-08",
    "poster": "/jc5tri93P05ydZEF1PbuM7VVNBw.jpg",
    "pop": 2
-  },
-  {
-   "id": 1887140,
-   "title": "イルカがせめてきたぞっ",
-   "original": "イルカがせめてきたぞっ",
-   "date": "2027-01-08",
-   "poster": "/8BFCJjCQ9OMwi0h211oiCbEGZ7c.jpg",
-   "pop": 1.7
   },
   {
    "id": 1520395,
