@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8">
+<!-- ダイヤルの汚れの絵（brand/dial-wear.webp、1120×1120）の元。Chrome で開くと window.out に PNG の data URL ができる（README を参照）。
+     左上＝車輪、右上＝腕、左下＝台座、右下の左上 148px＝つまみのくすみ -->
+<canvas id="c" width="1120" height="1120"></canvas>
+<script src="../dial-2d.js"></script>
+<script>
+const put = Dial2D(), g = document.getElementById("c").getContext("2d");
+g.drawImage(put.w, 0, 0); g.drawImage(put.a, 560, 0); g.drawImage(put.p, 0, 560); g.drawImage(put.k, 560, 560);
+window.out = document.getElementById("c").toDataURL("image/png");
+</script>
