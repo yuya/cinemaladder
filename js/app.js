@@ -569,7 +569,7 @@ function bestHTML() {
     mo = now.getMonth(),
     by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0;
   return by === 2026
-    ? `<a class="bestcard" href="/flow"><img src="/brand/og-flow.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画トップ10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
+    ? `<a class="bestcard" href="/2026best"><img src="/brand/og-flow.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画トップ10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
     : "";
 }
 function trendHTML() {

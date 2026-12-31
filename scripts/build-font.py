@@ -51,7 +51,7 @@ def ranges(cs):
 
 
 def main(src):
-    text = "".join(open(os.path.join(ROOT, p), encoding="utf8").read() for p in ("flow.html", "best.html"))
+    text = "".join(open(os.path.join(ROOT, p), encoding="utf8").read() for p in ("2026best.html", "best.html"))
     text += "".join(m["title"] for m in json.load(open(os.path.join(ROOT, "data/year-2026.json"), encoding="utf8")))
     common = {ord(c) for c in text if ord(c) > 32} | {32, 0x3000} | set(range(0x21, 0x7F)) | set(range(0xA0, 0x180)) | set(range(0x2010, 0x2040)) | set(range(0x3000, 0x3100)) | set(range(0xFF01, 0xFFE0))
     sjis = set()
