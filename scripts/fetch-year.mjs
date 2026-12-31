@@ -137,7 +137,8 @@ console.log("Wikipedia にないので外した作品：" + pool.filter(c => !us
   await Promise.all(Array.from({ length: 8 }, async () => { while (k < rest.length) { const { m } = rest[k++], d = await get(`/movie/${m.id}?language=ja-JP&append_to_response=${INFO}`).catch(() => null);
     const jp = (d?.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [], th = jp.filter(r => r.type === 2 || r.type === 3).map(r => ({ d: r.release_date.slice(0, 10), t: r.type, n: r.note || "" })).sort((a, b) => a.d.localeCompare(b.d));
     rows.push({ id: m.id, title: m.title, orig: m.original_title, lang: m.original_language, first: d?.release_date || "", jp: th, pop: m.popularity, votes: m.vote_count, genres: (d?.genres || []).map(g => g.name), run: d?.runtime || 0, poster: !!m.poster_path, lewd: !!(d && (lewdTitle(d) || lewdInfo(d))), ok: !!d }); } }));
-  for (const r of rows) console.log("ROW " + JSON.stringify(r)); process.exit(0); }
+  for (const r of rows) console.log("ROW " + JSON.stringify(r)); console.log("ROWS " + rows.length + " " + rest.length); }
+if (0) {
 out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });
@@ -148,3 +149,4 @@ await writeFile(NO, JSON.stringify([...no, ...out.map(m => m.id).filter(id => !h
 const per = {};
 for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
 console.log(`${YEAR}年：${out.length}本`, per);
+}
