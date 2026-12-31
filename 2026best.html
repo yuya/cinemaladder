@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
 <!-- 今年の映画ベスト10を選ぶページ（README の「ベスト10のページ」を参照）。このファイルを直接直す（npm run build の対象外）。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
+<script>if(/Twitter for iPhone\//.test(navigator.userAgent))document.documentElement.classList.add("xapp")</script>
 <style>
 /* いまどの段階か（1 作品を選ぶ › 2 仕上げる）。高さを作品に回すため、ヘッダーの中に置く（ロゴはマークだけ） */
 .steps{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;height:44px;margin:0;padding:0;list-style:none;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
@@ -34,10 +35,11 @@
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
 
 :root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","LINE Seed JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+/* X のアプリ内ブラウザは、時計の下からページを出しているのに上の余白の値も渡してくるので、二重に空く */.xapp{--sat:0px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{touch-action:manipulation}.zm,.zm *{touch-action:auto!important}/* 続けて押したときに、ブラウザ標準の拡大が働かないように（2本指の拡大は残す） */
-body{margin:0;touch-action:manipulation;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;touch-action:manipulation;display:flex;flex-direction:column;height:100dvh;min-height:500px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -192,6 +194,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 出典。下の余白（ホームバーの分）はここで取るので、ダイヤルの段では取らない */
 .cr{flex:none;display:flex;justify-content:center;align-items:center;gap:8px;margin:0;padding:0 8px max(7px,calc(var(--sab) - 6px));background:#17171c;color:#a9a9b5;font:400 9px/1.3 var(--jp);white-space:nowrap}.cr a{position:relative;display:block;color:inherit;text-decoration:none}.cr a::before{content:"";position:absolute;inset:-8px 0}.cr img{display:block;filter:brightness(0) invert(1)}#dk{--sab:0px}
 @media(max-height:640px){.ly{padding:4px 8px 5px}.ly button{height:46px;gap:2px}.ly svg{width:18px;height:23px}.hd{height:calc(42px + var(--sat))}#fin{top:calc(var(--sat) + 5px)}#tb{top:calc(var(--sat) + 4px)}#yr{height:54px}.ti{height:42px}#wh{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(8px + var(--sab))}.rank #dk{min-height:calc(72px + var(--sab));padding:0 0 var(--sab)}.rank .sd{bottom:calc(8px + var(--sab))}}
+/* とても低い画面（アプリ内ブラウザ・小さい iPhone）：ダイヤルと点の表を少し小さくして、カバーに回す */@media(max-height:620px) and (max-width:699px){#wh{--w:min(54vw,22vh,310px)!important}#dk{padding-top:9px;padding-bottom:6px}#yr{height:46px}}
 @media(max-width:374px){.steps{gap:4px;font-size:11px}.steps button{gap:3px;white-space:nowrap}.steps i{width:16px;height:16px}.hd{padding-inline:0}.hd .ic{width:38px}.logo{width:38px}#tb{right:4px;padding:0 6px 0 5px;gap:2px;font-size:10px}#tb svg{width:13px;height:13px}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}/* 上の帯・月・見出しも、下のボタンと同じ幅にそろえる */.hd{padding-inline:calc(50% - 279px)}#tb,#fin{right:calc(50% - 268px)}.tn{padding-inline:calc(50% - 268px)}.tn label{max-width:none}#mo{left:calc(50% - 268px)}.tr{padding-right:calc(50% - 268px)}#fd{padding-inline:calc(50% - 268px)}#fx{margin-right:-11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
