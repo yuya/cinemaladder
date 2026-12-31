@@ -64,9 +64,9 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .frm::before,.frm::after{content:"";position:absolute;left:-3px;right:-3px;height:6px;background:repeating-linear-gradient(90deg,var(--cream) 0 9px,#0000 9px 19px)}.frm::before{top:-11px}.frm::after{bottom:-11px}
 .flash{z-index:17;background:#fff;border-radius:5px}
 /* 題名はいつも1行・同じ高さ（作品が変わるたびに上下が動かないように）。長い題名は fit() で小さくし、入りきらなければ … にする */
-.ti{position:relative;z-index:3;flex:none;height:54px;padding:0 16px;text-align:center;overflow:visible}
+.ti{position:relative;z-index:3;flex:none;height:47px;padding:0 16px;text-align:center;overflow:visible}
 #tt{margin:0;height:27px;font:700 18px/27px var(--jp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#dl{margin:0;height:20px;font-size:13px;line-height:20px;white-space:nowrap}#dt{opacity:.85}
+#dl{margin:-5px 0 0;height:20px;font-size:13px;line-height:20px;white-space:nowrap}#dt{opacity:.85}
 /* フィルム：選んだ10本 */
 #film{position:relative;z-index:4;background:#17171c;padding:10px 6px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background-image:radial-gradient(circle,#0000 0,#0000 0),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px),repeating-linear-gradient(90deg,#fff4e3 0 6px,#0000 6px 13px);background-size:auto,100% 4px,100% 4px;background-position:0 0,3px 3px,3px calc(100% - 3px);background-repeat:no-repeat}
 #film button{aspect-ratio:2/3;max-height:74px;width:100%;border-radius:3px;background:#33333d center/cover;color:#8f8f9c;font:700 13px/1 var(--num);position:relative;overflow:hidden}
@@ -138,7 +138,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #res{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;align-content:start}
 #res button{text-align:left;font-size:13px;line-height:1.3}#res img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#33333d;display:block;margin-bottom:4px}
 /* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
-#yr{position:relative;z-index:3;width:min(100%,680px);height:70px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
+#yr{position:relative;z-index:3;width:min(100%,680px);height:71px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
 #yr canvas{display:block;width:100%;height:100%}
 /* ===== ステップ2：上に画像のプレビュー、下に入れ替え ===== */
 .pw{display:none}.rank .pw{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2}.rank #st>:not(.pw){display:none}.rank #st{background:#26262e!important}.rank #st::after{display:none}
@@ -159,7 +159,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 空きコマの＋と、作品を足す板 */
 .rank #film button.add{opacity:1;background:#26262e;border:1.5px dashed #6d6d7a;color:#fff;cursor:pointer}.rank #film button.add::before{content:"";width:24px;height:24px;background:linear-gradient(#fff,#fff) 50%/100% 2.5px no-repeat,linear-gradient(#fff,#fff) 50%/2.5px 100% no-repeat}.rank #film button.add:active{background:#3f3f49}
 #ad{position:fixed;inset:0;z-index:12;background:#000a;display:flex;align-items:flex-end;justify-content:center;color:#fff}#ad>div{width:100%;max-width:700px;height:min(84dvh,680px);display:flex;flex-direction:column;background:#26262e;border-radius:20px 20px 0 0;overflow:hidden;animation:up .34s cubic-bezier(.2,.9,.3,1)}
-.ah{flex:none;display:flex;align-items:center;height:52px;padding:0 6px 0 18px;font-size:17px}.ah b{flex:1}#ab{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:calc(16px + var(--sab))}#ab>*{flex:none}#ab #cf{flex:1;align-self:stretch;min-height:0}#ab .ti{align-self:stretch}#ab #yr{display:block!important}#ab #wh{display:block!important;--w:min(48vw,25dvh,210px)!important;margin-top:10px}
+.ah{flex:none;display:flex;align-items:center;height:52px;padding:0 6px 0 18px;font-size:17px}.ah b{flex:1}#ab{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:calc(16px + var(--sab))}#ab>*{flex:none}#ab #cf{flex:1;align-self:stretch;min-height:0}#ab .ti{align-self:stretch}#ab #yr{display:block!important}#ab #wh{display:block!important;--w:min(48vw,25dvh,210px)!important;margin-top:0}
 /* プレビューの案内と虫めがね：画像と同じ大きさの透明な枠を重ね、枠のすぐ上と、右下の角に置く */
 #pv{padding-top:26px;padding-bottom:12px;margin-top:4px}#pv>*{grid-area:1/1}.ov{position:relative;pointer-events:none;transition:width .45s cubic-bezier(.2,1,.3,1),height .45s cubic-bezier(.2,1,.3,1)}
 .ov p,.zo p{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin:0 0 7px;font-size:12px;line-height:1.3;color:#ffffffd9;white-space:nowrap}
@@ -177,7 +177,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 出典。下の余白（ホームバーの分）はここで取るので、ダイヤルの段では取らない */
 .cr{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin:0;padding:0 14px max(7px,calc(var(--sab) - 6px));background:#17171c;color:#a9a9b5;font:400 10px/1.3 var(--jp)}.cr img{display:block;filter:brightness(0) invert(1)}.cr span{max-width:250px}#dk{--sab:0px}
 @media(min-width:700px){.cr span{max-width:none}}
-@media(max-height:640px){.ly{padding:4px 8px 5px}.ly button{height:46px;gap:2px}.ly svg{width:18px;height:23px}.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(8px + var(--sab))}.rank #dk{min-height:calc(72px + var(--sab));padding:0 0 var(--sab)}.rank .sd{bottom:calc(8px + var(--sab))}}
+@media(max-height:640px){.ly{padding:4px 8px 5px}.ly button{height:46px;gap:2px}.ly svg{width:18px;height:23px}.hd{height:calc(42px + var(--sat))}#yr{height:54px}.ti{height:42px}#wh{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(8px + var(--sab))}.rank #dk{min-height:calc(72px + var(--sab));padding:0 0 var(--sab)}.rank .sd{bottom:calc(8px + var(--sab))}}
 @media(max-width:374px){.steps{gap:4px;font-size:11px}.steps button{gap:3px;white-space:nowrap}.steps i{width:16px;height:16px}.hd{padding-inline:0}.hd .ic{width:38px}.logo{width:38px}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -466,15 +466,16 @@ const yr=$("#yr"),cv=$("#yr canvas"),DAY=864e5,Y0=Date.UTC(2026,0,1),OFF=(new Da
 const wkOf=m=>m.date?.startsWith("2026")?Math.floor(((Date.parse(m.date)-Y0)/DAY+OFF)/7):-1,wkDay=w=>new Date(Math.max(Y0,Y0+(w*7-OFF)*DAY));
 let W=[],WN=0;
 function group(){W=Array.from({length:NW},()=>[]);all.forEach((m,i)=>W[wkOf(m)]?.push(i));WN=all.length}
+/* gap は月の文字とフィルムの間。フィルムとダイヤルの間と同じくらいに見せる。今の週の帯は、いちばん多い週より1段低い（多い週だけ上にはみ出す） */
 function weeks(){if(mode!=="pick"||!all.length)return;if(WN!==all.length)group();
   const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(3,devicePixelRatio||1),x=cv.getContext("2d");if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
-  x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);const cw=w/NW,base=h-20,ph=Math.min(cw,6.4),rows=Math.floor((base-6)/ph),per=Math.max(1,Math.ceil(Math.max(...W.map(a=>a.length))/rows)),now=wkOf(all[cur]||{});
+  x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);const cw=w/NW,gap=h>60?11:8,base=h-20-gap,ph=Math.min(cw,6.4),rows=Math.floor((base-1)/ph),per=Math.max(1,Math.ceil(Math.max(...W.map(a=>a.length))/rows)),now=wkOf(all[cur]||{});
   const dot=(cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
-  if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();x.roundRect(now*cw-1,0,cw+2,base+2,3);x.fill()}
+  if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();const bh=Math.min(base,(rows-1)*ph+5);x.roundRect(now*cw-1,base-bh,cw+2,bh+2,3);x.fill()}
   const top=[];W.forEach((a,k)=>{const cx=(k+.5)*cw;for(let j=0;j*per<a.length;j++){const g=a.slice(j*per,j*per+per),cy=base-ph*(j+.5);dot(cx,cy,ph*.31,k===now?"#fff":"#ffffff80");if(g.some(i=>isIn(all[i])))top.push([cx,cy,ph*.55,"#ffd23f"]);if(g.includes(cur))top.push([cx,cy,ph*.75,"#ffffff55"],[cx,cy,ph*.46,g.some(i=>isIn(all[i]))?"#ffd23f":"#fff"])}});
   top.forEach(d=>dot(...d));
   x.font='700 11px "Oswald","LINE Seed JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
-  for(let i=1;i<=12;i++){const mid=(Date.UTC(2026,i-1,15)-Y0)/DAY;x.fillStyle=i===mo?"#fff":"#ffffffa6";const X=((mid+OFF)/7)*cw;x.font='700 11px "Oswald","LINE Seed JP",sans-serif';const a=x.measureText(i).width;x.fillText(i,X-4,h-4);x.font='700 8.5px "LINE Seed JP",sans-serif';x.fillText("月",X+a/2+1.2,h-4)}
+  for(let i=1;i<=12;i++){const mid=(Date.UTC(2026,i-1,15)-Y0)/DAY;x.fillStyle=i===mo?"#fff":"#ffffffa6";const X=((mid+OFF)/7)*cw;x.font='700 11px "Oswald","LINE Seed JP",sans-serif';const a=x.measureText(i).width;x.fillText(i,X-4,h-4-gap);x.font='700 8.5px "LINE Seed JP",sans-serif';x.fillText("月",X+a/2+1.2,h-4-gap)}
   yr.setAttribute("aria-valuemax",NW);yr.setAttribute("aria-valuenow",now+1);if(now>=0)yr.setAttribute("aria-valuetext",wkText(now))}
 const wkText=w=>{const d=wkDay(w);return`${d.getUTCMonth()+1}月${d.getUTCDate()}日からの週・${W[w].length}本`};
 function toWeek(w,k){const a=W[w];if(!a?.length)return;to(a.reduce((b,i)=>(all[i].s||0)>(all[b].s||0)?i:b,a[0]),k)}
