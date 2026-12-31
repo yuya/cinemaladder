@@ -4,18 +4,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>/* 作品の並び（?t= か ?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!/[?&][tf]=./.test(location.search)&&!(location.hash==="#make"&&self!==top))location.replace("/2026best"+(location.hash==="#make"?"#rank":""))</script>
-<title>2026年の映画トップ10 - Cinemaladder</title>
-<meta name="description" content="選んだ2026年の映画トップ10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
+<title>2026年の映画ベスト10 - Cinemaladder</title>
+<meta name="description" content="選んだ2026年の映画ベスト10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
 <meta property="og:site_name" content="Cinemaladder">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2026年の映画トップ10">
-<meta property="og:description" content="選んだ2026年の映画トップ10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
-<meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta property="og:title" content="2026年の映画ベスト10">
+<meta property="og:description" content="選んだ2026年の映画ベスト10です。作品を選ぶと、各レビューサイト等へのまとめが見られます。">
+<meta property="og:image" content="https://cinemaladder.com/brand/og-best10.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026年の映画トップ10を選ぶ">
+<meta property="og:image:alt" content="2026年の映画ベスト10を選ぶ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta name="twitter:image" content="https://cinemaladder.com/brand/og-best10.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
-<!-- 選んだトップ10の共有ページ（/best?t=短い文字列。前の形の ?y=2026&f=番号-番号… も開ける）と、保存する画像の描き手（2026best.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
+<!-- 選んだベスト10の共有ページ（/best?t=短い文字列。前の形の ?y=2026&f=番号-番号… も開ける）と、保存する画像の描き手（2026best.html が #make を付けて中で開く）。このファイルを直接直す（README の「ベスト10のページ」を参照） -->
 <style>
 
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
@@ -170,7 +170,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
     <h1 id="vh"></h1>
     <p class="lead">作品を選ぶと、各レビューサイト等へのまとめが見られます。</p>
     <ol class="rank" id="vlist"></ol>
-    <div class="acts"><a class="btn p" id="mine">自分のトップ10を作る</a></div>
+    <div class="acts"><a class="btn p" id="mine">自分のベスト10を作る</a></div>
   </div>
 </main>
 <p class="in foot"><a class="tmdb" href="https://www.themoviedb.org" target="_blank" rel="noopener" aria-label="TMDB"><img src="/brand/tmdb.svg" alt="" width="31" height="22" loading="lazy"></a><span>作品情報とポスター画像はTMDBから取得しています。<span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span></p>
@@ -185,7 +185,7 @@ const P = new URLSearchParams(location.search), YEAR = "2026", MAX = 10;
 const I = {
   grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
 };
-const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画トップ10";
+const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画ベスト10";
 const img = (m) => `<span class="ps">${m.poster ? `<img src="https://image.tmdb.org/t/p/w154${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const meta = (m) => { const d = (m.date || "").split("-").map(Number); return d.length === 3 ? `${d[0]}年${d[1]}月${d[2]}日公開` : d[0] ? d[0] + "年" : ""; };
 const norm = (s) => (s || "").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s\p{P}\p{S}]/gu, "");
@@ -301,11 +301,11 @@ let style = "grid", ratio = "wide", blob = null, run = 0;
 try { style = localStorage.getItem("cl_best_style2") || style; } catch (e) {}
 const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5"/>`;
 const LAYS = [
-  ["grid", "ギャラリー", "トップ10", [0, 1, 2, 3, 4].map((i) => R(8 + i * 16, 7, 12, 18) + R(8 + i * 16, 33, 12, 18)).join("")],
-  ["only", "大きく3枚のみ", "トップ3", R(4, 5, 27, 41) + R(32.500, 5, 27, 41) + R(61, 5, 27, 41) + R(4, 50, 30, 3)],
-  ["three", "大きく3枚", "トップ10", R(6, 5, 23, 34) + R(33, 5, 23, 34) + R(60, 5, 23, 34) + [0, 1, 2, 3, 4].map((i) => R(6 + i * 16, 43, 13, 3.500) + R(6 + i * 16, 49, 13, 3.500)).join("")],
-  ["big", "1位を大きく", "トップ10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
-  ["text", "リスト", "トップ10", [0, 1, 2, 3, 4].map((i) => R(7, 8 + i * 9.500, 26, 3.500) + R(36, 6 + i * 9.500, 5, 7.500) + R(50, 8 + i * 9.500, 26, 3.500) + R(79, 6 + i * 9.500, 5, 7.500)).join("")],
+  ["grid", "ギャラリー", "ベスト10", [0, 1, 2, 3, 4].map((i) => R(8 + i * 16, 7, 12, 18) + R(8 + i * 16, 33, 12, 18)).join("")],
+  ["only", "大きく3枚のみ", "ベスト3", R(4, 5, 27, 41) + R(32.500, 5, 27, 41) + R(61, 5, 27, 41) + R(4, 50, 30, 3)],
+  ["three", "大きく3枚", "ベスト10", R(6, 5, 23, 34) + R(33, 5, 23, 34) + R(60, 5, 23, 34) + [0, 1, 2, 3, 4].map((i) => R(6 + i * 16, 43, 13, 3.500) + R(6 + i * 16, 49, 13, 3.500)).join("")],
+  ["big", "1位を大きく", "ベスト10", R(5, 8, 27, 41) + [0, 1, 2, 3, 4].map((i) => R(36 + i * 10.500, 8, 8.500, 18) + (i < 4 ? R(36 + i * 10.500, 30, 8.500, 18) : "")).join("")],
+  ["text", "リスト", "ベスト10", [0, 1, 2, 3, 4].map((i) => R(7, 8 + i * 9.500, 26, 3.500) + R(36, 6 + i * 9.500, 5, 7.500) + R(50, 8 + i * 9.500, 26, 3.500) + R(79, 6 + i * 9.500, 5, 7.500)).join("")],
 ];
 if (!LAYS.some((l) => l[0] === style)) style = "grid";
 $("#lays").innerHTML = LAYS.map(([k, n, t, g]) => `<button type="button" data-s="${k}"><svg viewBox="0 0 92 58" aria-hidden="true">${g}</svg>${n}<small>${t}</small></button>`).join("");
@@ -318,7 +318,7 @@ async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, heading(y).replace("トップ", "TOP")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`500 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), document.fonts.load(`600 30px Oswald`, "0123456789")]).catch(() => {});
+  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, heading(y).replace("ベスト", "BEST")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`500 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), document.fonts.load(`600 30px Oswald`, "0123456789")]).catch(() => {});
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
@@ -330,7 +330,7 @@ async function render() {
   const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
   /* 背景：黒に近いグレーから、右下の真っ黒へ斜めに */
   { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2f3030"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
-  const M = wide ? 48 : 60, head = heading(y).replace("トップ10", style === "only" ? "TOP3" : "TOP10"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
+  const M = wide ? 48 : 60, head = heading(y).replace("ベスト10", style === "only" ? "BEST3" : "BEST10"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
   /* タイトル・ロゴ・出典の大きさは、いつも 4：2：1。size はタイトルの大きさ */
   const wide2 = (f, t) => { c.font = f; return c.measureText(t).width; };
   /* ロゴと、その下の出典。x は右端、yy は出典の下端 */

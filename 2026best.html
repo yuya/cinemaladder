@@ -2,27 +2,27 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>2026年の映画トップ10を選ぶ - Cinemaladder</title>
-<meta name="description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
+<title>2026年の映画ベスト10を選ぶ - Cinemaladder</title>
+<meta name="description" content="2026年に日本で公開された映画から、ダイヤルを回してベスト10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
 <link rel="canonical" href="https://cinemaladder.com/2026best">
 <meta property="og:site_name" content="Cinemaladder">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cinemaladder.com/2026best">
-<meta property="og:title" content="2026年の映画トップ10を選ぶ">
-<meta property="og:description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
-<meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta property="og:title" content="2026年の映画ベスト10を選ぶ">
+<meta property="og:description" content="2026年に日本で公開された映画から、ダイヤルを回してベスト10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
+<meta property="og:image" content="https://cinemaladder.com/brand/og-best10.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026年の映画トップ10を選ぶ">
+<meta property="og:image:alt" content="2026年の映画ベスト10を選ぶ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cinemaladder.com/brand/og-flow.jpg">
+<meta name="twitter:image" content="https://cinemaladder.com/brand/og-best10.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
-<!-- 今年の映画トップ10を選ぶページ（README の「トップ10のページ」を参照）。このファイルを直接直す（npm run build の対象外）。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
+<!-- 今年の映画ベスト10を選ぶページ（README の「ベスト10のページ」を参照）。このファイルを直接直す（npm run build の対象外）。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
 /* いまどの段階か（1 作品を選ぶ › 2 仕上げる）。高さを作品に回すため、ヘッダーの中に置く（ロゴはマークだけ） */
 .steps{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;height:44px;margin:0;padding:0;list-style:none;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
@@ -195,7 +195,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 </style>
 <header class="hd"><a class="logo" href="/" aria-label="Cinemaladderトップへ"><span class="name"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#141418"/><path d="M15.75 26Q13.79 26 12.07 25.22Q10.35 24.44 9.05 23.07Q7.75 21.69 7.01 19.88Q6.27 18.07 6.27 16Q6.27 13.92 7.01 12.11Q7.75 10.3 9.05 8.93Q10.35 7.56 12.07 6.78Q13.79 6 15.75 6Q18.09 6 20.06 7.08Q22.03 8.16 23.33 9.97L19.93 11.79Q19.17 10.89 18.08 10.34Q16.99 9.8 15.75 9.8Q14.58 9.8 13.55 10.28Q12.51 10.77 11.73 11.62Q10.95 12.47 10.51 13.59Q10.08 14.71 10.08 16Q10.08 17.28 10.51 18.4Q10.95 19.52 11.74 20.37Q12.52 21.23 13.55 21.71Q14.58 22.2 15.75 22.2Q17 22.2 18.09 21.65Q19.17 21.1 19.93 20.19L23.33 22.03Q22.03 23.83 20.06 24.91Q18.09 26 15.75 26Z" fill="#FFFFFF"/><rect x="22.13" y="6" width="3.6" height="20" fill="#E8607A"/></svg></span></a><ol class="steps" aria-label="作る流れ"><li><button data-go="pick"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8.69 13.46V6.36Q8.57 6.43 8.42 6.49Q8.26 6.56 8.09 6.63Q7.92 6.7 7.76 6.77Q7.6 6.83 7.47 6.9V5.54Q7.59 5.47 7.81 5.35Q8.03 5.24 8.29 5.1Q8.54 4.95 8.76 4.8Q8.98 4.66 9.09 4.54H10.53V13.46Z"/></svg><b>1</b></i>作品を選ぶ</button></li><li><button data-go="rank"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.56 13.52V12.22L8.7 8.94Q8.94 8.58 9.15 8.24Q9.37 7.89 9.51 7.54Q9.64 7.19 9.64 6.81Q9.64 6.42 9.49 6.23Q9.34 6.05 9.07 6.05Q8.77 6.05 8.61 6.21Q8.44 6.38 8.38 6.65Q8.32 6.93 8.32 7.27V7.71H6.54V7.23Q6.54 6.44 6.79 5.82Q7.05 5.2 7.6 4.84Q8.15 4.48 9.04 4.48Q10.24 4.48 10.85 5.11Q11.46 5.73 11.46 6.84Q11.46 7.38 11.29 7.84Q11.12 8.3 10.84 8.74Q10.56 9.17 10.24 9.64L8.61 12.07H11.22V13.52Z"/></svg><b>2</b></i>仕上げる</button></li></ol><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button id="fin" type="button" aria-label="並べ替えを終える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></header>
 <div id="st"><i id="bg"></i>
-  <div class="tr"><h1>2026年の映画トップ10</h1><p id="cnt" hidden><span id="cn"></span><button id="reset">リセット</button></p></div>
+  <div class="tr"><h1>2026年の映画ベスト10</h1><p id="cnt" hidden><span id="cn"></span><button id="reset">リセット</button></p></div>
   <div id="mo" aria-hidden="true"></div>
   <div id="cf"></div>
   <div class="ti" aria-live="polite"><p id="tt"></p><p id="dl"><span id="dt"></span><span id="of"><button type="button">作品詳細</button></span></p></div>
@@ -385,7 +385,7 @@ big:i=>i?over(60+((i<5?i-1:i-5)*195.2),i<5?646:979,179.2,79,17):{p:[60,50,360],n
 wide:{three:i=>mini("wide",i,i<3?[48+i*379,22,312,130]:0),grid:i=>under(44+(i%5)*225,20+(i/5|0)*302,161,14),only:i=>i<3?over(48+i*372,18,360,150):{p:[900,600,40],off:1,n:[0,0,10]},big:i=>i?over(410+((i<5?i-1:i-5)*151.2),i<5?44:332.2,137.2,60,14):{p:[48,44,320],num:[34,150],c:[122,564,246,24]},list:i=>row(48+(i/5|0)*574,92+(i%5)*103.6,103.6,46,28,530)}};
 /* 作品名の行と、順位・作品名の置き場所を決める。.952 と .984 は、Oswald（行の高さ1）と Compl JP（1.3）の、箱の上端からベースラインまで */
 const lay=(q,t,i)=>{const o={};if(!q.c)return o;let[x,b,w,f]=q.c;if(q.at){const n=Titles.num(i,f);x+=n;w-=n}o.l=Titles.wrap(t,w,f);let N=b+f*(q.at?Titles.GAL:Titles.DROP);if(q.up){N=Titles.midN(b,q.num[1]);b=Titles.midT(b,f,o.l.length)}o.c=[x,b-f*.984,f];if(q.num)o.n=[q.num[0],N-q.num[1]*.952,q.num[1]];return o};
-const HEAD={tall:{grid:[74,{right:44,top:40},{right:134,top:40},1],only:[88,{left:60,top:1120},{right:60,top:1232}],big:[45,{right:60,top:646},{right:172,top:646},2],three:[42,{left:24,top:1290},{right:24,top:1294}],list:[60,{left:60,top:44},{right:60,top:50}]},wide:{grid:[36,{right:16,top:20},{right:19,bottom:20},1],only:[44,{left:48,top:570},{right:48,top:574}],big:[34,{right:48,top:44},{right:132,top:44},2],three:[36,{right:20,top:22},{right:23,bottom:24},1],list:[44,{left:48,top:26},{right:48,top:32}]}};
+const HEAD={tall:{grid:[70.4,{right:44,top:40},{right:130,top:40},1],only:[92,{left:60,top:1118},{right:60,top:1228}],big:[43.5,{right:60,top:646},{right:168,top:646},2],three:[42,{left:24,top:1290},{right:24,top:1294}],list:[60,{left:60,top:44},{right:60,top:50}]},wide:{grid:[36,{right:16,top:20},{right:19,bottom:20},1],only:[44,{left:48,top:570},{right:48,top:574}],big:[33.3,{right:48,top:44},{right:130,top:44},2],three:[36,{right:20,top:22},{right:23,bottom:24},1],list:[44,{left:48,top:26},{right:48,top:32}]}};
 const SZ={tall:[1080,1350],wide:[1200,630]};
 function Board(wrap,s,o={}){   // s＝{o:作品の並び, k:レイアウト, r:縦横}
   const bd=h('<div class="bd"><div class="tt"></div><div class="sn">Cinema<em>ladder</em><small>Source: TMDB</small></div></div>'),els=new Map(),emp=[];let mns=[];wrap.append(bd);let g=null,rr=null,rt,xk="";const u=v=>v/SZ[s.r][0]*100+"cqw",key=()=>o.k||s.k;
@@ -398,7 +398,7 @@ function Board(wrap,s,o={}){   // s＝{o:作品の並び, k:レイアウト, r:�
     const z=p.f/q.f;X=p.ax===q.ax?X+(p.x-q.x)*U:0;Y=p.ay===q.ay?Y+(p.y-q.y)*U:0;/* 基準の辺が変わった向きには滑らせない */const n=e._a=e.animate([{transform:`translate(calc(${X}px + ${((q.r||0)-(p.r||0)*z)*100}%),${Y}px) scale(${z*k})`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,1,.3,1)"});n.onfinish=()=>{if(e._a===n)e._a=null}};
   const box=(e,a,z,U)=>{const c={};for(const p of["left","right","top","bottom"])c[p]=a[p]==null?"auto":u(a[p]);st(e,{...c,fontSize:u(z),transformOrigin:(a.right==null?"0 ":"100% ")+(a.bottom==null?"0":"100%")});mv(e,{x:a.right==null?a.left:-a.right,y:a.bottom==null?a.top:-a.bottom,f:z,ax:a.right==null,ay:a.bottom==null},U)};
   const api={el:bd,draw(pop){const[W,H]=SZ[s.r],k=key(),P=POS[s.r][k];if(rr&&rr!==s.r){bd.classList.add("rs");clearTimeout(rt);rt=setTimeout(()=>bd.classList.remove("rs"),480)}const U=rr&&!RM&&!bd.classList.contains("rs")?bd.offsetWidth/W:0;rr=s.r;bd.style.width=o.full?`min(100cqw,${W/H*100}cqh)`:`min(94cqw,${W/H*97}cqh)`;bd.style.height=o.full?`min(${H/W*100}cqw,100cqh)`:`min(${H/W*94}cqw,97cqh)`;
-      const[z,a,b,v]=HEAD[s.r][k],tt=bd.children[0],sg=bd.children[1];tt.className="tt"+(v?" vt":"");sg.className="sn"+(v?" vt":"");st(sg,{textAlign:v?"":"right"});html(tt,"2026年の"+(v===2?"<br>":"")+"映画TOP"+(k==="only"?3:10));box(tt,a,z,U);box(sg,b,z/2,U);
+      const[z,a,b,v]=HEAD[s.r][k],tt=bd.children[0],sg=bd.children[1];tt.className="tt"+(v?" vt":"");sg.className="sn"+(v?" vt":"");st(sg,{textAlign:v?"":"right"});html(tt,"2026年の"+(v===2?"<br>":"")+"映画BEST"+(k==="only"?3:10));box(tt,a,z,U);box(sg,b,z/2,U);
       for(const[id,e]of els)if(!s.o.includes(id)){e.remove();els.delete(id)}
       s.o.forEach((id,i)=>{let e=els.get(id);if(!e){e=h(`<div class="t"><i>${PO(id)}</i><span></span><b></b></div>`);e.dataset.id=id;els.set(id,e);bd.append(e);if(pop===id)e.classList.add("pop")}
         const q=P(i),[I,C,N]=e.children;st(e,{opacity:q.off?"0":"1"});st(I,{pointerEvents:q.off?"none":""});html(N,i+1+"");
@@ -446,14 +446,14 @@ function zoom(img){const e=h('<div class="zo" role="dialog" aria-label="画像�
   e.querySelector("button").onclick=off;e.off=off;put();e.querySelector("button").focus({preventScroll:true})}
 $("#pv").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();zoom()}};
 /* 保存や共有が終わったら：板を閉じて知らせを出し、次の行き先を2つ出す。共有の画面を閉じただけ（取り消し）のときは何もしない */
-function done(t,link){document.querySelector(".sv [data-c]")?.click();note(t);const e=h('<div class="sv fin"><div role="dialog" aria-label="つぎにすること"><h2>トップ10ができました</h2><button class="m" data-s>シェアする</button><button data-n>もう一度作成する</button><a href="/">Cinemaladderのトップへ</a><button data-c>この画面に戻る</button></div></div>');document.body.append(e);e.querySelector("[data-s]").focus({preventScroll:true});
+function done(t,link){document.querySelector(".sv [data-c]")?.click();note(t);const e=h('<div class="sv fin"><div role="dialog" aria-label="つぎにすること"><h2>ベスト10ができました</h2><button class="m" data-s>シェアする</button><button data-n>もう一度作成する</button><a href="/">Cinemaladderのトップへ</a><button data-c>この画面に戻る</button></div></div>');document.body.append(e);e.querySelector("[data-s]").focus({preventScroll:true});
   e.onclick=q=>{const b=q.target.closest("button,a");if(b?.matches("a"))return;if(b?.hasAttribute("data-s"))return link(b);if(b?.hasAttribute("data-n")){e.remove();document.querySelector(".nt")?.remove();return $("#reset").click()}if(q.target===e||b?.hasAttribute("data-c"))e.remove()}}
 function note(t){document.querySelector(".nt")?.remove();const e=h('<div class="nt" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span></span></div>');e.lastChild.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
 function share(){save();const e=h('<div class="sv"><div role="dialog" aria-label="画像を保存"><h2>画像を保存</h2><div class="im">画像を作っています…</div><button class="m" disabled>写真に保存・共有</button><button data-l disabled>リンクを共有</button><button data-c>閉じる</button></div></div>'),m=e.querySelector(".m"),l=e.querySelector("[data-l]");let B,U;document.body.append(e);const sh=(d,alt)=>navigator.share?navigator.share(d).catch(()=>{}):alt();
   make(s).then(b=>{B=new Blob([b],{type:"image/png"});U=URL.createObjectURL(B);e.querySelector(".im").innerHTML=`<button type="button" class="zi" aria-label="できた画像を大きく見る"><img src="${U}" alt="できた画像"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></i></button>`;m.disabled=false}).catch(()=>{e.querySelector(".im").textContent="画像を作れませんでした。閉じてもう一度お試しください。"}).finally(()=>l.disabled=false);   // リンクの共有にも画像を付けるので、できるまで待つ（作れなかったときはリンクだけ送れる）
-  e.onclick=q=>{const b=q.target.closest("button");if(q.target===e||b?.hasAttribute("data-c")){if(U)URL.revokeObjectURL(U);return e.remove()}if(!b)return;if(b.classList.contains("zi"))return zoom(U);const f=B&&new File([B],"cinemaladder-top10-2026.png",{type:"image/png"}),fs=f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]});if(b===m){const dl=()=>h(`<a href="${U}" download="${f.name}"></a>`).click();fs?navigator.share({files:[f]}).then(()=>done("保存・共有しました",link),()=>{}):(dl(),done("画像を保存しました",link))}else link(l)};
+  e.onclick=q=>{const b=q.target.closest("button");if(q.target===e||b?.hasAttribute("data-c")){if(U)URL.revokeObjectURL(U);return e.remove()}if(!b)return;if(b.classList.contains("zi"))return zoom(U);const f=B&&new File([B],"cinemaladder-best10-2026.png",{type:"image/png"}),fs=f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]});if(b===m){const dl=()=>h(`<a href="${U}" download="${f.name}"></a>`).click();fs?navigator.share({files:[f]}).then(()=>done("保存・共有しました",link),()=>{}):(dl(),done("画像を保存しました",link))}else link(l)};
   /* 文言とリンクを送る。スマホでは画像も一緒に。送る画面のないパソコンでは、文言とリンクをコピーする */
-  function link(l){const f=B&&new File([B],"cinemaladder-top10-2026.png",{type:"image/png"}),fs=f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}),u=Link.url(pick.map(m=>m.id),NOS,2026);sh(fs?{files:[f],text:shareText(pick,u)}:{title:"2026年の映画トップ10",text:shareText(pick,u)},()=>navigator.clipboard?.writeText(shareText(pick,u)).then(()=>l.textContent="文言とリンクをコピーしました"))}}
+  function link(l){const f=B&&new File([B],"cinemaladder-best10-2026.png",{type:"image/png"}),fs=f&&matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}),u=Link.url(pick.map(m=>m.id),NOS,2026);sh(fs?{files:[f],text:shareText(pick,u)}:{title:"2026年の映画ベスト10",text:shareText(pick,u)},()=>navigator.clipboard?.writeText(shareText(pick,u)).then(()=>l.textContent="文言とリンクをコピーしました"))}}
 return{draw,mark,share}})();
 /* ===== 空きコマの「＋」：ステップ1のカバーフロー・ドット・ホイールを、板の中へ一時的に移して使う ===== */
 const AD=$("#ad"),HOME=[];

@@ -562,14 +562,14 @@ function collapseTop() {
 /* TOP10 の一覧の出典（TMDB の上映中一覧）。下の data/trending.json は日本で上映中＋公開予定を人気順に並べたもの */
 const TOP_SOURCE = "https://www.themoviedb.org/movie/now-playing?language=ja-JP";
 let trendFailed = false;
-// 年末年始（12/1〜1/15）だけ出す、トップ10を選ぶページへのカード。
+// 年末年始（12/1〜1/15）だけ出す、ベスト10を選ぶページへのカード。
 // トップでも、作品を調べたページでも、「いま話題の映画」の上に出す
 function bestHTML() {
   const now = new Date(),
     mo = now.getMonth(),
     by = mo === 11 ? now.getFullYear() : mo === 0 && now.getDate() <= 15 ? now.getFullYear() - 1 : 0;
   return by === 2026
-    ? `<a class="bestcard" href="/2026best"><img src="/brand/og-flow.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画トップ10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
+    ? `<a class="bestcard" href="/2026best"><img src="/brand/og-best10.webp" alt="" width="800" height="420" decoding="async"><span><b>2026年の映画ベスト10を選ぶ</b><small>ダイヤルを回して選ぶと、共有できる1枚の画像になります</small></span></a>`
     : "";
 }
 function trendHTML() {

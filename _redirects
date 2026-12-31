@@ -1,2 +1,4 @@
-# 前の住所からの移動（トップ10を選ぶページ。2026-12-31 に /flow から変えた）
+# 前の住所からの移動（ベスト10を選ぶページ。2026-12-31 に /flow から変えた）
 /flow /2026best 301
+/brand/og-flow.jpg /brand/og-best10.jpg 301
+/brand/og-flow.webp /brand/og-best10.webp 301

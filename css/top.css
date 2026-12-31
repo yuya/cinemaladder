@@ -1376,7 +1376,7 @@ details[open] > summary::before {
 .topwrap {
   position: relative;
 }
-/* 年末年始だけ出す、トップ10を選ぶページへのカード（「いま話題の映画」の上。リンクのプレビューのような形） */
+/* 年末年始だけ出す、ベスト10を選ぶページへのカード（「いま話題の映画」の上。リンクのプレビューのような形） */
 .bestcard {
   display: block;
   border: 1px solid var(--line);
