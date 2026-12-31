@@ -88,6 +88,13 @@ for (const w of due) w.n = norm(w.t);
 // 外国映画は TMDB に日本語の題名がないことが多い。原題を調べて確かめた番号の表を先に使う（題名は Wikipedia のものを出す）。
 // 同じ題名の別の作品に当たってしまうものもここで正す（null は TMDB に見つからない作品）
 const IDS = JSON.parse(await readFile("scripts/year-ids.json", "utf8"));
+// Wikipedia の一覧に載っていないが、日本の劇場で公開された作品（配信前の限定公開など）を足す表。あとから Wikipedia に載ったら二重にしない
+for (const { id, title, date } of JSON.parse(await readFile("scripts/year-more.json", "utf8"))) {
+  if (!date.startsWith(YEAR) || date > to) continue;
+  const n = norm(title), w = due.find(w => w.n === n);
+  IDS[w ? w.t : title] = id;
+  if (!w) due.push({ t: title, date, n });
+}
 for (const w of due.filter(w => IDS[w.t])) {
   const m = await get(`/movie/${IDS[w.t]}?language=ja-JP&append_to_response=credits`).catch(() => null);
   console.log(`表から：${w.t} → ${m?.original_title} / ${(m?.credits?.crew || []).filter(c => c.job === "Director").map(c => c.name).join("・")} / ${m?.release_date} ${used.has(m?.id) ? "（重複）" : ""}`);
