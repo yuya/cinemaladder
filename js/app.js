@@ -563,7 +563,7 @@ function collapseTop() {
 const TOP_SOURCE = "https://www.themoviedb.org/movie/now-playing?language=ja-JP";
 let trendFailed = false;
 // 年末年始（12/1〜1/15）だけ出す、トップ10を選ぶページへのカード。
-// トップでは一番上に、作品を調べたページでは結果の邪魔にならないよう一番下に出す
+// トップでも、作品を調べたページでも、「いま話題の映画」の上に出す
 function bestHTML() {
   const now = new Date(),
     mo = now.getMonth(),
@@ -1313,7 +1313,7 @@ function render(q, isExample, movie) {
   syncNav(q, isExample, movie);
   setLD(null);
   let h =
-    (isExample ? bestHTML() : "") +
+    bestHTML() +
     trendHTML() +
     `<article class="movie" aria-labelledby="mt">` +
     nowHTML(q, isExample, movie) +
@@ -1330,7 +1330,9 @@ function render(q, isExample, movie) {
       .join("")}</ul>${gr.items.some((it) => it.ic === "x") ? ngHTML() : ""}</section>`;
     // 広告枠：AdSense の審査に通ったら、ここに広告ユニットを置く（それまでは仮の枠を出さない）
   });
-  $("#out").innerHTML = h + `</article>` + (isExample ? "" : bestHTML());
+  const card = $(".bestcard"); // 作品を切り替えるたびに画像がちらつかないよう、前のカードをそのまま使う
+  $("#out").innerHTML = h + `</article>`;
+  if (card) $(".bestcard")?.replaceWith(card);
   $("#out").classList.remove("boot");
   fitTitle();
   if (changed) playSwap();
