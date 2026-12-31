@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/year-2026.json
+          git add data/year-2026.json data/year-2026-no.json
           git diff --cached --quiet || (git commit -m "2026年公開の作品一覧を作る" && git pull --rebase && git push)

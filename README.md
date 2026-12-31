@@ -45,11 +45,12 @@ Sass などのプリプロセッサは使っていない。変数（`var(--maxw)
 2026年の映画から10本を選び、1枚の画像とリンクにするページ。**`src/` の対象外で、直下のファイルを直接直す**（`npm run build` では作られない）。
 - `2026best.html` … 選ぶ（カバーフローとダイヤル）・並べ替え・プレビュー・保存と共有。選んだ作品は端末の中（ローカルストレージ `cl_best_2026`）だけに残る
 - `_redirects` … 前の住所 `/flow` を `/2026best` へ移す（最初の半日だけ `/flow` で公開していた）
-- `best.html` … 共有リンク `/best?y=2026&f=番号-番号…` を開いたときの一覧。`2026best.html` が `#make` を付けて中で開くと、保存する画像を Canvas で描く。どちらでもなければ `/2026best` へ移る
+- `best.html` … 共有リンク `/best?t=短い文字列`（前の形の `/best?y=2026&f=番号-番号…` も）を開いたときの一覧。`2026best.html` が `#make` を付けて中で開くと、保存する画像を Canvas で描く。どちらでもなければ `/2026best` へ移る
 - `dial.js` … 手回し映写機のダイヤル（`Dial`）と、真ん中のレンズ（`Lens`）。`titles.js` … 画像に載せる作品名の折り返しと位置（プレビューと画像で共用）。`tags.js` … 共有の文言とハッシュタグ
+- `link.js`・`data/year-2026-no.json` … 共有リンクの短い文字列と、そのための作品の通し番号の表。**表の並びは変えない・消さない**（変えると、前に送ったリンクが別の作品になる）。`fetch-year.mjs` が新しい作品を後ろに足す。来年は `year-2027-no.json` が別にできる
 - `data/year-2026.json` … 選べる作品（Wikipedia の一覧と TMDB を突き合わせたもの。CC BY-SA 4.0）。`scripts/fetch-year.mjs`（Actions の「今年公開の作品一覧を作る」を手動で実行）で作る。Wikipedia から補った作品の番号は `scripts/year-ids.json`
 - `fonts/` … 画像の作品名の書体 Compl Sans JP Condensed Medium（SIL OFL 1.1）。`scripts/build-font.py` で作る
-- `brand/og-flow.jpg`・`.webp` … 共有用の画像とトップのカード。`scripts/og-2026best.html` を Chrome で開いて 1200×630 で撮る
+- `brand/og-flow.jpg`・`.webp` … 共有用の画像とトップのカード。`scripts/og-flow.html` を Chrome で開いて 1200×630 で撮る
 - ポスターは TMDB から直接読む。読めないときだけ `/og/…`（Worker）を使う
 - トップのカード（`js/app.js` の `best`）は 12/1〜1/15 だけ出る。来年は `2026best.html`・`best.html`・`js/app.js` の「2026」と作品一覧を作り直す
 

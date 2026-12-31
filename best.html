@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script>/* 作品の並び（?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!new URLSearchParams(location.search).get("f")&&!(location.hash==="#make"&&self!==top))location.replace("/2026best"+(location.hash==="#make"?"#rank":""))</script>
+<script>/* 作品の並び（?t= か ?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!/[?&][tf]=./.test(location.search)&&!(location.hash==="#make"&&self!==top))location.replace("/2026best"+(location.hash==="#make"?"#rank":""))</script>
 <title>2026年の映画トップ10 - Cinemaladder</title>
 <meta name="description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
 <meta property="og:site_name" content="Cinemaladder">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
-<!-- 選んだトップ10の共有ページ（/best?y=2026&f=番号-番号…）と、保存する画像の描き手（2026best.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
+<!-- 選んだトップ10の共有ページ（/best?t=短い文字列。前の形の ?y=2026&f=番号-番号… も開ける）と、保存する画像の描き手（2026best.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
 <style>
 
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
@@ -176,6 +176,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 <p class="in foot"><a class="tmdb" href="https://www.themoviedb.org" target="_blank" rel="noopener" aria-label="TMDB"><img src="/brand/tmdb.svg" alt="" width="31" height="22" loading="lazy"></a><span>作品情報とポスター画像はTMDBから取得しています。<span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></span></p>
 
 <script src="/tags.js"></script>
+<script src="/link.js"></script>
 <script src="/titles.js"></script>
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -418,7 +419,12 @@ $("#copy").addEventListener("click", () => copy($("#code").value, "コードを�
 fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").outerHTML = s.replace("<svg", '<svg aria-hidden="true"'); }).catch(() => {});
 (async () => {
   await load();
-  const ids = [...new Set((P.get("f") || "").split("-").filter((s) => /^\d{1,9}$/.test(s)).map(Number))].slice(0, MAX);
+  const short = Link.dec(P.get("t")); // 短いリンク：年ごとの通し番号の表で、作品の番号に戻す
+  if (short) y = String(short.year);
+  const nos = short ? await fetch(`/data/year-${short.year}-no.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []) : [];
+  const f = short ? short.ix.map((i) => nos[i]).filter(Boolean).join("-") : P.get("f") || "";
+  if (P.has("t") && !f) return location.replace("/2026best"); // こわれたリンク
+  const ids = [...new Set(f.split("-").filter((s) => /^\d{1,9}$/.test(s)).map(Number))].slice(0, MAX);
   if (!ids.length) { restore(); draw(); show("edit"); if (location.hash === "#make" && list.length >= 3) { history.replaceState(null, "", "/best"); $("#make").click(); } return; } // #make：2026best.html（リールで選ぶ画面）から来たとき
   if (P.get("embed")) document.documentElement.classList.add("embed");
   const v = (await Promise.all(ids.map(film))).filter(Boolean);

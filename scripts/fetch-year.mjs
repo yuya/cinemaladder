@@ -115,7 +115,7 @@ await Promise.all(Array.from({ length: 8 }, async () => {
   while (wi < WD.length) {
     const w = WD[wi++], d = await get(`/movie/${w.m.id}?language=ja-JP&append_to_response=${INFO}`).catch(() => null);
     if (d && (lewdTitle(d) || lewdInfo(d))) { w.old = true; console.log("外した作品：" + w.t); continue; }
-    const jp = (d?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
+    const jp = (d?.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
     if (jp.some(r => (r.type === 2 || r.type === 3) && !/festival|映画祭/i.test(r.note || "") && +r.release_date.slice(0, 4) <= +YEAR - 2)) { w.old = true; again.push(w.t); }
   }
 }));
@@ -130,6 +130,9 @@ out.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score);
 if (out.length < 30) throw new Error(`取得できた作品が少なすぎます（${out.length}本）`);
 await mkdir("data", { recursive: true });
 await writeFile(`data/year-${YEAR}.json`, "[\n" + out.map(({ score, ...m }) => JSON.stringify({ ...m, s: Math.round(score * 10) / 10 })).join(",\n") + "\n]\n");
+// 共有リンク用の通し番号の表（link.js）。前からある番号は絶対に動かさず、新しい作品だけを後ろに足す。一覧から外れた作品も残す
+const NO = `data/year-${YEAR}-no.json`, no = JSON.parse(await readFile(NO, "utf8").catch(() => "[]")), had = new Set(no);
+await writeFile(NO, JSON.stringify([...no, ...out.map(m => m.id).filter(id => !had.has(id))]) + "\n");
 const per = {};
 for (const m of out) per[m.date.slice(0, 7)] = (per[m.date.slice(0, 7)] || 0) + 1;
 console.log(`${YEAR}年：${out.length}本`, per);
