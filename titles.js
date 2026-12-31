@@ -25,16 +25,17 @@ const Titles = (() => {
   const midT = (y, f, n) => y + f * 0.38 - (n - 1) * f * 1.3 / 2, midN = (y, s) => y + s * 0.405;
   /* 書き換えたタイトルの組み方。HB：置き場所（v:90度回す　x:左端、v のときは右端　y:上端　len:字の並ぶ向きの長さ　th:行の重なる向きの幅　max:いちばん大きい字　n:行数の上限　z:ロゴの大きさの元）。
      1行から n 行までを試し、いちばん大きく出せる分け方を選ぶ。言葉の途中では、なるべく分けない */
-  const HB = { tall: { grid: { v: 1, x: 1036, y: 40, len: 776, th: 150, max: 70.4, n: 2, z: 70.4 }, only: { x: 60, y: 1096, len: 960, th: 126, max: 92, n: 2 }, three: { x: 24, y: 1290, len: 860, th: 49, max: 42, n: 1 }, big: { v: 1, x: 1020, y: 646, len: 268, th: 120, max: 43.5, n: 3, z: 43.5 }, list: { x: 60, y: 37, len: 700, th: 84, max: 60, n: 2 } },
-    wide: { grid: { v: 1, x: 1184, y: 20, len: 435, th: 64, max: 36, n: 2 }, only: { x: 48, y: 570, len: 925, th: 51, max: 44, n: 1 }, three: { v: 1, x: 1180, y: 22, len: 435, th: 54, max: 36, n: 2 }, big: { v: 1, x: 1152, y: 44, len: 205, th: 88, max: 33.3, n: 3, z: 33.3 }, list: { x: 48, y: 26, len: 850, th: 51, max: 44, n: 1 } } }, HF = (f) => `800 ${f}px "LINE Seed JP","Hiragino Sans",sans-serif`, HL = 1.15;
+  const HB = { tall: { grid: { v: 1, x: 1036, y: 40, len: 776, th: 150, max: 70.4, n: 2, z: 70.4 }, only: { x: 60, y: 1096, len: 960, th: 126, max: 92, n: 2 }, three: { x: 24, y: 1290, len: 860, th: 49, max: 42, n: 1 }, big: { v: 1, x: 1020, y: 646, len: 268, th: 120, max: 43.5, n: 4, z: 43.5 }, list: { x: 60, y: 37, len: 700, th: 84, max: 60, n: 2 } },
+    wide: { grid: { v: 1, x: 1184, y: 20, len: 435, th: 64, max: 36, n: 2 }, only: { x: 48, y: 570, len: 925, th: 51, max: 44, n: 1 }, three: { v: 1, x: 1180, y: 22, len: 435, th: 54, max: 36, n: 2 }, big: { v: 1, x: 1152, y: 44, len: 205, th: 88, max: 33.3, n: 4, z: 33.3 }, list: { x: 48, y: 26, len: 850, th: 51, max: 44, n: 1 } } }, HF = (f) => `800 ${f}px "LINE Seed JP","Hiragino Sans",sans-serif`, HL = 1.15;
   const seg = (() => { try { return new Intl.Segmenter("ja", { granularity: "word" }); } catch { return null; } })();
   /* 言葉のまとまり：ひらがなと、行頭に置けない字は前へ、開きかっこと数字は後ろへ。漢字・カタカナに続く数字は前へもつなぐ（ベスト10、傑作10選） */
   const words = (t) => { const o = []; for (const x of seg ? [...seg.segment(t)].map((s) => s.segment) : t.match(/[A-Za-z0-9'’&.]+|./gu) || []) { const p = o.at(-1); if (p && (/^[ぁ-ゖ\s]+/.test(x) || HEAD.test(x) || TAIL.test(p) || /[0-9０-９]$/.test(p) || (/^[0-9０-９]/.test(x) && /[ァ-ヶー一-龠々]$/.test(p)))) o[o.length - 1] += x; else o.push(x); } return o; };
   const split = (u, n, W) => { let best = null; const go = (i, k, a, m) => { if (best && m >= best.m) return; if (k === 1) { const s = u.slice(i).join("").trim(), w = Math.max(m, W(s)); if (s && (!best || w < best.m)) best = { m: w, l: [...a, s] }; return; } for (let j = i + 1; j <= u.length - k + 1; j++) { const s = u.slice(i, j).join("").trim(); go(j, k - 1, [...a, s], Math.max(m, W(s))); } }; if (u.length >= n) go(0, n, [], 0); return best; };
   function head(t, r, k) {
     const b = HB[r][k]; c.font = HF(100); const W = (s) => c.measureText(s).width, ch = (t.match(/[A-Za-z0-9'’&.]+|./gu) || []).reduce((o, x) => { if (o.length && (HEAD.test(x) || TAIL.test(o.at(-1)))) o[o.length - 1] += x; else o.push(x); return o; }, []); let q = null;
-    for (const [u, gain] of [[words(t), 1.08], [ch, 1.8]]) for (let n = 1; n <= b.n; n++) { const s = split(u, n, W); if (!s) continue; const f = Math.min(b.max, b.len / s.m * 100, b.th / n / HL); if (!q || f > q.f * gain) q = { f, l: s.l }; }
+    for (const [u, gain] of [[words(t), 1.08], [ch, 1.8]]) for (let n = 1; n <= b.n; n++) { const s = split(u, n, W); if (!s) continue; const f = Math.min(b.max, b.len / s.m * 100, b.th / n / HL); if (!q || f > q.f * (q.f < 16 ? 1.08 : gain)) q = { f, l: s.l }; }
     const d = q.l.length * q.f * HL; return { ...b, ...q, d, y: b.v ? b.y : b.y + (b.th - d) / 2 }; }
-  const NAME = "cl_best_title", LIM = 28 /* これより長いと、横長の「1位を大きく」で画像の作品名（14px）より小さくなる */, clean = (t) => [...(t || "").replace(/[\s\u3000]+/g, " ").trim()].slice(0, LIM).join("");
-  return { head, HF, HL, NAME, LIM, clean, DROP, GAL, midT, midN, wrap, num, TF, NF, LH: 1.3 };
+  /* 長さは全角で数える（半角は0.5）。LIM までなら、どのレイアウトでも画像の作品名（14px）より小さくならない（34 まで確かめて、2文字分の余裕をとった） */
+  const NAME = "cl_best_title", LIM = 32, wid = (t) => [...t].reduce((n, c) => n + (/[\x20-\u024f\uff61-\uff9f]/.test(c) ? 0.5 : 1), 0), fit = (t) => { let n = 0; return [...t].filter((c) => n <= LIM && (n += wid(c)) <= LIM).join(""); }, clean = (t) => fit((t || "").replace(/[\s\u3000]+/g, " ").trim()).trim();
+  return { head, HF, HL, NAME, LIM, wid, fit, clean, DROP, GAL, midT, midN, wrap, num, TF, NF, LH: 1.3 };
 })();
