@@ -35,6 +35,6 @@ const Titles = (() => {
     const b = HB[r][k]; c.font = HF(100); const W = (s) => c.measureText(s).width, ch = (t.match(/[A-Za-z0-9'’&.]+|./gu) || []).reduce((o, x) => { if (o.length && (HEAD.test(x) || TAIL.test(o.at(-1)))) o[o.length - 1] += x; else o.push(x); return o; }, []); let q = null;
     for (const [u, gain] of [[words(t), 1.08], [ch, 1.8]]) for (let n = 1; n <= b.n; n++) { const s = split(u, n, W); if (!s) continue; const f = Math.min(b.max, b.len / s.m * 100, b.th / n / HL); if (!q || f > q.f * gain) q = { f, l: s.l }; }
     const d = q.l.length * q.f * HL; return { ...b, ...q, d, y: b.v ? b.y : b.y + (b.th - d) / 2 }; }
-  const NAME = "cl_best_title", clean = (t) => [...(t || "").replace(/[\s\u3000]+/g, " ").trim()].slice(0, 40).join("");
-  return { head, HF, HL, NAME, clean, DROP, GAL, midT, midN, wrap, num, TF, NF, LH: 1.3 };
+  const NAME = "cl_best_title", LIM = 28 /* これより長いと、横長の「1位を大きく」で画像の作品名（14px）より小さくなる */, clean = (t) => [...(t || "").replace(/[\s\u3000]+/g, " ").trim()].slice(0, LIM).join("");
+  return { head, HF, HL, NAME, LIM, clean, DROP, GAL, midT, midN, wrap, num, TF, NF, LH: 1.3 };
 })();
