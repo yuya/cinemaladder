@@ -24,10 +24,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800;900&family=Oswald:wght@700&display=swap">
 <!-- 今年の映画トップ10を選ぶページ（README の「トップ10のページ」を参照）。このファイルを直接直す（npm run build の対象外）。リールを回して作品を流し、真ん中を押して選ぶ。順位は、フィルムのコマを指で動かして決める -->
 <style>
-/* いまどの段階か（1 作品を選ぶ › 2 並べて仕上げる） */
-.steps{flex:none;display:flex;justify-content:center;align-items:center;gap:7px;height:36px;margin:0;padding:0 8px;list-style:none;background:#17171c;border-bottom:1px solid #2c2c35;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
+/* いまどの段階か（1 作品を選ぶ › 2 並べて仕上げる）。高さを作品に回すため、ヘッダーの中に置く（ロゴはマークだけ） */
+.steps{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;height:44px;margin:0;padding:0;list-style:none;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
 .steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:6px;height:6px;border:solid #6d6d7a;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-right:3px}
-.steps button,.steps a{display:flex;align-items:center;gap:5px;height:36px;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:none}
+.steps button,.steps a{display:flex;align-items:center;gap:5px;height:44px;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:none}
 .steps i{display:grid;place-items:center;width:18px;height:18px;border-radius:9px;background:#34343e;color:#fff;font:700 11px/1 var(--num)}
 .steps [aria-current]{color:#fff;font-weight:700}.steps [aria-current] i{background:#e8607a;color:#17171c}
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
@@ -42,12 +42,11 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 上：作品の色に染まる舞台 */
 #st{flex:1;position:relative;overflow:hidden;color:#fff;background:#3a2030;transition:background-color .5s;display:flex;flex-direction:column}
 #st::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 1.2px,#0002 1.4px) 0 0/5px 5px,linear-gradient(#0000 55%,#0007);pointer-events:none}
-.hd{flex:none;display:flex;align-items:center;height:calc(48px + var(--sat));padding:var(--sat) 6px 0 14px;background:#17171c;color:#fff}
+.hd{flex:none;display:flex;align-items:center;height:calc(48px + var(--sat));padding:var(--sat) 6px 0;background:#17171c;color:#fff}
 .tr{position:relative;z-index:3;height:52px;padding:7px 14px 0 120px;text-align:right;display:flex;flex-direction:column}
 .tr h1{margin:0;font:700 15px/20px var(--num);white-space:nowrap}
 #cnt{margin:0;font-size:13px;line-height:20px;white-space:nowrap}#reset{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0 12px 10px;margin:-12px 0}
-/* ロゴはトップ（css/top.css の .logo）と同じ */
-.logo{display:flex;align-items:center;height:44px;margin-right:auto;color:#fff;text-decoration:none;font:800 19px/44px var(--logo);letter-spacing:.01em}.logo .lad{color:#e8607a}.logo .name{display:inline-flex;align-items:center}.logo .mark{width:24px;height:24px;margin-right:7px;flex:none;border-radius:6px;box-shadow:0 0 0 1px #2c2c35}
+.logo{flex:none;display:grid;place-items:center;width:44px;height:44px}.logo .mark{display:block;width:26px;height:26px;border-radius:6px;box-shadow:0 0 0 1px #2c2c35}
 .ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
 #mo{position:absolute;z-index:3;left:14px;width:130px;top:2px;height:56px;overflow:hidden;font:700 50px/56px var(--num);letter-spacing:-.01em;color:#fff;pointer-events:none}
@@ -88,7 +87,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .rank #dk{min-height:calc(76px + var(--sab));padding:0 0 var(--sab);place-items:center}.rank .sd{bottom:calc(10px + var(--sab))}
 #how{margin:0;font-size:13px;color:#ffffffb3;text-align:center;line-height:1.4}body:not(.rank) #how{display:none}
 /* 下：黒い面に置いた、ガラスの手回しダイヤル（絵は dial.js）。#dk に z-index や isolation を付けない（リセットの知らせが #film の下に潜る） */
-#dk{flex:none;position:relative;display:grid;place-items:center;padding:16px 0 calc(16px + var(--sab));background:#17171c}
+#dk{flex:none;position:relative;display:grid;place-items:center;padding:16px 0 calc(12px + var(--sab));background:#17171c}
 #wh{position:relative;width:var(--w);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;transition:transform .35s cubic-bezier(.3,1.7,.5,1);--gx:50%;--gy:50%}
 #wh.on{cursor:grabbing;transform:scale(1.035)}
 #wh>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
@@ -179,12 +178,13 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 /* 出典。下の余白（ホームバーの分）はここで取るので、ダイヤルの段では取らない */
 .cr{flex:none;display:flex;justify-content:center;align-items:center;gap:9px;margin:0;padding:0 14px max(7px,calc(var(--sab) - 6px));background:#17171c;color:#a9a9b5;font:400 10px/1.3 var(--jp)}.cr img{display:block;filter:brightness(0) invert(1)}.cr span{max-width:250px}#dk{--sab:0px}
 @media(min-width:700px){.cr span{max-width:none}}
-@media(max-height:640px){.ly{padding:4px 8px 5px}.ly button{height:46px;gap:2px}.ly svg{width:18px;height:23px}.steps,.steps button{height:30px}.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(12px + var(--sab))}}
+@media(max-height:640px){.ly{padding:4px 8px 5px}.ly button{height:46px;gap:2px}.ly svg{width:18px;height:23px}.hd{height:calc(42px + var(--sat))}#yr{height:50px}.ti{height:47px}#wh{--w:min(54vw,27vh,310px)!important}#dk{padding-top:12px;padding-bottom:calc(8px + var(--sab))}.rank #dk{min-height:calc(72px + var(--sab));padding:0 0 var(--sab)}.rank .sd{bottom:calc(8px + var(--sab))}}
+@media(min-width:440px){.steps{padding-left:44px}}
+@media(max-width:374px){.steps{gap:4px;font-size:11px}.steps button{gap:3px;white-space:nowrap}.steps i{width:16px;height:16px}.hd{padding-inline:0}.hd .ic{width:38px}.logo{width:38px}}
 @media(min-width:700px){#film{grid-template-columns:repeat(10,54px);justify-content:center}#back{left:calc(50% - 270px)}#next{right:calc(50% - 270px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<header class="hd"><a class="logo" href="/" aria-label="Cinemaladderトップへ"><span class="name"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#141418"/><path d="M15.75 26Q13.79 26 12.07 25.22Q10.35 24.44 9.05 23.07Q7.75 21.69 7.01 19.88Q6.27 18.07 6.27 16Q6.27 13.92 7.01 12.11Q7.75 10.3 9.05 8.93Q10.35 7.56 12.07 6.78Q13.79 6 15.75 6Q18.09 6 20.06 7.08Q22.03 8.16 23.33 9.97L19.93 11.79Q19.17 10.89 18.08 10.34Q16.99 9.8 15.75 9.8Q14.58 9.8 13.55 10.28Q12.51 10.77 11.73 11.62Q10.95 12.47 10.51 13.59Q10.08 14.71 10.08 16Q10.08 17.28 10.51 18.4Q10.95 19.52 11.74 20.37Q12.52 21.23 13.55 21.71Q14.58 22.2 15.75 22.2Q17 22.2 18.09 21.65Q19.17 21.1 19.93 20.19L23.33 22.03Q22.03 23.83 20.06 24.91Q18.09 26 15.75 26Z" fill="#FFFFFF"/><rect x="22.13" y="6" width="3.6" height="20" fill="#E8607A"/></svg>Cinema<span class="lad">ladder</span></span></a><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
-<ol class="steps" aria-label="作る流れ"><li><button data-go="pick"><i>1</i>作品を選ぶ</button></li><li><button data-go="rank"><i>2</i>並べて仕上げる</button></li></ol>
+<header class="hd"><a class="logo" href="/" aria-label="Cinemaladderトップへ"><span class="name"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#141418"/><path d="M15.75 26Q13.79 26 12.07 25.22Q10.35 24.44 9.05 23.07Q7.75 21.69 7.01 19.88Q6.27 18.07 6.27 16Q6.27 13.92 7.01 12.11Q7.75 10.3 9.05 8.93Q10.35 7.56 12.07 6.78Q13.79 6 15.75 6Q18.09 6 20.06 7.08Q22.03 8.16 23.33 9.97L19.93 11.79Q19.17 10.89 18.08 10.34Q16.99 9.8 15.75 9.8Q14.58 9.8 13.55 10.28Q12.51 10.77 11.73 11.62Q10.95 12.47 10.51 13.59Q10.08 14.71 10.08 16Q10.08 17.28 10.51 18.4Q10.95 19.52 11.74 20.37Q12.52 21.23 13.55 21.71Q14.58 22.2 15.75 22.2Q17 22.2 18.09 21.65Q19.17 21.1 19.93 20.19L23.33 22.03Q22.03 23.83 20.06 24.91Q18.09 26 15.75 26Z" fill="#FFFFFF"/><rect x="22.13" y="6" width="3.6" height="20" fill="#E8607A"/></svg></span></a><ol class="steps" aria-label="作る流れ"><li><button data-go="pick"><i>1</i>作品を選ぶ</button></li><li><button data-go="rank"><i>2</i>並べて仕上げる</button></li></ol><button class="ic" id="find" aria-label="作品をさがす"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
 <div id="st">
   <div class="tr"><h1>2026年の映画トップ10</h1><p id="cnt" hidden><span id="cn"></span><button id="reset">リセット</button></p></div>
   <div id="mo" aria-hidden="true"></div>
