@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:43:40.888Z",
+ "updated": "2026-12-31T05:18:26.771Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 922.7018,
+   "pop": 919.2383,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 299.4774,
+   "pop": 314.2879,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -82,50 +82,12 @@
    }
   },
   {
-   "id": 1457866,
-   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "date": "2026-11-25",
-   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 232.0608,
-   "info": {
-    "id": 1457866,
-    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
-    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-    "date": "2026-11-24",
-    "jpDate": "2026-11-25",
-    "runtime": 143,
-    "tagline": "",
-    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
-    "overviewLang": "ja",
-    "genres": [
-     "コメディ",
-     "犯罪"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "デヴィッド・フィンチャー"
-    ],
-    "cast": [
-     "ブラッド・ピット",
-     "エリザベス・デビッキ",
-     "スコット・カーン",
-     "ヤーヤ・アブドゥル＝マティーン2世",
-     "カーラ・グギノ",
-     "ピーター・ウェラー"
-    ]
-   }
-  },
-  {
    "id": 1260649,
    "title": "ジュマンジ／オープンワールド",
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 215.5402,
+   "pop": 221.831,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -160,12 +122,50 @@
    }
   },
   {
+   "id": 1457866,
+   "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "date": "2026-11-25",
+   "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+   "pop": 219.1511,
+   "info": {
+    "id": 1457866,
+    "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
+    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
+    "date": "2026-11-24",
+    "jpDate": "2026-11-25",
+    "runtime": 143,
+    "tagline": "",
+    "overview": "舞台は1977年のロサンゼルス。『ワンス・アポン・ア・タイム・イン・ハリウッド』から約8年後、クリフ・ブースはスタントマンを引退し、映画館のスタッフやバーテンダーとして働きながら、ハリウッドの裏問題を処理する“スタジオ・フィクサー”として暗躍している。ある日、タレントエージェントのカレン・クロスビーから依頼を受け、人気TVスターのチャーリー・ピーターズをめぐるトラブルに巻き込まれていく。さらに、チャーリーの妻トニー、元プロフットボール選手で今は映画スターの“ホット・ロッド”ことロデリック・ハリソン、そしてロサンゼルスで暗躍する謎のギャング“ヴェルドゥスコ兄弟”らが入り乱れ、クリフは再び暴力・陰謀・欲望が渦巻くハリウッドの闇へ踏み込んでいく。",
+    "overviewLang": "ja",
+    "genres": [
+     "コメディ",
+     "犯罪"
+    ],
+    "countries": [
+     "US"
+    ],
+    "directors": [
+     "デヴィッド・フィンチャー"
+    ],
+    "cast": [
+     "ブラッド・ピット",
+     "エリザベス・デビッキ",
+     "スコット・カーン",
+     "ヤーヤ・アブドゥル＝マティーン2世",
+     "カーラ・グギノ",
+     "ピーター・ウェラー"
+    ]
+   }
+  },
+  {
    "id": 940009,
    "title": "レイ・ガン",
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 129.195,
+   "pop": 123.1395,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -239,49 +239,6 @@
    }
   },
   {
-   "id": 1117898,
-   "title": "キャット・イン・ザ・ハット",
-   "original": "The Cat in the Hat",
-   "date": "2026-12-25",
-   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 53.9465,
-   "info": {
-    "id": 1117898,
-    "title": "キャット・イン・ザ・ハット",
-    "original": "The Cat in the Hat",
-    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-    "date": "2026-10-31",
-    "jpDate": "2026-12-25",
-    "runtime": 108,
-    "tagline": "",
-    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
-    "overviewLang": "ja",
-    "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "アドベンチャー",
-     "ファミリー",
-     "コメディ"
-    ],
-    "countries": [
-     "GB",
-     "US"
-    ],
-    "directors": [
-     "Erica Rivinoja",
-     "Alessandro Carloni"
-    ],
-    "cast": [
-     "ビル・ヘイダー",
-     "Xochitl Gomez",
-     "Tiago Martinez",
-     "マット・ベリー",
-     "キンタ・ブランソン",
-     "ボーウェン・ヤン"
-    ]
-   }
-  },
-  {
    "id": 1300926,
    "title": "アングリーバード／大奮闘！ファミリー・ミッション",
    "original": "The Angry Birds Movie 3",
@@ -328,12 +285,55 @@
    }
   },
   {
+   "id": 1117898,
+   "title": "キャット・イン・ザ・ハット",
+   "original": "The Cat in the Hat",
+   "date": "2026-12-25",
+   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+   "pop": 49.1838,
+   "info": {
+    "id": 1117898,
+    "title": "キャット・イン・ザ・ハット",
+    "original": "The Cat in the Hat",
+    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
+    "date": "2026-10-31",
+    "jpDate": "2026-12-25",
+    "runtime": 108,
+    "tagline": "",
+    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
+    "overviewLang": "ja",
+    "genres": [
+     "アニメーション",
+     "ファンタジー",
+     "アドベンチャー",
+     "ファミリー",
+     "コメディ"
+    ],
+    "countries": [
+     "GB",
+     "US"
+    ],
+    "directors": [
+     "Erica Rivinoja",
+     "Alessandro Carloni"
+    ],
+    "cast": [
+     "ビル・ヘイダー",
+     "Xochitl Gomez",
+     "Tiago Martinez",
+     "マット・ベリー",
+     "キンタ・ブランソン",
+     "ボーウェン・ヤン"
+    ]
+   }
+  },
+  {
    "id": 1538497,
    "title": "ビリーと魔法のはじまり",
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 44.5136,
+   "pop": 44.943,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
