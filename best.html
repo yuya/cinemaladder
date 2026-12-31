@@ -185,7 +185,7 @@ const P = new URLSearchParams(location.search), YEAR = "2026", MAX = 10;
 const I = {
   grip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
 };
-/* 書き換えたタイトル：画像を作るために 2026best.html の中で開かれたときだけ使う */
+/* 書き換えたタイトル：画像を作るために 2026best.html の中で開かれたときに使う（共有リンクでは &n= から読む） */
 const OWN = location.hash === "#make" && self !== top ? (() => { try { return Titles.clean(localStorage.getItem(Titles.NAME)); } catch (e) { return ""; } })() : "";
 const heading = (y) => (y === "all" ? "オールタイム" : y + "年の") + "映画ベスト10";
 const img = (m) => `<span class="ps">${m.poster ? `<img src="https://image.tmdb.org/t/p/w154${esc(m.poster)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>`;
@@ -434,7 +434,8 @@ fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").oute
   if (!ids.length) { restore(); draw(); show("edit"); if (location.hash === "#make" && list.length >= 3) { history.replaceState(null, "", "/best"); $("#make").click(); } return; } // #make：2026best.html（リールで選ぶ画面）から来たとき
   if (P.get("embed")) document.documentElement.classList.add("embed");
   const v = (await Promise.all(ids.map(film))).filter(Boolean);
-  document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = y === YEAR ? "/2026best" : "/best?y=" + y;
+  const T = Titles.clean(Link.decN(P.get("n"))) || heading(y); // &n=：書き換えたタイトル
+  document.title = `${T} - Cinemaladder`; $("#vh").textContent = T; $("#mine").href = y === YEAR ? "/2026best" : "/best?y=" + y;
   $("#vlist").innerHTML = v.map((m, i) => `<li><a class="pick" href="/?f=${m.id}"${P.get("embed") ? ' target="_blank" rel="noopener"' : ""}><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`).join("");
   show("view");
 })();
