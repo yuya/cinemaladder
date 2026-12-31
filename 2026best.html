@@ -48,7 +48,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .hd{flex:none;display:flex;align-items:center;position:relative;height:calc(48px + var(--sat));padding:var(--sat) 4px 0;background:#17171c;color:#fff}
 .tr{position:relative;z-index:3;height:52px;padding:7px 14px 0 120px;text-align:right;display:flex;flex-direction:column}
 .tr h1{margin:0;font:700 15px/20px var(--num);white-space:nowrap}
-#cnt{margin:0;font-size:13px;line-height:20px;white-space:nowrap}#reset{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0 12px 10px;margin:-12px 0}
+#cn{display:inline-block;transform-origin:100% 50%}#cnt{margin:0;font-size:13px;line-height:20px;white-space:nowrap}#reset{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0 12px 10px;margin:-12px 0}
 .logo{flex:none;display:grid;place-items:center;width:44px;height:44px}.logo .mark{display:block;width:26px;height:26px;border-radius:6px;box-shadow:0 0 0 1px #2c2c35}
 .ic{width:44px;height:44px;display:grid;place-items:center}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #mo{position:absolute;z-index:3;left:14px;width:130px;top:2px;height:48px;overflow:hidden;font:700 42px/48px var(--num);letter-spacing:-.01em;color:#fff;pointer-events:none}
@@ -59,7 +59,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .c::after,.rf{content:"";position:absolute;left:0;top:calc(100% + 3px);width:100%;height:22%;border-radius:5px 5px 0 0;background:linear-gradient(#2a2a3266,#2a2a3200)}.c.ld::after{display:none}.rf{background:none}
 .c>div{position:absolute;inset:0;border-radius:5px;overflow:hidden;background:#2a2a32;box-shadow:0 0 0 1px #fff3,0 10px 26px #0006;display:grid;place-items:center;padding:8px;text-align:center;font-weight:700;font-size:13px}
 .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.seal{position:absolute;right:-9%;top:-5%;width:max(46%,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px double #fff;background:#e8607ac7;color:#fff;font:700 min(2.7vw,10.5px)/1 var(--jp);white-space:nowrap;transform:rotate(-14deg);opacity:0;pointer-events:none;text-shadow:0 0 3px #7a1f3480}
+.seal{position:absolute;right:-9%;top:-5%;width:max(46%,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px double #fff;background:#d9486a;color:#fff;font:700 min(2.7vw,10.5px)/1 var(--jp);white-space:nowrap;transform:rotate(-14deg);opacity:0;pointer-events:none;text-shadow:0 0 3px #7a1f3480}
 .c.hold{scale:1.07;z-index:200!important;transition:scale .16s}.c.hold>div{box-shadow:0 0 0 3px var(--pink),0 18px 40px #000a}
 @media(min-width:700px){.seal{width:72px;right:-14px;top:-12px;font-size:14px}}/* 広い画面でも、枠と文字の比率をスマホにそろえる */
 .c.in .seal{opacity:1}.c.wait .seal{opacity:0}
@@ -119,7 +119,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #lens{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;transition:filter .25s}#ok span{position:relative;pointer-events:none;text-shadow:0 1px 3px #000b,0 0 10px #0009;transition:opacity .25s}
 #wh>#ok::after{content:"";position:absolute;left:calc(50% + var(--px)*50%);top:calc(50% + var(--py)*50%);width:220%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffffb8,#ffffff52 40%,#fff0);translate:-50% -50%;scale:.25;opacity:0;transition:opacity .45s,scale .45s;pointer-events:none}
 #wh>#ok.dn{transform:translate(calc(var(--px)*4px),calc(var(--py)*4px)) scale(1.07);transition:transform .16s ease-out}#wh>#ok.dn::after{opacity:1;scale:1;transition-duration:.12s,.35s}
-#wh>#ok:disabled{cursor:default}#wh>#ok:disabled #lens{filter:grayscale(.85) brightness(.5)}#wh>#ok:disabled span{opacity:.55}
+#wh>#ok:is(:disabled,.full){cursor:default}#wh>#ok:is(:disabled,.full) #lens{filter:grayscale(.85) brightness(.5)}#wh>#ok:is(:disabled,.full) span{opacity:.55}
 /* 進む・戻るは、矢印の形そのものをボタンにする */
 .sd{position:absolute;bottom:calc(16px + var(--sab));width:92px;height:56px;padding:0 18px 0 6px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%233f3f49%22 stroke=%22%238b8b97%22 stroke-width=%221.5%22/%3E%3C/svg%3E") 0 0/100% 100%;color:#fff;font-weight:700;font-size:14px;line-height:1.2;filter:drop-shadow(0 4px 8px #0008);transition:transform .25s cubic-bezier(.3,1.9,.5,1)}
 .sd:active{transform:scale(.94)}.sd:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 92 56%22%3E%3Cpath d=%22M14 2H60Q66 2 70 6.500L87 24.500Q90 28 87 31.500L70 49.500Q66 54 60 54H14Q2 54 2 42V14Q2 2 14 2Z%22 fill=%22%232a2a32%22 stroke=%22%234a4a56%22 stroke-width=%221.5%22/%3E%3C/svg%3E");color:#ffffffb3;cursor:default}
@@ -283,7 +283,7 @@ function label(dir){const m=list[cur];if(!m)return;fit(m.title);
 /* 枠と「選択／解除」は、送っている途中で通り過ぎる作品には反応させない。
    行き先が決まっていればその作品、指で回している間は手が止まった作品だけを見る（-1 は「まだ決まっていない」） */
 let dw=0;const eye=()=>mode==="rank"?cur:coast?coast.l:dw?-1:cur,mark=()=>{clearTimeout(dw);dw=0;if(mode!=="rank"&&ready){okLabel();film()}},settle=()=>{clearTimeout(dw);dw=setTimeout(mark,220)};
-function okLabel(){const m=list[eye()],b=$("#ok"),tx=b.lastChild,say=t=>{if(tx.textContent!==t)tx.textContent=t};if(adding){const i=m&&isIn(m);say(i?"選択中":"決定");b.classList.toggle("off",!!i);b.disabled=!!i;return}say(m&&isIn(m)?"解除":"選択");b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));b.disabled=mode==="pick"&&pick.length>=MAX&&!(m&&isIn(m))}   // 10本そろったら、選んだ作品の「解除」だけ押せる
+function okLabel(){const m=list[eye()],b=$("#ok"),tx=b.lastChild,say=t=>{if(tx.textContent!==t)tx.textContent=t};if(adding){const i=m&&isIn(m);say(i?"選択中":"決定");b.classList.toggle("off",!!i);b.classList.remove("full");b.removeAttribute("aria-disabled");b.disabled=!!i;return}say(m&&isIn(m)?"解除":"選択");b.classList.toggle("off",mode==="pick"&&!!m&&isIn(m));const f=mode==="pick"&&pick.length>=MAX&&!(m&&isIn(m));b.disabled=false;b.classList.toggle("full",f);f?b.setAttribute("aria-disabled","true"):b.removeAttribute("aria-disabled")}   // 10本そろったら、選んだ作品の「解除」だけ効く。ほかを押すと nope()
 /* ===== 動き：離すと惰性で流れ、かならず1本の上で止まる ===== */
 let drag=null,coast=null,raf=0,last=0,rot=0;
 const max=()=>list.length-1;
@@ -335,11 +335,13 @@ let fk="";function film(){const f=$("#film"),fc=[mode,adding,list[eye()]&&isIn(l
   document.querySelectorAll("[data-go]").forEach(b=>{const g=b.dataset.go,on=g===(rk()?"rank":mode);on?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current");b.disabled=!on&&(g==="rank"?pick.length<3:g==="make"&&!rk());b.classList.toggle("ok",rk()&&g==="pick")});
   fk=[mode,adding,list[eye()]&&isIn(list[eye()])?list[eye()].id:0,...pick.map(m=>m.id),"f",...flying,"n",...[...f.children].map(b=>b.dataset.n)].join()}
 $("#film").onclick=e=>{const b=e.target.closest("button");if(b?.classList.contains("add")&&mode==="rank")return openAdd();if(mode==="rank"||!b||!pick[b.dataset.n])return;const i=list.findIndex(m=>m.id===pick[b.dataset.n].id);if(i>=0)to(i,Math.abs(i-pos)>12?3.2:7)};
+/* もう10本あって選べないとき：カバーとボタンを横に震わせ、右上の「10/10本」を黄色く弾ませて理由を伝える */
+function nope(el){const k=[0,-7,7,-6,6,-3,3,0].map(x=>({translate:x+"px 0px"})),o={duration:380,easing:"linear"};wa(el,k,o);wa($("#ok"),k,o);$("#cn").animate([{scale:1,color:"#ffd23f"},{scale:1.35,color:"#ffd23f",offset:.25},{scale:1,color:"#ffd23f",offset:.5},{scale:1.35,color:"#ffd23f",offset:.7},{scale:1}],{duration:RM?1:900,easing:"ease-out"});buzz([12,40,12,40,12])}
 function press(){rest();if(coast&&Math.abs(coast.l-pos)>.4)return to(pos,12);if(adding)return addDone();if(mode==="rank")return;const m=list[cur],el=front();if(!m)return;const at=pick.findIndex(p=>p.id===m.id);
   if(at>=0){const slot=$("#film").children[at],S=slot.getBoundingClientRect(),w=slot.offsetWidth+3,busy=flying.has(m.id);pick.splice(at,1);save();draw();okLabel();film();if(busy||RM)return;
     /* 空いたところへ、後ろのコマが詰まる */
     [...$("#film").children].slice(at,pick.length).forEach(b=>wa(b,[{translate:w+"px 0px"},{translate:"0px 0px"}],{duration:260,delay:120,fill:"backwards",easing:"cubic-bezier(.2,.9,.3,1)"}));return giveBack(m,el,S)}
-  if(pick.length>=MAX)return;
+  if(pick.length>=MAX)return nope(el);
   $("#undo").hidden=true;pick.push(m);save();flying.add(m.id);el?.classList.add("wait");to(cur,12);draw();okLabel();
   const n=pick.length-1;
   fetchFrame(m,el,$("#film").children[n],()=>land(m,n))}
