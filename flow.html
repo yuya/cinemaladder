@@ -28,7 +28,7 @@
 .steps{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;height:44px;margin:0;padding:0;list-style:none;font:400 12px/1 var(--jp);color:#a9a9b5;white-space:nowrap}
 .steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:6px;height:6px;border:solid #6d6d7a;border-width:1.5px 1.5px 0 0;rotate:45deg;margin-right:3px}
 .steps button,.steps a{display:flex;align-items:center;gap:5px;height:44px;border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:none}
-.steps i{display:grid;place-items:center;width:18px;height:18px;border-radius:9px;background:#34343e;color:#fff;font:700 11px/1 var(--num)}
+.steps i{display:grid;place-items:center;width:18px;height:18px;padding-bottom:1px;border-radius:9px;background:#34343e;color:#fff;font:700 11px/1 var(--num)}
 .steps [aria-current]{color:#fff;font-weight:700}.steps [aria-current] i{background:#e8607a;color:#17171c}
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
 
@@ -138,7 +138,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 #res{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;align-content:start}
 #res button{text-align:left;font-size:13px;line-height:1.3}#res img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#33333d;display:block;margin-bottom:4px}
 /* 週ごとの本数：trailadder の下のバーと同じ点の並び。1列が1週間（金曜はじまり） */
-#yr{position:relative;z-index:3;width:min(100%,680px);height:71px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
+#yr{position:relative;z-index:3;width:min(100%,680px);height:72px;margin:0 auto;padding:0 10px;touch-action:none;cursor:pointer}
 #yr canvas{display:block;width:100%;height:100%}
 /* ===== ステップ2：上に画像のプレビュー、下に入れ替え ===== */
 .pw{display:none}.rank .pw{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;z-index:2}.rank #st>:not(.pw){display:none}.rank #st{background:#26262e!important}.rank #st::after{display:none}
@@ -466,12 +466,12 @@ const yr=$("#yr"),cv=$("#yr canvas"),DAY=864e5,Y0=Date.UTC(2026,0,1),OFF=(new Da
 const wkOf=m=>m.date?.startsWith("2026")?Math.floor(((Date.parse(m.date)-Y0)/DAY+OFF)/7):-1,wkDay=w=>new Date(Math.max(Y0,Y0+(w*7-OFF)*DAY));
 let W=[],WN=0;
 function group(){W=Array.from({length:NW},()=>[]);all.forEach((m,i)=>W[wkOf(m)]?.push(i));WN=all.length}
-/* gap は月の文字とフィルムの間。フィルムとダイヤルの間と同じくらいに見せる。今の週の帯は、いちばん多い週より1段低い（多い週だけ上にはみ出す） */
+/* gap は月の文字とフィルムの間。フィルムとダイヤルの間と同じくらいに見せる。今の週の帯は、その週の点の数に合わせ、上下を同じだけ空ける */
 function weeks(){if(mode!=="pick"||!all.length)return;if(WN!==all.length)group();
   const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(3,devicePixelRatio||1),x=cv.getContext("2d");if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}
   x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);const cw=w/NW,gap=h>60?11:8,base=h-20-gap,ph=Math.min(cw,6.4),rows=Math.floor((base-1)/ph),per=Math.max(1,Math.ceil(Math.max(...W.map(a=>a.length))/rows)),now=wkOf(all[cur]||{});
   const dot=(cx,cy,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()};
-  if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();const bh=Math.min(base,(rows-1)*ph+5);x.roundRect(now*cw-1,base-bh,cw+2,bh+2,3);x.fill()}
+  if(now>=0){x.fillStyle="#ffffff2e";x.beginPath();const bh=Math.ceil(W[now].length/per)*ph;x.roundRect(now*cw-1,base-bh-2,cw+2,bh+4,3);x.fill()}
   const top=[];W.forEach((a,k)=>{const cx=(k+.5)*cw;for(let j=0;j*per<a.length;j++){const g=a.slice(j*per,j*per+per),cy=base-ph*(j+.5);dot(cx,cy,ph*.31,k===now?"#fff":"#ffffff80");if(g.some(i=>isIn(all[i])))top.push([cx,cy,ph*.55,"#ffd23f"]);if(g.includes(cur))top.push([cx,cy,ph*.75,"#ffffff55"],[cx,cy,ph*.46,g.some(i=>isIn(all[i]))?"#ffd23f":"#fff"])}});
   top.forEach(d=>dot(...d));
   x.font='700 11px "Oswald","LINE Seed JP",sans-serif';x.textAlign="center";const mo=+all[cur]?.date?.slice(5,7);
