@@ -236,9 +236,14 @@ let pc="";const color=new Map(),lum=new Map(),paint=c=>{if(c===pc)return;pc=c;$(
 const shots=new Map(),shot=m=>{let h=shots.get(m.id);if(h){shots.delete(m.id);shots.set(m.id,h);return h}
   const im=new Image();h={im,bm:null,rf:null,o:null};shots.set(m.id,h);if(shots.size>60){for(const[k,v]of shots)if(!v.im.isConnected&&k!==m.id){shots.delete(k);v.bm?.close?.();break}}
   im.crossOrigin="anonymous";im.decoding="async";im.alt="";im.draggable=false;
-  im.onload=()=>{const ok=b=>{h.bm=b;tint(m,b);const c=h.rf=document.createElement("canvas");c.className="rf";c.width=150;c.height=50;const x=c.getContext("2d");x.setTransform(1,0,0,-1,0,225);x.drawImage(b,0,0,150,225);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="destination-in";const g=x.createLinearGradient(0,0,0,50);g.addColorStop(0,"#0006");g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,150,50);if(im.isConnected&&h.o){h.o.e.append(c);h.o.e.classList.add("ld")}lens()};
+  im.onload=h.make=()=>{const ok=b=>{if(h.bm!==b)h.bm?.close?.();h.bm=b;tint(m,b);const c=h.rf=h.rf||document.createElement("canvas");c.className="rf";c.width=150;c.height=50;const x=c.getContext("2d");x.setTransform(1,0,0,-1,0,225);x.drawImage(b,0,0,150,225);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="destination-in";const g=x.createLinearGradient(0,0,0,50);g.addColorStop(0,"#0006");g.addColorStop(1,"#0000");x.fillStyle=g;x.fillRect(0,0,150,50);if(im.isConnected&&h.o){h.o.e.append(c);h.o.e.classList.add("ld")}lens()};
     typeof createImageBitmap==="function"?createImageBitmap(im,{resizeWidth:224,resizeHeight:336,resizeQuality:"medium"}).then(ok,()=>ok(im)):ok(im)};
   im.onerror=()=>viaOg(im)||im.remove();im.src=src(m);return h};
+/* 端末のメモリが足りなくなると、描きためた絵（映り込み・レンズ用の小さい絵・点の表）が消されることがある。
+   画面に戻ったときに映り込みの1点を見て、消えていたら全部作り直す */
+const revive=()=>{for(const h of shots.values())if(h.rf)h.make();WB=null;wk="";weeks()},
+  check=()=>{try{if(pool.some(o=>o.x?.rf&&!o.x.rf.getContext("2d").getImageData(75,0,1,1).data[3]))revive()}catch{}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
 /* カバーに作品の絵を入れる。速く送っているあいだは、まだ読んでいない絵を読みに行かない（通り過ぎるだけなので） */
 const put=(o,m)=>{o.late=!shots.has(m.id)&&Math.abs(vel)>22;const h=!o.late&&m.poster?shot(m):null;if(o.x!==h){if(o.x?.o===o){o.x.im.remove();o.x.rf?.remove();o.x.o=null}o.x=h;if(h){h.o=o;o.b.append(h.im);if(h.rf)o.e.append(h.rf)}}o.e.classList.toggle("ld",!!h?.rf)};
 const tc=document.createElement("canvas");tc.width=10;tc.height=15;const tx2=tc.getContext("2d",{willReadFrequently:true});
@@ -258,7 +263,7 @@ function draw(){shown=detent(pos);const n=Math.round(shown),w=coverW(),g=Math.mi
     o.e.style.transform=`translate(-50%,-50%) translate3d(${s*(a*g+Math.max(Math.abs(d)-1,0)*w*((innerWidth>700?.46:.3)+sp*.12))}px,0px,${-a*130}px) rotateY(${-s*a*(56+sp*10)}deg)`}
   if(n!==cur){const dir=n>cur?1:-1;cur=n;if(ready){rest();buzz(4)}if(!coast&&ready&&mode!=="rank")settle();label(dir)}lens()}
 /* 真ん中のレンズに、いまの作品のポスターを映す */
-const LN=Lens($("#lens"));let lq=0;const lens=()=>{if(lq||mode==="rank")return;lq=requestAnimationFrame(()=>{lq=0;try{if(LN.draw(shown,k=>{const o=pool[((k%11)+11)%11];return o?.k&&o.i===k&&o.x?.bm||null},k=>lum.get(list[k]?.id)))lens()}catch{}})};LN.ready=lens;
+const LN=Lens($("#lens"));let lq=0;const lens=()=>{if(lq||mode==="rank")return;lq=requestAnimationFrame(()=>{lq=0;try{if(LN.draw(shown,k=>{const o=pool[((k%11)+11)%11];return o?.k&&o.i===k&&o.x?.bm||null},k=>lum.get(list[k]?.id)))lens()}catch{}})};LN.ready=()=>{revive();lens()};
 new ResizeObserver(()=>{CW=0;DL.redraw?.();if(list.length&&!raf)draw()}).observe($("#cf"));   // カバーの幅は毎コマ測らず、大きさが変わったときだけ測り直す
 let ready=false;
 /* 題名の長さから文字の大きさを決める（18px〜14px）。半角は全角の約 0.58 文字分。
@@ -450,7 +455,7 @@ return{draw,mark,share}})();
 const AD=$("#ad"),HOME=[];
 function openAdd(){if(adding||pick.length>=MAX)return;adding=true;$("#film").classList.remove("wig");$("#an").textContent=`${pick.length+1}位に入れる作品`;
   for(const q of["#mo","#cf",".ti","#yr","#wh"]){const e=$(q),c=document.createComment("");e.before(c);HOME.push([c,e]);$("#ab").append(e)}
-  let id=0;try{id=+localStorage.getItem(POS)}catch{}mode="pick";list=all;month=0;cur=-1;coast=null;vel=0;pool.forEach(o=>o.k=null);$("#mo").replaceChildren();pos=Math.max(0,all.findIndex(m=>m.id===id));AD.hidden=false;draw();rest();}
+  let id=0;try{id=+localStorage.getItem(POS)}catch{}mode="pick";list=all;month=0;cur=-1;coast=null;vel=0;pool.forEach(o=>o.k=null);$("#mo").replaceChildren();pos=Math.max(0,all.findIndex(m=>m.id===id));AD.hidden=false;draw();rest();check();}
 function closeAdd(){if(!adding)return;HOME.splice(0).forEach(([c,e])=>c.replaceWith(e));adding=false;AD.hidden=true;mode="rank";list=[...pick];month=0;cur=-1;coast=null;vel=0;pos=Math.max(0,pick.length-1);pool.forEach(o=>o.k=null);$("#mo").replaceChildren();draw();PV.draw()}
 /* 決めたら板を閉じ、カバーが空きコマへ飛んでいく */
 function addDone(){const m=list[cur],el=front();if(!m||isIn(m)||pick.length>=MAX)return;const a=el?.getBoundingClientRect(),n=pick.length;pick.push(m);gone=[];unBtn();save();closeAdd();const t=$("#film").children[n],b=t.getBoundingClientRect();buzz(16);
@@ -489,7 +494,7 @@ $("#fin").onclick=()=>{$("#film").classList.remove("wig");gone=[];unBtn()};
   F.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],b=e.target.closest("button.f");if(mode==="rank"&&b&&(e.key==="Delete"||e.key==="Backspace")){e.preventDefault();return drop1(+b.dataset.n)}if(mode!=="rank"||!d||!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.n,n=i+d;if(n>=0&&n<pick.length){reorder(i,n);b.focus()}})}
 function go(m){const F=$("#film"),els=[...F.children],a=els.map(e=>e.getBoundingClientRect());
   mode=m;month=0;cur=-1;coast=null;pool.forEach(o=>o.k=null);document.body.classList.toggle("rank",m==="rank");F.classList.remove("wig");gone=[];unBtn();$("#back").hidden=m==="pick";$("#mo").replaceChildren();
-  if(m==="rank"){list=[...pick];pos=0;ready=true;draw();PV.draw()}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw();rest()}
+  if(m==="rank"){list=[...pick];pos=0;ready=true;draw();PV.draw()}else{list=all;pos=Math.max(0,all.findIndex(x=>x.id===pick[0]?.id));draw();rest();check()}
   $("#wh").setAttribute("aria-valuemax",list.length);
   if(!RM)els.forEach((e,i)=>{const b=e.getBoundingClientRect(),o=a[i];if(o.width&&b.width)e.animate([{transform:`translate(${o.left+o.width/2-b.left-b.width/2}px,${o.top+o.height/2-b.top-b.height/2}px) scale(${o.width/b.width})`},{transform:"none"}],{duration:420,delay:i*14,easing:"cubic-bezier(.2,1,.3,1)",fill:"backwards"})});run()}
 $("#next").onclick=()=>{if(mode==="pick")return go("rank");PV.share()};
