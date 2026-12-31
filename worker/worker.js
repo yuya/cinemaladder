@@ -6,6 +6,8 @@
 //   3. 画面からは同じサイトの /api/… を呼ぶので、ふつうは CORS は要らない。手元（http://localhost:8000）で
 //      ページだけを開いて確かめるときに本番の API を呼べるよう、下の ALLOWED_ORIGINS で許可している
 
+import { lewdTitle, lewdInfo, INFO, INFO_LIMIT } from "./clean.mjs";
+
 const ALLOWED_ORIGINS = ["https://cinemaladder.com", "https://www.cinemaladder.com", "http://localhost:8000"];
 const isAllowed = o => ALLOWED_ORIGINS.includes(o);
 
@@ -35,7 +37,7 @@ export default {
         const readable = t => !!t && !/[^\u0000-\u024F\u2000-\u206F\u2100-\u27BF\u2E80-\u30FF\u3400-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/.test(t);
         const pages = await Promise.all([tmdb("/movie/now_playing" + q + 1), tmdb("/movie/now_playing" + q + 2), tmdb("/movie/upcoming" + q + 1)]);
         const map = new Map();
-        pages.flatMap(p => p.results || []).filter(m => readable(m.title)).forEach(m => map.set(m.id, {
+        pages.flatMap(p => p.results || []).filter(m => readable(m.title) && !lewdTitle(m)).forEach(m => map.set(m.id, {
           id: m.id, title: m.title, original: m.original_title, date: m.release_date, poster: m.poster_path, pop: m.popularity,
         }));
         const top = [...map.values()].sort((a, b) => b.pop - a.pop).slice(0, 10);
@@ -87,8 +89,10 @@ export default {
     const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
     if (!q) return json([], cors);
 
+    // &year=2026 を付けると、その年に日本で初めて劇場公開された作品だけを返す（トップ10を選ぶページ用。旧作の再上映は出さない）
+    const year = /^20\d\d$/.test(url.searchParams.get("year") || "") ? url.searchParams.get("year") : "";
     const api = "https://api.themoviedb.org/3/search/movie?query=" + encodeURIComponent(q) +
-      "&language=ja-JP&region=JP&include_adult=false&page=1";
+      "&language=ja-JP&region=JP&include_adult=false&page=1" + (year ? "&year=" + year : "");
     const r = await fetch(api, {
       headers: { Authorization: "Bearer " + env.TMDB_TOKEN, accept: "application/json" },
       cf: { cacheTtl: 3600, cacheEverything: true }, // 同じ検索語は1時間キャッシュして TMDB への負荷を減らす
@@ -122,10 +126,34 @@ export default {
       const g = m.genre_ids || [];
       return g.includes(10770) || (g.length === 1 && g[0] === 10402 && (m.vote_count || 0) < 50);
     };
-    const out = (j.results || [])
+    const list = (j.results || [])
       .filter(m => (m.genre_ids || []).length || (m.vote_count || 0) >= 5 || (m.release_date || "") >= since)
       .filter(m => !notFilm(m) || exact(m))
-      .slice(0, 20).map(m => ({
+      .slice(0, 20);
+    // 成人向けの作品（AV・グラビア・ピンク映画など）を外す。TMDB で印の付いていないものが多いので、題名の言葉と、
+    // 評価の少ない作品は登録内容（分類の言葉・制作会社・年齢区分）も見る（worker/clean.mjs）
+    const named = m => exact(m) && n(q).length >= 5;   // 「人妻」のような短い言葉は、題名を打ったとはみなさない
+    const jpDate = d => (d.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates
+      ?.filter(x => (x.type === 2 || x.type === 3) && !/festival|映画祭/i.test(x.note || "")).map(x => (x.release_date || "").slice(0, 10)).sort()[0] || "";
+    const drop = async m => {
+      const a = lewdTitle(m);
+      if (a === "hard" || (a && !named(m))) return true;
+      if (!year && (m.vote_count || 0) >= INFO_LIMIT) return false;
+      const d = await fetch(`https://api.themoviedb.org/3/movie/${m.id}?language=ja-JP&append_to_response=${INFO}`, {
+        headers: { Authorization: "Bearer " + env.TMDB_TOKEN, accept: "application/json" },
+        cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400 * 7, "300-599": 0 } },
+      }).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (!d) return !!year || (m.vote_count || 0) < 10;   // 確かめられなかったときは、評価のごく少ない作品を出さない
+      if (year) {
+        const at = jpDate(d);
+        if (!at.startsWith(year)) return true;
+        m.release_date = at;
+      }
+      const b = lewdInfo(d);
+      return b === "hard" || (!!b && !named(m));
+    };
+    const bad = await Promise.all(list.map(drop));
+    const out = list.filter((m, i) => !bad[i]).map(m => ({
       id: m.id, title: fixRad(m.title), original: m.original_title, date: m.release_date, poster: m.poster_path,
       votes: m.vote_count || 0, pop: Math.round((m.popularity || 0) * 10) / 10,
     }));

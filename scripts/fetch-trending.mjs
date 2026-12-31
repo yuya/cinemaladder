@@ -1,6 +1,7 @@
 // 日本で上映中・公開予定の映画を TMDB から取得し、人気上位10本を data/trending.json に書き出す。
 // GitHub Actions から毎日実行する。トークンはリポジトリの Secret（TMDB_TOKEN）から読む。
 import { writeFile, mkdir } from "node:fs/promises";
+import { lewdTitle } from "../worker/clean.mjs";
 
 // ジャンル名は TMDB の日本語訳を使わず、番号から決める（TMDB の訳は History が「履歴」になるなど不自然なものがあるため）
 const GENRE_JA = { 28: "アクション", 12: "アドベンチャー", 16: "アニメーション", 35: "コメディ", 80: "犯罪", 99: "ドキュメンタリー", 18: "ドラマ", 10751: "ファミリー", 14: "ファンタジー", 36: "歴史", 27: "ホラー", 10402: "音楽", 9648: "ミステリー", 10749: "ロマンス", 878: "サイエンスフィクション", 10770: "テレビ映画", 53: "スリラー", 10752: "戦争", 37: "西部劇" };
@@ -38,7 +39,7 @@ const pages = await Promise.all([
 ]);
 const map = new Map();
 for (const m of pages.flatMap(p => p.results || [])) {
-  if (!readable(m.title) || untranslated(m)) continue;
+  if (!readable(m.title) || untranslated(m) || lewdTitle(m)) continue;
   map.set(m.id, { id: m.id, title: m.title, original: m.original_title, date: m.release_date, poster: m.poster_path, pop: m.popularity });
 }
 const items = [...map.values()].sort((a, b) => b.pop - a.pop).slice(0, 10);

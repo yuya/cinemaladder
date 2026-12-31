@@ -3,6 +3,7 @@
 // ポスターや作品情報を出せるようにするため。古い作品も消さずに足していく。
 // GitHub Actions から毎日実行し、新しく登録された作品も拾う。
 import { writeFile, readFile, mkdir } from "node:fs/promises";
+import { lewdTitle, lewdInfo, INFO } from "../worker/clean.mjs";
 
 const TOKEN = process.env.TMDB_TOKEN;
 if (!TOKEN) { console.error("TMDB_TOKEN が設定されていません"); process.exit(1); }
@@ -33,12 +34,6 @@ const JIS1 = (() => {
 })();
 const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.original_title && !/[\u3040-\u30FF]/.test(m.title || "") &&
   [...(m.title || "")].some(c => /\p{Script=Han}/u.test(c) && !JIS1.has(c));
-// グラビアアイドルのイメージビデオは、TMDB に「日本で劇場公開」の作品として登録されていることがあり、成人向けの印も付いていないので、上の条件を通ってしまう。
-// ジャンルがなく評価もほとんどない作品のうち、紹介文に「イメージ映像」「グラビア」などとあるもの、
-// または、出演者が女性1人だけでスタッフの登録がない1時間以上のものは外す（trailadder と同じ判定）
-const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
-  (/イメージ(映像|ビデオ|DVD)|グラビア|グラドル/.test(d.overview || "") ||
-   ((d.credits?.cast || []).length === 1 && d.credits.cast[0].gender === 1 && !(d.credits.crew || []).length && (d.runtime || 0) >= 60));
 
 // 日本時間の今日。範囲は1か月前〜2か月後（月末で日がずれるときは、その月の末日にする。trailadder の addMonths と同じ）
 const today = new Date(Date.now() + 9 * 3600e3);   // 日本時間の日付として扱う
@@ -74,8 +69,8 @@ await Promise.all(Array.from({ length: 8 }, async () => {
   while (next < list.length) {
     const m = list[next++];
     try {
-      const info = await get(`/movie/${m.id}?language=ja-JP&append_to_response=release_dates,credits`);
-      if (gravure(info)) { dropped.push(m.id); console.log("外した作品：" + m.title); continue; }
+      const info = await get(`/movie/${m.id}?language=ja-JP&append_to_response=${INFO}`);
+      if (lewdTitle(info) || lewdInfo(info)) { dropped.push(m.id); console.log("外した作品：" + m.title); continue; }
       const jp = (info.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
       const date = ((jp.find(d => d.type === 3) || jp.find(d => d.type === 2))?.release_date || "").slice(0, 10);
       if (date && date >= from && date <= to) {
