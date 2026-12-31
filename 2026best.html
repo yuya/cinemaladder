@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2026年の映画トップ10を選ぶ - Cinemaladder</title>
 <meta name="description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
-<link rel="canonical" href="https://cinemaladder.com/flow">
+<link rel="canonical" href="https://cinemaladder.com/2026best">
 <meta property="og:site_name" content="Cinemaladder">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cinemaladder.com/flow">
+<meta property="og:url" content="https://cinemaladder.com/2026best">
 <meta property="og:title" content="2026年の映画トップ10を選ぶ">
 <meta property="og:description" content="2026年に日本で公開された映画から、ダイヤルを回してトップ10を選べます。並べ替えて、1枚の画像にして保存や共有ができます。">
 <meta property="og:image" content="https://cinemaladder.com/brand/og-flow.jpg">
@@ -522,7 +522,7 @@ $("#res").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const m=
   const T=at<0?Math.min(4,max()):at,n=RM?0:Math.min(4,T);pos=T-n;rot=-(4-n)*STEP;cur=-1;draw();ready=true;
   const lead=rot,t0=performance.now()+250;if(lead&&!RM){const f=t=>{if(seen||drag)return;const p=clamp((t-t0)/1300,0,1);rot=lead*(1-p)**3;if(p<1)requestAnimationFrame(f);spin(rot)};if(!n)requestAnimationFrame(f);else rot=0}else if(RM)rot=0;
   setTimeout(()=>{if(!seen&&!drag)n?to(T,3.2):rest()},n?250:1600);rest()
-  if(location.hash==="#rank"){history.replaceState(null,"","/flow");if(pick.length>=3)go("rank")}})();
+  if(location.hash==="#rank"){history.replaceState(null,"","/2026best");if(pick.length>=3)go("rank")}})();
 addEventListener("resize",()=>{draw();weeks()});document.fonts?.ready.then(()=>weeks());
 </script>
 </html>

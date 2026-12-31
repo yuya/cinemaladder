@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script>/* 作品の並び（?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!new URLSearchParams(location.search).get("f")&&!(location.hash==="#make"&&self!==top))location.replace("/flow"+(location.hash==="#make"?"#rank":""))</script>
+<script>/* 作品の並び（?f=）がないときは、選ぶページへ。#make は、選ぶページが画像を作るために中で開くとき */if(!new URLSearchParams(location.search).get("f")&&!(location.hash==="#make"&&self!==top))location.replace("/2026best"+(location.hash==="#make"?"#rank":""))</script>
 <title>2026年の映画トップ10 - Cinemaladder</title>
 <meta name="description" content="選んだ2026年の映画トップ10です。作品を押すと、レビューサイトや配信サービスを探せます。">
 <meta property="og:site_name" content="Cinemaladder">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/fonts/compl.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Urbanist:wght@800&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="/css/base.css">
-<!-- 選んだトップ10の共有ページ（/best?y=2026&f=番号-番号…）と、保存する画像の描き手（flow.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
+<!-- 選んだトップ10の共有ページ（/best?y=2026&f=番号-番号…）と、保存する画像の描き手（2026best.html が #make を付けて中で開く）。このファイルを直接直す（README の「トップ10のページ」を参照） -->
 <style>
 
 /* いまどの段階か（1 作品を選ぶ › 2 順位を決める › 3 画像を作る） */
@@ -36,7 +36,7 @@
 .steps .ok{color:#fff}.steps button:disabled{cursor:default}
 /* 余白は --s1〜--s6（4・8・12・16・24・32）だけ。文字は 13・15・16・19・28。押せる場所は44px以上 */
 :root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --r: 12px; --on: var(--surface); }
-:root[data-theme="dark"] { --on: #4a4a56; --bg: #17171c; --surface: #212128; --fg: #fff; --muted: #a9a9b5; --line: #34343e; --sk: #2a2a32; --accent: #e8607a; --accent-soft: #3a1d25; --font: "LINE Seed JP", "Hiragino Sans", sans-serif; --font-display: var(--font); --num: "Oswald", var(--font); } /* flow.html（ホイールの画面）と同じ黒と書体 */
+:root[data-theme="dark"] { --on: #4a4a56; --bg: #17171c; --surface: #212128; --fg: #fff; --muted: #a9a9b5; --line: #34343e; --sk: #2a2a32; --accent: #e8607a; --accent-soft: #3a1d25; --font: "LINE Seed JP", "Hiragino Sans", sans-serif; --font-display: var(--font); --num: "Oswald", var(--font); } /* 2026best.html（ホイールの画面）と同じ黒と書体 */
 body { margin: 0; padding: var(--sat) 0 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); font-feature-settings: "palt" 1; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -111,7 +111,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
 .lays [aria-pressed="true"] { color: #fff; font-weight: 700; } .lays [aria-pressed="true"] svg { outline: 2px solid var(--accent); fill: #fff; }
 .mid { display: flex; justify-content: center; margin-top: var(--s4); }
 .opts { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s2) 0 var(--s4); }
-/* できた画像はフィルムの1コマに収める（穴は flow.html のフィルムと同じ） */
+/* できた画像はフィルムの1コマに収める（穴は 2026best.html のフィルムと同じ） */
 .fr { padding: 14px 0; background: repeating-linear-gradient(90deg, #fff4e3 0 6px, #0000 6px 13px) 3px 3px / 100% 4px no-repeat, repeating-linear-gradient(90deg, #fff4e3 0 6px, #0000 6px 13px) 3px calc(100% - 3px) / 100% 4px no-repeat; margin: 0 calc(var(--gutr) * -1) 0 calc(var(--gutl) * -1); }
 .pic { display: block; margin: 0 auto; max-width: 100%; max-height: 60vh; border-radius: 4px; background: #111115; animation: come .55s cubic-bezier(.2, 1.2, .4, 1) both; }
 @keyframes come { from { opacity: 0; transform: translateY(24px) scale(.94); } }
@@ -152,7 +152,7 @@ li.drag { z-index: 2; box-shadow: 0 8px 24px #0004; border-radius: var(--r) !imp
   <div class="go"><div class="in"><span id="cnt" aria-live="polite"></span><button class="btn p" id="make" type="button">画像とリンクを作る</button></div></div>
 </main>
 
-<ol class="steps" id="steps" aria-label="作る流れ" hidden><li><a class="ok" href="/flow"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8.69 13.46V6.36Q8.57 6.43 8.42 6.49Q8.26 6.56 8.09 6.63Q7.92 6.7 7.76 6.77Q7.6 6.83 7.47 6.9V5.54Q7.59 5.47 7.81 5.35Q8.03 5.24 8.29 5.1Q8.54 4.95 8.76 4.8Q8.98 4.66 9.09 4.54H10.53V13.46Z"/></svg><b>1</b></i>作品を選ぶ</a></li><li><a class="ok" href="/flow#rank"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.56 13.52V12.22L8.7 8.94Q8.94 8.58 9.15 8.24Q9.37 7.89 9.51 7.54Q9.64 7.19 9.64 6.81Q9.64 6.42 9.49 6.23Q9.34 6.05 9.07 6.05Q8.77 6.05 8.61 6.21Q8.44 6.38 8.38 6.65Q8.32 6.93 8.32 7.27V7.71H6.54V7.23Q6.54 6.44 6.79 5.82Q7.05 5.2 7.6 4.84Q8.15 4.48 9.04 4.48Q10.24 4.48 10.85 5.11Q11.46 5.73 11.46 6.84Q11.46 7.38 11.29 7.84Q11.12 8.3 10.84 8.74Q10.56 9.17 10.24 9.64L8.61 12.07H11.22V13.52Z"/></svg><b>2</b></i>仕上げる</a></li></ol>
+<ol class="steps" id="steps" aria-label="作る流れ" hidden><li><a class="ok" href="/2026best"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8.69 13.46V6.36Q8.57 6.43 8.42 6.49Q8.26 6.56 8.09 6.63Q7.92 6.7 7.76 6.77Q7.6 6.83 7.47 6.9V5.54Q7.59 5.47 7.81 5.35Q8.03 5.24 8.29 5.1Q8.54 4.95 8.76 4.8Q8.98 4.66 9.09 4.54H10.53V13.46Z"/></svg><b>1</b></i>作品を選ぶ</a></li><li><a class="ok" href="/2026best#rank"><i><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.56 13.52V12.22L8.7 8.94Q8.94 8.58 9.15 8.24Q9.37 7.89 9.51 7.54Q9.64 7.19 9.64 6.81Q9.64 6.42 9.49 6.23Q9.34 6.05 9.07 6.05Q8.77 6.05 8.61 6.21Q8.44 6.38 8.38 6.65Q8.32 6.93 8.32 7.27V7.71H6.54V7.23Q6.54 6.44 6.79 5.82Q7.05 5.2 7.6 4.84Q8.15 4.48 9.04 4.48Q10.24 4.48 10.85 5.11Q11.46 5.73 11.46 6.84Q11.46 7.38 11.29 7.84Q11.12 8.3 10.84 8.74Q10.56 9.17 10.24 9.64L8.61 12.07H11.22V13.52Z"/></svg><b>2</b></i>仕上げる</a></li></ol>
 <main id="done" hidden>
   <div class="in">
     <h1 tabindex="-1">できました</h1>
@@ -346,7 +346,7 @@ async function render() {
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
     /* ギャラリー：黒地に網点。同じ大きさのポスターを均等に並べ、下に「1 題名」を添える。文字の大きさは全作品で同じにし、ポスターの幅からはみ出さない。2行に入らない分は「…」 */
-    /* 段の分け方は、10本そろったときと同じ場所に前から詰める（/flow のプレビューと同じ）。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
+    /* 段の分け方は、10本そろったときと同じ場所に前から詰める（/2026best のプレビューと同じ）。縦長は左に寄せて 3・3・4 とし、空いた右上にタイトルを置く */
     const rows = wide ? [5, 5] : [3, 3, 4];
     const A = wide ? { w: 161, gx: 64, t: 14 } : { w: 230, gx: 24, t: 20 }, h = A.w * 1.5, cap = 10 + A.t * 2.6, rg = wide ? 14 : 24;
     let yy = (H - rows.length * (h + cap) - (rows.length - 1) * rg) / 2, i = 0; const y1st = yy;
@@ -388,7 +388,7 @@ async function render() {
   } else {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
-    /* 行の高さは10本ぶんで固定（/flow のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
+    /* 行の高さは10本ぶんで固定（/2026best のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
     list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = Titles.midT(q + rh / 2, f, l.length); text(String(i + 1), x + z * 0.95, Titles.midN(q + rh / 2, z), S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
@@ -403,7 +403,7 @@ $("#make").addEventListener("click", () => {
   history.pushState({ done: 1 }, ""); show("done", true); press(); $("#open").href = link();
   $("#code").value = `<iframe src="${link("&embed=1")}" width="100%" height="420" style="border:0" loading="lazy" title="${heading(y)}"></iframe>`; $("#frame").src = link("&embed=1");
 });
-$("#back").addEventListener("click", () => (y === YEAR ? (location.href = "/flow#rank") : history.back()));
+$("#back").addEventListener("click", () => (y === YEAR ? (location.href = "/2026best#rank") : history.back()));
 addEventListener("popstate", () => { if (!$("#done").hidden) show("edit", true); });
 $("#save").addEventListener("click", async () => {
   const f = new File([blob], `cinemaladder-best-${y}.png`, { type: "image/png" });
@@ -419,10 +419,10 @@ fetch("/brand/icon.svg").then((r) => r.text()).then((s) => { $(".logo svg").oute
 (async () => {
   await load();
   const ids = [...new Set((P.get("f") || "").split("-").filter((s) => /^\d{1,9}$/.test(s)).map(Number))].slice(0, MAX);
-  if (!ids.length) { restore(); draw(); show("edit"); if (location.hash === "#make" && list.length >= 3) { history.replaceState(null, "", "/best"); $("#make").click(); } return; } // #make：flow.html（リールで選ぶ画面）から来たとき
+  if (!ids.length) { restore(); draw(); show("edit"); if (location.hash === "#make" && list.length >= 3) { history.replaceState(null, "", "/best"); $("#make").click(); } return; } // #make：2026best.html（リールで選ぶ画面）から来たとき
   if (P.get("embed")) document.documentElement.classList.add("embed");
   const v = (await Promise.all(ids.map(film))).filter(Boolean);
-  document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = y === YEAR ? "/flow" : "/best?y=" + y;
+  document.title = `${heading(y)} - Cinemaladder`; $("#vh").textContent = heading(y); $("#mine").href = y === YEAR ? "/2026best" : "/best?y=" + y;
   $("#vlist").innerHTML = v.map((m, i) => `<li><a class="pick" href="/?f=${m.id}"${P.get("embed") ? ' target="_blank" rel="noopener"' : ""}><span class="no">${i + 1}</span>${img(m)}<span class="tt">${esc(m.title)}<small>${meta(m)}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`).join("");
   show("view");
 })();
