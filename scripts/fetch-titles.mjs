@@ -2,6 +2,7 @@
 // 訪問者がトークンなしで候補を出せるように、GitHub Actions から毎日実行する。
 // 人気順・評価数順に、邦画と全体からそれぞれ集めて重複を除く。
 import { writeFile, mkdir } from "node:fs/promises";
+import { lewdTitle, lewdInfo, INFO, INFO_LIMIT } from "../worker/clean.mjs";
 
 const TOKEN = process.env.TMDB_TOKEN;
 if (!TOKEN) { console.error("TMDB_TOKEN が設定されていません"); process.exit(1); }
@@ -31,12 +32,6 @@ const JIS1 = (() => {
 })();
 const untranslated = m => !!m && m.original_language !== "ja" && m.title === m.original_title && !/[\u3040-\u30FF]/.test(m.title || "") &&
   [...(m.title || "")].some(c => /\p{Script=Han}/u.test(c) && !JIS1.has(c));
-// グラビアアイドルのイメージビデオは、TMDB に「日本で劇場公開」の作品として登録されていることがあり、成人向けの印も付いていないので、上の条件を通ってしまう。
-// ジャンルがなく評価もほとんどない作品のうち、紹介文に「イメージ映像」「グラビア」などとあるもの、
-// または、出演者が女性1人だけでスタッフの登録がない1時間以上のものは外す（trailadder と同じ判定）
-const gravure = d => !(d.genres || []).length && (d.vote_count || 0) < 5 &&
-  (/イメージ(映像|ビデオ|DVD)|グラビア|グラドル/.test(d.overview || "") ||
-   ((d.credits?.cast || []).length === 1 && d.credits.cast[0].gender === 1 && !(d.credits.crew || []).length && (d.runtime || 0) >= 60));
 
 const base = "language=ja-JP&include_adult=false&include_video=false";
 const lists = [
@@ -77,15 +72,18 @@ for (const list of results) for (const m of list) {
   const orig = m.original_title && m.original_title !== m.title && readable(m.original_title) ? m.original_title : "";
   // 公開日は年月日まで入れる（公開まもない作品を候補の上に寄せるため。画面には年だけ出す）
   const row = [m.id, m.title, m.release_date || "", m.poster_path || "", orig, m.vote_count || 0, Math.round((m.popularity || 0) * 10) / 10];
+  if (lewdTitle(m)) continue;
   map.set(m.id, row);
-  if (!g.length && (m.vote_count || 0) < 5) bare.push(m.id);
+  if ((m.vote_count || 0) < INFO_LIMIT && (m.original_language === "ja" || !g.length)) bare.push(m.id);
 }
-// ジャンルも評価もない新作は、詳しい登録内容を見てイメージビデオを外す
-for (const id of bare) {
-  if (!map.has(id)) continue;
-  const info = await get(`/movie/${id}?language=ja-JP&append_to_response=credits`).catch(() => null);
-  if (info && gravure(info)) { console.log("外した作品：" + map.get(id)[1]); map.delete(id); }
-}
+// 評価の少ない日本の作品とジャンルのない作品は、詳しい登録内容を見て、成人向けの作品とイメージビデオを外す（worker/clean.mjs）
+let nb = 0;
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (nb < bare.length) {
+    const id = bare[nb++], info = await get(`/movie/${id}?language=ja-JP&append_to_response=${INFO}`).catch(() => null);
+    if (info && map.has(id) && lewdInfo(info)) { console.log("外した作品：" + map.get(id)[1]); map.delete(id); }
+  }
+}));
 const items = [...map.values()];
 if (items.length < 500) throw new Error(`取得できた作品が少なすぎるため更新を中止しました（${items.length}件）`);
 

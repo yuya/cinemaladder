@@ -415,7 +415,7 @@ async function searchTMDB(q) {
   ctrl?.abort();
   ctrl = new AbortController();
   const sig = ctrl.signal;
-  const remote = fetch(TMDB_PROXY + "?q=" + E(q), { signal: sig })
+  const remote = fetch(TMDB_PROXY + "?v=2&q=" + E(q), { signal: sig })
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -787,7 +787,7 @@ async function lookupMovie(q, id) {
     if (m) return m;
   } catch (e) {}
   try {
-    const r = await fetch(TMDB_PROXY + "?q=" + E(q));
+    const r = await fetch(TMDB_PROXY + "?v=2&q=" + E(q));
     if (r.ok) {
       const list = (await r.json()).map?.(fixT);
       if (Array.isArray(list)) {

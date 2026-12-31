@@ -1,6 +1,7 @@
 // 指定した年に日本で商業公開された映画を集め（Wikipedia の一覧と TMDB を突き合わせる）、data/year-<年>.json に書き出す（「今年のトップ10」の作品を流す画面用）。
 // 使い方：node scripts/fetch-year.mjs 2026
 import { writeFile, readFile, mkdir } from "node:fs/promises";
+import { lewdTitle, lewdInfo, INFO } from "../worker/clean.mjs";
 
 const TOKEN = process.env.TMDB_TOKEN;
 if (!TOKEN) { console.error("TMDB_TOKEN が設定されていません"); process.exit(1); }
@@ -112,7 +113,8 @@ const again = [], WD = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t)
 let wi = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (wi < WD.length) {
-    const w = WD[wi++], d = await get(`/movie/${w.m.id}/release_dates`).catch(() => null);
+    const w = WD[wi++], d = await get(`/movie/${w.m.id}?language=ja-JP&append_to_response=${INFO}`).catch(() => null);
+    if (d && (lewdTitle(d) || lewdInfo(d))) { w.old = true; console.log("外した作品：" + w.t); continue; }
     const jp = (d?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates || [];
     if (jp.some(r => (r.type === 2 || r.type === 3) && !/festival|映画祭/i.test(r.note || "") && +r.release_date.slice(0, 4) <= +YEAR - 2)) { w.old = true; again.push(w.t); }
   }
