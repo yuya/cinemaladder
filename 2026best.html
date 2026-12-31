@@ -36,7 +36,7 @@
 :root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","LINE Seed JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-html{touch-action:manipulation}/* 続けて押したときに、ブラウザ標準の拡大が働かないように（2本指の拡大は残す） */
+html{touch-action:manipulation}.zm,.zm *{touch-action:auto!important}/* 続けて押したときに、ブラウザ標準の拡大が働かないように（2本指の拡大は残す） */
 body{margin:0;touch-action:manipulation;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
 [hidden]{display:none!important}
@@ -316,9 +316,11 @@ function pull(x){held.cx=x;const u=clamp(innerWidth*.12,34,60);while(Math.abs(x-
 function letgo(){if(!held)return;clearInterval(held.t);const o=pool.find(o=>o.k&&+o.e.dataset.i===held.i),t=o?.e.style.translate;held=null;grip();if(o)wa(o.e,[{translate:t,scale:1.07},{translate:"0px 0px",scale:1}],{duration:240,easing:"cubic-bezier(.3,1.5,.5,1)"});buzz(16)}
 /* カバーを直接はらう・横のカバーを押す・真ん中を2回押すと選ぶ */
 const cf=$("#cf");let tap=0,lp=0;const coverAt=(x,y)=>{const el=document.elementsFromPoint(x,y).find(q=>q.closest?.(".c"))?.closest(".c");return el?+el.dataset.i:-1};
-cf.onpointerdown=e=>{if(e.button||held)return;cf.setPointerCapture(e.pointerId);const i=mode==="rank"?coverAt(e.clientX,e.clientY):-1,at={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(lp);if(i>=0)lp=setTimeout(()=>{if(mode==="rank"&&drag)take(i,at)},380);cf.at=at;drag={x:e.clientX,x0:e.clientX,p:pos,v:0,t:e.timeStamp};if(coast){coast=null;settle()}run()};
+cf.onpointerdown=e=>{if(e.button||held)return;cf.mv=!!coast||Math.abs(vel)>1;/* 動いている途中に押したときは、止めるだけ */cf.setPointerCapture(e.pointerId);const i=mode==="rank"?coverAt(e.clientX,e.clientY):-1,at={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(lp);if(i>=0)lp=setTimeout(()=>{if(mode==="rank"&&drag)take(i,at)},380);cf.at=at;drag={x:e.clientX,x0:e.clientX,p:pos,v:0,t:e.timeStamp};if(coast){coast=null;settle()}run()};
 cf.onpointermove=e=>{if(held){if(e.pointerId===held.id)pull(e.clientX);return}if(cf.at&&Math.hypot(e.clientX-cf.at.x,e.clientY-cf.at.y)>8)clearTimeout(lp);if(!drag||drag.x==null)return;if(dw)settle();const dx=e.clientX-drag.x,dt=Math.max(4,e.timeStamp-drag.t)/1e3,go=-dx/(coverW()*.5);drag.x=e.clientX;drag.t=e.timeStamp;drag.p+=go;rot+=go*STEP;pos=edge(drag.p);drag.v=drag.v*.7+go/dt*.3;vel=drag.v};
-cf.onpointercancel=e=>{clearTimeout(lp);held?letgo():end(e)};cf.onpointerup=e=>{clearTimeout(lp);if(held)return letgo();if(!drag)return;if(Math.abs(e.clientX-drag.x0)<6){drag=null;const c=coverAt(e.clientX,e.clientY),i=c<0?cur:c;if(i===cur){if(e.timeStamp-tap<340){tap=0;press()}else tap=e.timeStamp;to(cur)}else to(i);return}end(e)};
+cf.onpointercancel=e=>{clearTimeout(lp);held?letgo():end(e)};cf.onpointerup=e=>{clearTimeout(lp);if(held)return letgo();if(!drag)return;if(Math.abs(e.clientX-drag.x0)<6){drag=null;const c=coverAt(e.clientX,e.clientY),i=c<0?cur:c;if(i!==cur||c<0||cf.mv){tap=0;return to(i)}
+    /* 真ん中のカバー：選んでいない作品は1回で選ぶ。選択中の作品は、うっかり外れないよう2回で外す（選んだ直後の続けた1回は数えない） */
+    const m=list[cur];if(e.timeStamp-cf.sel<500)return to(cur);if(m&&!isIn(m)){tap=0;cf.sel=e.timeStamp;pos=cur;vel=0;press()}else if(e.timeStamp-tap<340){tap=0;press()}else tap=e.timeStamp;to(cur);return}end(e)};
 addEventListener("wheel",e=>{if(!$("#fd").hidden)return;coast=null;const g=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/130;pos=clamp(pos+g,0,max());rot+=g*STEP;vel=g*20;run();clearTimeout(wh.t);wh.t=setTimeout(()=>to(pos,10),110)},{passive:true});
 addEventListener("keydown",e=>{if(!$("#fd").hidden){if(e.key==="Escape")shut();return}const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();to((coast?coast.l:cur)+s,12)}else if((e.key==="Enter"||e.key===" ")&&(e.target===wh||e.target===document.body)){e.preventDefault();press()}});
 /* ===== 選ぶ ===== */
@@ -369,6 +371,13 @@ async function fetchFrame(m,el,slot,done){if(!el||!slot||RM)return done();
   await Promise.all([go(f,[box(R,16,6),box(S,3,1)],360,E),go(e,[{transform:`translate(${R.left}px,${R.top}px)`},{transform:`translate(${S.left}px,${S.top}px) scale(${S.width/R.width},${S.height/R.height})`}],360,E)]);
   done();f.remove();e.remove()}
 $("#ok").onclick=press;$("#ok").onpointerdown=e=>{const b=$("#ok").getBoundingClientRect(),f=(v,a,s)=>clamp((v-a)/s*2-1,-1,1);$("#ok").style.setProperty("--px",f(e.clientX,b.left,b.width));$("#ok").style.setProperty("--py",f(e.clientY,b.top,b.height));if(!$("#ok").disabled)$("#ok").classList.add("dn")};for(const t of["pointerup","pointercancel","pointerleave"])$("#ok").addEventListener(t,()=>setTimeout(()=>$("#ok").classList.remove("dn"),90));
+/* ===== iPhone 標準の2回タップの拡大を止める（touch-action だけでは、立体に並べたカバーなどで効かないことがある） =====
+   指の操作だけで動く所は触れた時点で、ほかは続けて押した2回目の指を離した時点で止める（止めるとボタンの click も来なくなるので、代わりに押す）。
+   すでに拡大されているときは何も止めず、どこでも2本指で戻せるようにする（.zm） */
+const zoomed=()=>(window.visualViewport?.scale||1)>1.01;
+visualViewport?.addEventListener("resize",()=>document.documentElement.classList.toggle("zm",zoomed()));
+{let t0=0,x0=0,y0=0;document.addEventListener("touchstart",e=>{if(!zoomed()&&e.cancelable&&e.target.closest?.("#cf,#yr,#wh,#pv")&&!e.target.closest("button,a,input"))e.preventDefault()},{passive:false});
+  document.addEventListener("touchend",e=>{const p=e.changedTouches[0],quick=e.timeStamp-t0<350&&Math.hypot(p.clientX-x0,p.clientY-y0)<40;t0=e.timeStamp;x0=p.clientX;y0=p.clientY;if(!quick||zoomed()||e.defaultPrevented||!e.cancelable||e.target.closest?.("input,iframe"))return;e.preventDefault();const b=e.target.closest?.("button,a");if(b&&!b.disabled&&document.elementFromPoint(x0,y0)?.closest("button,a")===b)b.click()},{passive:false})}
 /* ===== 画像のタイトル：書き換えると、プレビュー・保存する画像・はじめのハッシュタグに使う。空か元のままなら、いつもの「2026年の映画BEST10」 ===== */
 const NM0="2026年の映画ベスト10";let NM="",NMk="";
 const setNM=(t,keep)=>{NM=Titles.clean(t);if(NM===NM0)NM="";try{NM?localStorage.setItem(Titles.NAME,NM):localStorage.removeItem(Titles.NAME)}catch{}if(!keep)$("#nm").value=NM||NM0};
@@ -448,7 +457,7 @@ function zoom(img){const e=h('<div class="zo" role="dialog" aria-label="画像�
   w.onpointermove=q=>{if(!P.has(q.pointerId))return;P.set(q.pointerId,{x:q.clientX,y:q.clientY});const a=[...P.values()];if(Math.hypot(q.clientX-tx,q.clientY-ty)>8)e.mv=1;if(a.length>1&&g?.d){const n=clamp(g.k*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/g.d,1,5),mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;x=mx-(g.mx-g.x)*n/g.k;y=my-(g.my-g.y)*n/g.k;k=n;put()}else if(g?.p&&k>1){x=g.x+a[0].x-g.p.x;y=g.y+a[0].y-g.p.y;put()}};
   w.onpointerup=w.onpointercancel=q=>{if(!P.delete(q.pointerId))return;base();if(e.mv||P.size||q.type!=="pointerup")return;{const r=B.el.getBoundingClientRect();if(q.clientX<r.left||q.clientX>r.right||q.clientY<r.top||q.clientY>r.bottom)return shutZ()}if(q.timeStamp-tap<320){tap=0;at(k>1.02?1:2.6,q.clientX,q.clientY,1)}else tap=q.timeStamp};
   /* iPhone 標準の拡大（2回タップ・2本指）を止める。touch-action だけでは効かないことがある。× は押せるように除く */
-  for(const n of["touchstart","touchmove","touchend","gesturestart"])e.addEventListener(n,q=>{if(!q.target.closest?.(".ic")&&q.cancelable)q.preventDefault()},{passive:false});
+  for(const n of["touchstart","touchmove","touchend","gesturestart"])e.addEventListener(n,q=>{if(!zoomed()&&!q.target.closest?.(".ic")&&q.cancelable)q.preventDefault()},{passive:false});
   e.addEventListener("wheel",q=>{q.preventDefault();q.stopPropagation();at(k*Math.exp(-q.deltaY/300),q.clientX,q.clientY)},{passive:false});/* 全体図のピンクの枠を動かすと、見ている所も動く。枠の外を押すと、そこへ移る */
   {let o=null;const go=q=>{const r=mm.getBoundingClientRect(),W=innerWidth,H=innerHeight,bw=B.el.offsetWidth*k,bh=B.el.offsetHeight*k;x=W/2-(W*k-bw)/2-((q.clientX-r.left)/r.width+o[0])*bw;y=H/2-(H*k-bh)/2-((q.clientY-r.top)/r.height+o[1])*bh;put()};
     mm.onpointerdown=q=>{q.preventDefault();mm.setPointerCapture(q.pointerId);const u=mu.getBoundingClientRect(),r=mm.getBoundingClientRect(),i=q.clientX>u.left-8&&q.clientX<u.right+8&&q.clientY>u.top-8&&q.clientY<u.bottom+8;o=i?[(u.left+u.width/2-q.clientX)/r.width,(u.top+u.height/2-q.clientY)/r.height]:[0,0];mm.classList.add("on");if(!i)go(q)};
