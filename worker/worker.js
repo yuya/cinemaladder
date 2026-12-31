@@ -89,7 +89,7 @@ export default {
     const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
     if (!q) return json([], cors);
 
-    // &year=2026 を付けると、その年に日本で初めて劇場公開された作品だけを返す（トップ10を選ぶページ用。旧作の再上映は出さない）
+    // &year=2026 を付けると、その年に日本で初めて劇場公開された作品だけを返す（ベスト10を選ぶページ用。旧作の再上映は出さない）
     const year = /^20\d\d$/.test(url.searchParams.get("year") || "") ? url.searchParams.get("year") : "";
     const api = "https://api.themoviedb.org/3/search/movie?query=" + encodeURIComponent(q) +
       "&language=ja-JP&region=JP&include_adult=false&page=1" + (year ? "&year=" + year : "");

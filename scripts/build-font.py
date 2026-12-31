@@ -1,4 +1,4 @@
-"""TOP10 の生成画像に使う和文フォントを作る（fonts/compl-*.woff2 と fonts/compl.css）。
+"""ベスト10の生成画像に使う和文フォントを作る（fonts/compl-*.woff2 と fonts/compl.css）。
 
 元は Compl Sans JP Condensed（https://github.com/kawaokaakiraka/compl-sans-jp-condensed、SIL OFL 1.1）。
 ・フォントに入っている詰め情報（palt）を字幅そのものに焼き込む。Canvas は CSS の font-feature-settings を受け付けないため、

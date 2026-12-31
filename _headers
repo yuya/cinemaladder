@@ -23,7 +23,7 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=86400
 
-# TOP10 の和文フォント
+# ベスト10の画像の和文フォント
 /fonts/*
   Cache-Control: public, max-age=604800
 
