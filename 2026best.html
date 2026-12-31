@@ -36,7 +36,8 @@
 :root{--ink:#17171c;--pink:#e8607a;--cream:#fff4e3;--jp:"LINE Seed JP","Hiragino Sans",sans-serif;--logo:"Urbanist",sans-serif;--num:"Oswald","LINE Seed JP","Hiragino Sans",sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{touch-action:manipulation}/* 続けて押したときに、ブラウザ標準の拡大が働かないように（2本指の拡大は残す） */
+body{margin:0;touch-action:manipulation;display:flex;flex-direction:column;height:100dvh;min-height:560px;overflow:hidden;background:#17171c;color:var(--ink);font:15px/1.4 var(--jp);font-feature-settings:"palt";-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -60,6 +61,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;padding:
 .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .seal{position:absolute;right:-9%;top:-5%;width:max(46%,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:4px double #fff;background:#e8607ac7;color:#fff;font:700 min(2.7vw,10.5px)/1 var(--jp);white-space:nowrap;transform:rotate(-14deg);opacity:0;pointer-events:none;text-shadow:0 0 3px #7a1f3480}
 .c.hold{scale:1.07;z-index:200!important;transition:scale .16s}.c.hold>div{box-shadow:0 0 0 3px var(--pink),0 18px 40px #000a}
+@media(min-width:700px){.seal{width:72px;right:-14px;top:-12px;font-size:14px}}/* 広い画面でも、枠と文字の比率をスマホにそろえる */
 .c.in .seal{opacity:1}.c.wait .seal{opacity:0}
 /* 選んだとき、空いているコマが広がってポスターを囲み、写し取って戻る */
 .fly,.frm,.flash{position:fixed;pointer-events:none;left:0;top:0}
@@ -435,6 +437,8 @@ function zoom(img){const e=h('<div class="zo" role="dialog" aria-label="画像�
   w.onpointerdown=q=>{w.setPointerCapture(q.pointerId);P.set(q.pointerId,{x:q.clientX,y:q.clientY});if(P.size===1){tx=q.clientX;ty=q.clientY;e.mv=0}else e.mv=1;base()};
   w.onpointermove=q=>{if(!P.has(q.pointerId))return;P.set(q.pointerId,{x:q.clientX,y:q.clientY});const a=[...P.values()];if(Math.hypot(q.clientX-tx,q.clientY-ty)>8)e.mv=1;if(a.length>1&&g?.d){const n=clamp(g.k*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/g.d,1,5),mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;x=mx-(g.mx-g.x)*n/g.k;y=my-(g.my-g.y)*n/g.k;k=n;put()}else if(g?.p&&k>1){x=g.x+a[0].x-g.p.x;y=g.y+a[0].y-g.p.y;put()}};
   w.onpointerup=w.onpointercancel=q=>{if(!P.delete(q.pointerId))return;base();if(e.mv||P.size||q.type!=="pointerup")return;{const r=B.el.getBoundingClientRect();if(q.clientX<r.left||q.clientX>r.right||q.clientY<r.top||q.clientY>r.bottom)return shutZ()}if(q.timeStamp-tap<320){tap=0;at(k>1.02?1:2.6,q.clientX,q.clientY,1)}else tap=q.timeStamp};
+  /* iPhone 標準の拡大（2回タップ・2本指）を止める。touch-action だけでは効かないことがある。× は押せるように除く */
+  for(const n of["touchstart","touchmove","touchend","gesturestart"])e.addEventListener(n,q=>{if(!q.target.closest?.(".ic")&&q.cancelable)q.preventDefault()},{passive:false});
   e.addEventListener("wheel",q=>{q.preventDefault();q.stopPropagation();at(k*Math.exp(-q.deltaY/300),q.clientX,q.clientY)},{passive:false});/* 全体図のピンクの枠を動かすと、見ている所も動く。枠の外を押すと、そこへ移る */
   {let o=null;const go=q=>{const r=mm.getBoundingClientRect(),W=innerWidth,H=innerHeight,bw=B.el.offsetWidth*k,bh=B.el.offsetHeight*k;x=W/2-(W*k-bw)/2-((q.clientX-r.left)/r.width+o[0])*bw;y=H/2-(H*k-bh)/2-((q.clientY-r.top)/r.height+o[1])*bh;put()};
     mm.onpointerdown=q=>{q.preventDefault();mm.setPointerCapture(q.pointerId);const u=mu.getBoundingClientRect(),r=mm.getBoundingClientRect(),i=q.clientX>u.left-8&&q.clientX<u.right+8&&q.clientY>u.top-8&&q.clientY<u.bottom+8;o=i?[(u.left+u.width/2-q.clientX)/r.width,(u.top+u.height/2-q.clientY)/r.height]:[0,0];mm.classList.add("on");if(!i)go(q)};
@@ -484,7 +488,7 @@ $("#fin").onclick=()=>{$("#film").classList.remove("wig");gone=[];unBtn()};
   addEventListener("pointerdown",e=>{o=mode==="rank"&&!document.elementsFromPoint(e.clientX,e.clientY).some(x=>x.closest("button,a,.c"))?[e.clientX,e.clientY]:null},true);
   addEventListener("pointerup",e=>{if(o&&Math.hypot(e.clientX-o[0],e.clientY-o[1])<8)F.classList.remove("wig");o=null},true);
   F.addEventListener("pointerdown",e=>{if(mode==="rank"&&!e.button&&!g&&!k){const i=cross(e);if(i>=0){e.preventDefault();F.setPointerCapture(e.pointerId);o=null;k={i,id:e.pointerId,x:e.clientX,y:e.clientY};return}}const b=e.target.closest("button.f");if(mode!=="rank"||!b||e.button||g)return;e.preventDefault();F.setPointerCapture(e.pointerId);const i=+b.dataset.n;
-    const S=[...F.children].map(at);g={b,S,id:e.pointerId,x:e.clientX-S[i][0],y:e.clientY-S[i][1],sx:e.clientX,sy:e.clientY,on:false,t:setTimeout(lift,380)};to(i,12);});
+    const S=[...F.children].map(at);g={b,S,id:e.pointerId,x:e.clientX-S[i][0],y:e.clientY-S[i][1],sx:e.clientX,sy:e.clientY,on:false,t:setTimeout(lift,380)};pos=i;vel=0;coast=null;draw();/* 枠は途中のコマを通らず、押したコマへすぐ移す */});
   F.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;if(!g.on){if(Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<5)return;lift()}
     const S=g.S,X=e.clientX-g.x,Y=e.clientY-g.y;let n=0,best=1e9;for(let i=0;i<pick.length;i++){const d=Math.hypot(S[i][0]-X,(S[i][1]-Y)*1.1);if(d<best){best=d;n=i}}
     const i=+g.b.dataset.n;if(n!==i)reorder(i,n,g.b,S);g.b.style.translate=`${X-S[n][0]}px ${Y-S[n][1]}px`});
