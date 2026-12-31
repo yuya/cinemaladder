@@ -7,4 +7,5 @@ const tagOf = (m) => {
   const t = TAGS[m.id] || (m.title || "").normalize("NFC").replace(/[^\p{L}\p{N}_]/gu, "");
   return !t ? m.title || "" : "#" + (/^[\p{N}_]+$/u.test(t) ? "映画" + t : t); // 数字だけのタグは使えないので「映画」を付ける
 };
-const shareText = (list, url, year = 2026) => [`#${year}年映画ベスト10`, ...list.slice(0, 10).map((m, i) => `${"①②③④⑤⑥⑦⑧⑨⑩"[i]} ${tagOf(m)}`), url].join("\n");
+/* title：書き換えたタイトル。あれば、それをはじめのハッシュタグにする */
+const shareText = (list, url, year = 2026, title = "") => [title ? tagOf({ title }) : `#${year}年映画ベスト10`, ...list.slice(0, 10).map((m, i) => `${"①②③④⑤⑥⑦⑧⑨⑩"[i]} ${tagOf(m)}`), url].join("\n");
