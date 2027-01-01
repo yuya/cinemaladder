@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "tags": {
     "1381071": {
       "tag": "ゴジラマイナスゼロ",
@@ -386,10 +386,10 @@
       "checked": "2026-11-30"
     },
     "1837576": {
-      "tag": "SideM",
+      "tag": "劇場版SideMFANFES_WGF",
       "title": "劇場版 アイドルマスター SideM F＠NTASTIC BATTLE FES ～Who goes first～",
-      "source": "配給会社公式YouTube（アイマスch）予告編概要欄（フランチャイズ共通タグ）",
-      "checked": "2026-11-30"
+      "source": "公式X（アイドルマスター SideMブランド公式 @SideM_official）投稿の #劇場版SideMFANFES_WGF",
+      "checked": "2027-01-01"
     },
     "1814090": {
       "tag": "宇宙戦艦ヤマト",
@@ -584,10 +584,10 @@
       "checked": "2026-12-28"
     },
     "1875670": {
-      "tag": "薬屋のひとりごと",
+      "tag": "薬屋のひとりごと偽りの妃と最後の舞台",
       "title": "薬屋のひとりごと 偽りの妃と最後の舞台",
-      "source": "公式（シリーズ共通タグのみ確認。本作固有タグなしのためタイトル由来のシリーズタグを採用＝2026-12-28 ユーザー委任による判断）",
-      "checked": "2026-12-28"
+      "source": "未確認（題名から記号を除去）。公式サイト・公式Xで作品固有タグ確認できず",
+      "checked": "2027-01-01"
     },
     "1081003": {
       "checked": "2026-12-31",
@@ -4296,6 +4296,498 @@
       "title": "アマゾン、精霊が宿る川",
       "source": "未確認（公式サイト・公式X/Instagram・配給公式で作品特定タグを確認できず、記号抜きタグを登録）",
       "checked": "2026-12-31"
+    },
+    "1122618": {
+      "tag": "グッドワン",
+      "title": "グッドワン",
+      "source": "未確認（題名から記号を除去）。公式サイト・公式X（@goodone0116）・公式YouTubeで作品固有タグ確認できず",
+      "checked": "2027-01-01"
+    },
+    "1127407": {
+      "tag": "フランキーフリーコ",
+      "title": "フランキー・フリーコ",
+      "source": "配給クロックワークスの予告編YouTube動画説明欄の #フランキーフリーコ",
+      "checked": "2027-01-01"
+    },
+    "1174128": {
+      "tag": "大人の童話この恋青少年は禁止です",
+      "title": "大人の童話 〜この恋、青少年は禁止です！〜",
+      "source": "未確認（題名から記号を除去）。作品公式サイト・公式SNSが確認できず、未体験ゾーンの映画たち2026公式ページにも作品固有タグなし",
+      "checked": "2027-01-01"
+    },
+    "1208284": {
+      "tag": "ハルバーシュタットの埋蔵金",
+      "title": "ハルバーシュタットの埋蔵金",
+      "source": "配給インターフィルム公式Instagram（@interfilm_distro）投稿の #ハルバーシュタットの埋蔵金",
+      "checked": "2027-01-01"
+    },
+    "1250007": {
+      "tag": "イートザナイト",
+      "title": "イート・ザ・ナイト",
+      "source": "未確認（題名から記号を除去）。公式サイト・配給グッチーズ・フリースクール公式発信で作品固有タグ確認できず",
+      "checked": "2027-01-01"
+    },
+    "1251900": {
+      "tag": "神社悪魔のささやき",
+      "title": "神社 悪魔のささやき",
+      "source": "配給クロックワークス公式YouTube（Klockworx VOD）動画説明欄の #神社悪魔のささやき",
+      "checked": "2027-01-01"
+    },
+    "1260643": {
+      "tag": "ポールマッカートニーマンオンザラン",
+      "title": "ポール･マッカートニー：マン･オン･ザ･ラン",
+      "source": "未確認（題名から記号を除去）。公式はプレゼント企画で #マン・オン・ザ・ラン と #ポール・マッカートニー を使用しているが、副題のみ／人名のみで広すぎるため不採用",
+      "checked": "2027-01-01"
+    },
+    "1275095": {
+      "tag": "また会えるよね",
+      "title": "また会えるよね",
+      "source": "未確認（題名から記号を除去）。配給エタンチェ公式発信・予告編で作品固有タグ確認できず",
+      "checked": "2027-01-01"
+    },
+    "1479498": {
+      "tag": "ジーコキンチーノの侍",
+      "title": "ジーコ：キンチーノの侍",
+      "source": "未確認（題名から記号を除去）。主催ヒューマックスエンタテインメント公式サイト・公式Instagramで作品固有タグ確認できず",
+      "checked": "2027-01-01"
+    },
+    "1557886": {
+      "tag": "映画教場Reunion",
+      "title": "教場 Reunion",
+      "source": "Netflix Japan公式YouTube動画説明欄の #映画教場Reunion",
+      "checked": "2027-01-01"
+    },
+    "1613789": {
+      "tag": "Vシネゴジュウブンブン",
+      "title": "ナンバーワン戦隊ゴジュウジャーVSブンブンジャー",
+      "source": "公式X（ナンバーワン戦隊ゴジュウジャー【東映公式】 @Gozyu_toei）投稿の #Vシネゴジュウブンブン",
+      "checked": "2027-01-01"
+    },
+    "1654313": {
+      "tag": "Unansweredbutterfly",
+      "title": "Unanswered//butterfly",
+      "source": "未確認（題名から記号を除去）。公式Xは #アンバタ を使用しているが略称のみでタグだけでは作品を特定しにくいため不採用",
+      "checked": "2027-01-01"
+    },
+    "803796": {
+      "tag": "KPOPガールズデーモンハンターズ",
+      "title": "KPOPガールズ! デーモン・ハンターズ",
+      "source": "Netflix Japan公式YouTube動画説明欄の #KPOPガールズデーモンハンターズ",
+      "checked": "2027-01-01"
+    },
+    "987470": {
+      "tag": "白い車に乗った女",
+      "title": "白い車に乗った女",
+      "source": "配給クロックワークス公式Instagram（@klockworxasia）投稿の #白い車に乗った女",
+      "checked": "2027-01-01"
+    },
+    "1288987": {
+      "tag": "オリビアと雲",
+      "title": "オリビアと雲",
+      "source": "未確認（題名から記号を除去）。公式サイト・公式X @olivia_eiga2026 で作品固有ハッシュタグの使用を確認できず（#オリビアと雲 の一般使用は見られた）",
+      "checked": "2027-01-01"
+    },
+    "1767856": {
+      "tag": "UNDERGIRL",
+      "title": "UNDERGIRL",
+      "source": "上映会場・渋谷PARCO公式Instagram @parco_shibuya_official の本作投稿で #UNDERGIRL 使用確認（制作UNDERCOVER公式Instagram @undercover_lab でも本作を告知）",
+      "checked": "2027-01-01"
+    },
+    "1787388": {
+      "tag": "鬼平犯科帳本所の銕",
+      "title": "鬼平犯科帳 本所の銕",
+      "source": "未確認（題名から記号を除去）。公式は #鬼平犯科帳 のみでシリーズ名のため不採用（松竹エンタテインメント公式Instagram）",
+      "checked": "2027-01-01"
+    },
+    "1184854": {
+      "tag": "フォートレイルズ限界を超えてゆけ",
+      "title": "フォー・トレイルズ 限界を超えてゆけ",
+      "source": "予告編YouTube動画説明欄の #フォートレイルズ限界を超えてゆけ（説明欄に配給ザジフィルムズ・公式サイトへの案内あり）",
+      "checked": "2027-01-01"
+    },
+    "1499673": {
+      "tag": "レンタル家族",
+      "title": "レンタル家族",
+      "source": "配給ラビットハウス公式Instagram @usaginoie_film 投稿の #レンタル家族",
+      "checked": "2027-01-01"
+    },
+    "1815799": {
+      "tag": "GEMNIBUSvol2",
+      "title": "GEMNIBUS vol.2",
+      "source": "未確認（題名から記号を除去）。公式X @GEMSTONE_JP は #GEMNIBUS のみでシリーズ／プロジェクト名のため不採用。#GEMNIBUSvol2 の公式使用は確認できず",
+      "checked": "2027-01-01"
+    },
+    "1609580": {
+      "tag": "ストリートスマート",
+      "title": "ストリート・スマート",
+      "source": "未確認（題名から記号を除去）。公式発信で作品固有ハッシュタグ確認できず",
+      "checked": "2027-01-01"
+    },
+    "1298085": {
+      "tag": "口蹄疫から生きのびた豚",
+      "title": "口蹄疫から生きのびた豚",
+      "source": "未確認（題名から記号を除去）。公式サイト・配給マーチ公式Instagram @march_film_0303 で作品固有ハッシュタグの使用を確認できず",
+      "checked": "2027-01-01"
+    },
+    "1786485": {
+      "tag": "劇場版ダーウィンが来た世界のネコのなかまたち",
+      "title": "劇場版ダーウィンが来た！世界のネコのなかまたち",
+      "source": "未確認（題名から記号を除去）。公式サイト・公式X @darwin_zoo で本作固有タグ確認できず。#ダーウィンが来た は番組シリーズ名で広すぎるため不採用",
+      "checked": "2027-01-01"
+    },
+    "1576370": {
+      "tag": "東方神起20thAnniversaryFilmIDENTITY",
+      "title": "東方神起 20th Anniversary Film『IDENTITY』",
+      "source": "未確認（題名から記号を除去）。公式X @TOHOSHINKI_X_JP は #東方神起 #IDENTITY #20th_Anniversary を使用しているが人名・一般語のみで広すぎるため不採用",
+      "checked": "2027-01-01"
+    },
+    "1535944": {
+      "tag": "猫を放つ",
+      "title": "猫を放つ",
+      "source": "映画公式Instagram @_necowohanatu_ 投稿の #猫を放つ",
+      "checked": "2027-01-01"
+    },
+    "1447567": {
+      "tag": "きっと青春大革命カルラ8年の記録",
+      "title": "きっと青春大革命！カルラ8年の記録",
+      "source": "未確認（題名から記号を除去）。公式サイト・配給ノーマルスクリーン公式Instagram @normalscreen で作品固有ハッシュタグの使用を確認できず",
+      "checked": "2027-01-01"
+    },
+    "1670114": {
+      "tag": "スリーゴースト",
+      "title": "スリーゴースト",
+      "source": "公式公演情報で「公式ハッシュタグ：#スリーゴースト」と指定",
+      "checked": "2027-01-01"
+    },
+    "1824798": {
+      "tag": "仮面ライダーマイスwith仮面ライダーエグゼイド",
+      "title": "仮面ライダーマイス with 仮面ライダーエグゼイド",
+      "source": "未確認（題名から記号を除去）。東映太秦映画村公式Instagram @uzumasa_eigamura は #仮面ライダーマイス と #仮面ライダーエグゼイド を別々に使用しており、作品固有の結合タグは確認できず",
+      "checked": "2027-01-01"
+    },
+    "1172503": {
+      "tag": "ただやるべきことを",
+      "title": "ただ、やるべきことを",
+      "source": "未確認（公式サイト https://worktodo-film.com/ ・公式X @worktodo0117 ・予告編YouTube説明欄で作品固有ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1634021": {
+      "tag": "ハローマイフレンド",
+      "title": "ハローマイフレンド",
+      "source": "未確認（公式サイト https://www.hellomyfriend.jp/ ・公式X @bokureci_hmf ・公式Instagram @hello_my_friend_movie ・予告編YouTube説明欄で公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1539299": {
+      "tag": "パワートゥザピープルジョンヨーコライヴインNYC",
+      "title": "パワー・トゥ・ザ・ピープル：ジョン＆ヨーコ・ライヴ・イン・NYC",
+      "source": "未確認（日本劇場公開公式サイト https://www.culture-ville.jp/powertothepeople で作品固有ハッシュタグ確認できず。プレゼント企画の応募用タグはキャンペーン用のため不採用。記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1595942": {
+      "tag": "怪獣天国",
+      "title": "怪獣天国",
+      "source": "河崎実監督公式noteが埋め込む予告編YouTube説明欄の #怪獣天国 https://www.youtube.com/watch?v=2tf1lkjMdfk （説明欄に公式サイト・監督SNSへの案内あり）",
+      "checked": "2027-01-01"
+    },
+    "1464814": {
+      "tag": "道行き",
+      "title": "道行き",
+      "source": "未確認（公式サイト https://www.michiyuki-movie.com/ ・公式X @michiyukimovie ・予告編YouTube説明欄で「映画道行き」等の公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1065968": {
+      "tag": "マザーズキングダム",
+      "title": "マザーズキングダム",
+      "source": "未確認（配給Cinemago公式Instagram @cinemago_tokyo の特集投稿でも作品固有ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1887085": {
+      "tag": "遥かな町へ",
+      "title": "遥かな町へ",
+      "source": "映画公式Instagram @harukanamachie 投稿の #遥かな町へ https://www.instagram.com/p/DeQDomUzMxJ/ （#私の遥かな町へ は感想投稿キャンペーン用のため不採用）",
+      "checked": "2027-01-01"
+    },
+    "1763817": {
+      "tag": "ヘブンズベル",
+      "title": "ヘブンズベル",
+      "source": "未確認（公式情報ページ https://movie.kamuin.com/entry/HEAVENSBELL ・予告編YouTube説明欄で公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1738133": {
+      "tag": "俺の血はピンクの血映画俳優久保新二",
+      "title": "俺の血はピンクの血 映画俳優久保新二",
+      "source": "未確認（Morc阿佐ヶ谷作品ページ https://www.morc-asagaya.com/film/orenochiwa/ 等で公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1738337": {
+      "tag": "モルグの夜に",
+      "title": "モルグの夜に",
+      "source": "未確認（企画制作・紳士淑女社等の公式発信で作品固有ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1601204": {
+      "tag": "ディッシュアップ",
+      "title": "ディッシュアップ",
+      "source": "未確認（公式サイト https://dishup-movie.jp/ ・公式X @dishup_yurie で公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1780426": {
+      "tag": "チャオヤングの墓",
+      "title": "チャオ・ヤングの墓",
+      "source": "未確認（公式サイト http://chaoyoung-ohaka.com/ ・公式X @chaoyoung_ohaka ・予告編YouTube説明欄で公式ハッシュタグ確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1759179": {
+      "tag": "シルバーエクスプレス",
+      "title": "シルバー・エクスプレス",
+      "source": "配給SPOTTED PRODUCTIONS公式YouTube説明欄の #シルバーエクスプレス https://www.youtube.com/watch?v=efN7epE2Gqg （公式サイト https://www.silverexpress2026.com/ への案内あり）",
+      "checked": "2027-01-01"
+    },
+    "1339604": {
+      "tag": "椰子の高さ",
+      "title": "椰子の高さ",
+      "source": "映画公式noteでハッシュタグ『#椰子の高さ』を指定 https://note.com/yashinotakasa/n/n63d630d8b19f",
+      "checked": "2027-01-01"
+    },
+    "1669634": {
+      "tag": "ライフテープ",
+      "title": "ライフテープ",
+      "source": "配給・東風公式Instagram @tofoo_films「安楽涼監督『#ライフテープ』全国公開中」 https://www.instagram.com/reel/DWzvqIgDBsP/",
+      "checked": "2027-01-01"
+    },
+    "1600743": {
+      "tag": "ロングホットサマーバケーション",
+      "title": "ロングホットサマーバケーション",
+      "source": "小野峻志監督公式Instagram @takashi_ono0710「#ロングホットサマーバケーション 4.16(木)舞台挨拶情報」 https://www.instagram.com/p/DXA38CAk2mg/",
+      "checked": "2027-01-01"
+    },
+    "1683000": {
+      "tag": "トーキョーナイトフォール",
+      "title": "トーキョーナイトフォール",
+      "source": "未確認（公式Instagram @arct4film等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1600745": {
+      "tag": "床一面こんな感じ",
+      "title": "床一面こんな感じ",
+      "source": "未確認（公式Instagram @yukaichimen・公式サイト等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1600736": {
+      "tag": "冒険の夜",
+      "title": "冒険の夜",
+      "source": "未確認（公式Instagram @bouken_film等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1841655": {
+      "tag": "映画雷電",
+      "title": "雷電",
+      "source": "映画『雷電』公式Instagram @raiden_movie「#映画雷電 2日目舞台挨拶レポート」 https://www.instagram.com/p/Dg4YiacEr7e/",
+      "checked": "2027-01-01"
+    },
+    "1887122": {
+      "tag": "HAWKSTHEMOVIE2026",
+      "title": "HAWKS THE MOVIE 2026",
+      "source": "未確認（公式X @HAWKSMOVIE2026・公式YouTubeのタグは#ホークス映画でシリーズ共通・年を特定できないため不採用、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1661018": {
+      "tag": "枯れ木に銃弾",
+      "title": "枯れ木に銃弾",
+      "source": "未確認（公式X @kareki_jyuudan等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1505896": {
+      "tag": "HOLDUPMORNING",
+      "title": "HOLD UP MORNING",
+      "source": "未確認（公式Instagram @holdupmovie・公式X @hold_up_morning等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1732290": {
+      "tag": "福山市に帰ってみた",
+      "title": "福山市に帰ってみた",
+      "source": "ナカモトユウ監督Instagram @nakamotofilm「映画『#福山市に帰ってみた』の最新予告編が公開！」 https://www.instagram.com/reel/DZrEtsaxVOu/",
+      "checked": "2027-01-01"
+    },
+    "1845190": {
+      "tag": "新解釈番町皿屋敷お菊寺怨の章",
+      "title": "新解釈番町皿屋敷 お菊寺 怨の章",
+      "source": "未確認（公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1736991": {
+      "tag": "小屋番劇場版",
+      "title": "小屋番 八ヶ岳に生きる 劇場版",
+      "source": "公式予告編YouTube概要欄「#小屋番劇場版」 https://www.youtube.com/watch?v=cGFJvXZBmlY",
+      "checked": "2027-01-01"
+    },
+    "1537860": {
+      "tag": "PEAKEND",
+      "title": "PEAK END",
+      "source": "未確認（公式Instagram @peak__end__・公式サイト等で公式タグ使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1578170": {
+      "tag": "まさゆめ",
+      "title": "まさゆめ",
+      "source": "映画『まさゆめ』公式Instagram @masayume_film「#まさゆめ #ひゃくはちにんコメント」 https://www.instagram.com/p/DaMcklmCWjp/（#映画まさゆめの公式使用は確認できず）",
+      "checked": "2027-01-01"
+    },
+    "1828903": {
+      "tag": "永遠の映画館高田世界館",
+      "title": "永遠の映画館━高田世界館━",
+      "source": "未確認（高田世界館公式Instagramのキャンペーン用#永遠の映画館 #高田世界館のみ確認、単独で作品を指す公式タグなし）",
+      "checked": "2027-01-01"
+    },
+    "1631685": {
+      "tag": "雨にじむ渤海",
+      "title": "雨にじむ渤海",
+      "source": "未確認（宝塚歌劇公式サイトで舞台公演として確認、映画公式タグなし）",
+      "checked": "2027-01-01"
+    },
+    "1548183": {
+      "tag": "AWindowofMemories",
+      "title": "A Window of Memories",
+      "source": "未確認（公式サイト awindowofmemories.com にハッシュタグ記載なし）",
+      "checked": "2027-01-01"
+    },
+    "1715073": {
+      "tag": "ナウアンドゼン",
+      "title": "ナウ・アンド・ゼン",
+      "source": "配給ML9公式YouTube予告編説明欄 #ナウアンドゼン",
+      "checked": "2027-01-01"
+    },
+    "621689": {
+      "tag": "逃亡者狂騒曲",
+      "title": "逃亡者狂騒曲",
+      "source": "映画公式note／公式Instagram @chachatw_2026 #逃亡者狂騒曲",
+      "checked": "2027-01-01"
+    },
+    "1890538": {
+      "tag": "フィールアンフィール",
+      "title": "Feel/Unfeel フィール／アンフィール ―感覚過敏と感じない社会",
+      "source": "公式YouTube本予告説明欄および公式サイト feel-unfeel.com #フィールアンフィール",
+      "checked": "2027-01-01"
+    },
+    "1887123": {
+      "tag": "MarinesDocumentary2026",
+      "title": "MARINES DOCUMENTARY 2026 PLAY MUST GO ON",
+      "source": "千葉ロッテマリーンズ公式YouTube予告編説明欄 #MarinesDocumentary2026",
+      "checked": "2027-01-01"
+    },
+    "1621521": {
+      "tag": "よそ者の会",
+      "title": "よそ者の会",
+      "source": "未確認（公式サイト yosomononokai.com にハッシュタグ記載なし）",
+      "checked": "2027-01-01"
+    },
+    "1634029": {
+      "tag": "在日ミャンマー人わたしたちの自由",
+      "title": "在日ミャンマー人 －わたしたちの自由－",
+      "source": "未確認（公式サイト doi-toshikuni.net/j/myanmar および配給きろくびと公式Instagramで作品単独の公式タグ確認できず）",
+      "checked": "2027-01-01"
+    },
+    "1236428": {
+      "tag": "湯徳章ー私は誰なのかー",
+      "title": "湯徳章ー私は誰なのかー",
+      "source": "未確認（公式サイト thngtek-chiong.com／公式X @thngtek_chiong の公式タグ確認できず）",
+      "checked": "2027-01-01"
+    },
+    "1649900": {
+      "tag": "ゆっくりあるく川村浪子84歳のダンス",
+      "title": "ゆっくり あるく 川村浪子、84歳のダンス",
+      "source": "未確認（公式サイト opoponax.jp/walkslow にハッシュタグ記載なし）",
+      "checked": "2027-01-01"
+    },
+    "1537818": {
+      "tag": "嘘もまことも",
+      "title": "嘘もまことも",
+      "source": "磯部鉄平監督公式X投稿（映画ナタリー引用）#嘘もまことも、公式Instagram @usomomakotomo",
+      "checked": "2027-01-01"
+    },
+    "1462841": {
+      "tag": "LEONIDAS",
+      "title": "LEONIDAS",
+      "source": "未確認（公式サイト leonidas-broadwaycinema.com にハッシュタグ記載なし）",
+      "checked": "2027-01-01"
+    },
+    "1849481": {
+      "tag": "土俵際",
+      "title": "土俵際",
+      "source": "未確認（公式Instagram @dohyogiwa0929 等で『映画土俵際』形の公式タグ確認できず）",
+      "checked": "2027-01-01"
+    },
+    "1754084": {
+      "tag": "劇場版かげる針路",
+      "title": "劇場版 かげる針路",
+      "source": "未確認（福島テレビ公式YouTubeで#かげる針路は確認できたがテレビ版と区別できず、「劇場版」付き公式タグの使用を直接確認できなかったため記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1732759": {
+      "tag": "キャトルミューティ玲子",
+      "title": "キャトルミューティ玲子",
+      "source": "公式Instagram @leiko_movie 投稿の #キャトルミューティ玲子 https://www.instagram.com/p/Dd5jvXekiuV/",
+      "checked": "2027-01-01"
+    },
+    "1369767": {
+      "tag": "鳥を導く",
+      "title": "鳥を導く",
+      "source": "未確認（公式サイト toriwomichibiku.com・公式Instagram @toriwomichibiku・公式YouTube予告で作品固有タグの使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1681834": {
+      "tag": "カルテットという名の青春",
+      "title": "カルテットという名の青春",
+      "source": "未確認（公式サイト tvu.co.jp/movie/quartet・公式X @quartet_bsa・公式YouTube予告で作品固有タグの使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1660496": {
+      "tag": "劇場版ほんとうにあった怖い話ゾク変な間取り",
+      "title": "劇場版 ほんとうにあった怖い話～ゾク変な間取り～",
+      "source": "未確認（公式サイト honkowa-hennamadori-zoku.broadway-web.com・公式YouTube予告で作品固有タグの使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1758157": {
+      "tag": "森に聴くListentotheForest",
+      "title": "森に聴く Listen to the Forest",
+      "source": "未確認（公式サイト alfazbetmovie.com/morinikiku・配給alfazbet公式Instagram @alfazbettokyo・公式YouTube予告で作品固有タグの使用を確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1666838": {
+      "tag": "サンタクロースたちの休暇",
+      "title": "サンタクロースたちの休暇",
+      "source": "未確認（配給・山河図公式Instagram @_sangazu等で公式タグ使用を確認できず、記号抜きタイトルを登録。映画祭・出演者投稿の#サンタクロースたちの休暇は公式使用と確認できず）",
+      "checked": "2027-01-01"
+    },
+    "1569763": {
+      "tag": "竜宮の誘い",
+      "title": "竜宮の誘い",
+      "source": "公式Instagram @ryugu_beast「上映まで残り8日 #竜宮の誘い」 https://www.instagram.com/p/DXvy191kkMK/",
+      "checked": "2027-01-01"
+    },
+    "1425909": {
+      "tag": "遊歩ノーボーダー",
+      "title": "遊歩：ノーボーダー",
+      "source": "未確認（公式サイト yuho-noborder.com・配給・東風公式Instagram @tofoo_filmsで確認できたタグは人名のみの#遊歩のため不採用、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1831423": {
+      "tag": "PLAYLISTアジアの才能",
+      "title": "PLAYLIST　アジアの才能",
+      "source": "未確認（公式サイト playlist-movie.com・公式SNS @playlist_asia・公式YouTube予告で作品固有タグの使用を確認できず、記号抜きタイトルを登録。一般語の#PLAYLISTは不採用）",
+      "checked": "2027-01-01"
+    },
+    "1727340": {
+      "tag": "もう一人のアリス",
+      "title": "もう一人のアリス",
+      "source": "未確認（公式の映画情報・公式タグを確認できず、記号抜きタイトルを登録）",
+      "checked": "2027-01-01"
+    },
+    "1676005": {
+      "tag": "河童の家",
+      "title": "河童の家",
+      "source": "公式Instagram @kappahouse_myoei「本日！舞台挨拶 〈『#河童の家』芝田日菜監督特集〉」 https://www.instagram.com/p/DXyGsP4E48Z/",
+      "checked": "2027-01-01"
     }
   }
 }
