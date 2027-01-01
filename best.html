@@ -322,7 +322,7 @@ async function render() {
   const me = ++run, W = ratio === "wide" ? 1200 : 1080, H = ratio === "wide" ? 630 : 1350, wide = ratio === "wide", n = list.length;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
   const txt = list.map((m) => m.title).join("") + heading(y) + "0123456789…";
-  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, OWN || heading(y).replace("ベスト", "BEST")), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`500 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), document.fonts.load(`600 30px Oswald`, "0123456789")]).catch(() => {});
+  await Promise.all([document.fonts.load(`800 30px "LINE Seed JP"`, OWN || heading(y)), document.fonts.load(`700 30px Oswald`, "0123456789"), document.fonts.load(`500 30px "Compl JP"`, txt), document.fonts.load(`800 30px Urbanist`, "Cinemaladder"), document.fonts.load(`600 30px Oswald`, "0123456789")]).catch(() => {});
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
@@ -334,7 +334,7 @@ async function render() {
   const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
   /* 背景：黒に近いグレーから、右下の真っ黒へ斜めに */
   { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2f3030"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
-  const M = wide ? 48 : 60, head = OWN ? "" : heading(y).replace("ベスト10", style === "only" ? "BEST3" : "BEST10"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
+  const M = wide ? 48 : 60, head = OWN ? "" : heading(y).replace("ベスト10", style === "only" ? "ベスト3" : "ベスト10"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
   /* タイトル・ロゴ・出典の大きさは、いつも 4：2：1。size はタイトルの大きさ */
   const wide2 = (f, t) => { c.font = f; return c.measureText(t).width; };
   /* ロゴと、その下の出典。x は右端、yy は出典の下端 */
