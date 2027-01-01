@@ -348,7 +348,7 @@ async function render() {
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
     /* 順位も作品名も、行の中央にそろえる */
-    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = Titles.midT(q + th / 2, fs, l.length); text(String(i + 1), nx, Titles.midN(q + th / 2, fs) - (Titles.JP ? 0 : 1) /* 画像では、数字だけ 1px 上げて 0.5px 大きく */, Titles.NF(fs + (Titles.JP ? 0 : 0.5)), "#fff"); name(l, nx + nw, b, fs); }); };
+    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = Titles.midT(q + th / 2, fs, l.length); text(String(i + 1), nx, Titles.midN(q + th / 2, fs) /* 画像では、数字だけ 0.5px 大きく */, Titles.NF(fs + (Titles.JP ? 0 : 0.5)), "#fff"); name(l, nx + nw, b, fs); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
@@ -361,7 +361,7 @@ async function render() {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t + (Titles.JP ? 0 : 0.5)) /* 数字だけ 0.5px 大きく */, "#fff");
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 + (Titles.JP ? 0 : 1), Titles.NF(A.t + (Titles.JP ? 0 : 0.5)) /* 画像では、数字だけ 1px 下げて 0.5px 大きく */, "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
