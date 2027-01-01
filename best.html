@@ -326,12 +326,12 @@ async function render() {
   const im = await Promise.all(list.map(pic));
   if (me !== run) return;
   const text = (s, x, yy, font, col, al = "left") => { c.font = font; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, yy); };
-  const S = (_, px, wt = 700) => (wt === 800 ? `700 ${px}px "Oswald",${EN}` : `${wt} ${px}px ${EN}`); // 800 は順位と見出し：数字だけ Oswald、日本語は Compl JP
+  const S = (_, px, wt = 700) => `${wt} ${px}px ${EN}`;
   /* 作品名：x と1行目のベースライン b を決めて置く。折り返しと大きさの決まりは titles.js */
   const name = (lines, x, b, f) => lines.forEach((l, z) => text(l, x, b + z * f * Titles.LH, Titles.TF(f), "#fff"));
   const cover = (p, x, yy, w, h, k = 0.5) => { const z = Math.max(w / p.width, h / p.height); c.drawImage(p, x + (w - p.width * z) / 2, yy + (h - p.height * z) * k, p.width * z, p.height * z); };
   const poster = (i, x, yy, w, sh = 0) => { const h = w * 1.5; c.save(); if (sh) { c.shadowColor = "#000a"; c.shadowBlur = sh; c.shadowOffsetY = sh / 3; } c.fillStyle = "#2a2a32"; c.beginPath(); c.rect(x, yy, w, h); c.fill(); c.shadowColor = "#0000"; c.clip(); if (im[i]) cover(im[i], x, yy, w, h); c.restore(); };
-  const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, S(0, s, 800), "#fff", al); c.restore(); };
+  const num = (i, x, yy, s, al = "left") => { c.save(); c.shadowColor = "#000c"; c.shadowBlur = s / 5; text(String(i + 1), x, yy, Titles.RF(s), "#fff", al); c.restore(); };
   /* 背景：黒に近いグレーから、右下の真っ黒へ斜めに */
   { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2f3030"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   const M = wide ? 48 : 60, head = OWN ? "" : heading(y).replace("ベスト10", style === "only" ? "ベスト3" : "ベスト10"), TF = (px) => `800 ${px}px "LINE Seed JP",sans-serif` /* 画像のタイトルだけ LINE Seed */;
@@ -361,7 +361,7 @@ async function render() {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 + A.t * Titles.GAL, Titles.NF(A.t), "#fff");
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t), "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
@@ -396,7 +396,7 @@ async function render() {
     /* リスト：順位・題名と、右端に小さなポスター */
     top();
     /* 行の高さは10本ぶんで固定（/2026best のプレビューと同じ） */ const cols = wide ? 2 : 1, per = 10 / cols, y0 = wide ? 92 : 128, rh = (H - y0 - (wide ? 20 : 40)) / per, g = 44, cw = (W - M * 2 - (cols - 1) * g) / cols, z = wide ? 46 : 60;
-    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = Titles.midT(q + rh / 2, f, l.length); text(String(i + 1), x + z * 0.95, Titles.midL(q + rh / 2, z), S(0, z, 800), "#fff", "right"); name(l, x + z * 1.3, b, f); });
+    list.forEach((m, i) => { const x = M + Math.floor(i / per) * (cw + g), q = y0 + (i % per) * rh, ph = rh - 12, pw = ph / 1.5; c.fillStyle = "#ffffff33"; c.fillRect(x, q, cw, 2); poster(i, x + cw - pw, q + 7, pw, 8); const f = wide ? 28 : 36, l = Titles.wrap(m.title, cw - z * 1.3 - pw - 18, f), b = Titles.midT(q + rh / 2, f, l.length); text(String(i + 1), x + z * 0.95, Titles.midN(q + rh / 2, z), Titles.RF(z), "#fff", "right"); name(l, x + z * 1.3, b, f); });
   }
   if (OWN) own();
   const out = await new Promise((r) => cv.toBlob(r, "image/png")); if (me !== run) return;
