@@ -3,9 +3,7 @@
    幅いっぱいまで入れて折り返し、2行まで。入らない分は「…」。言葉の切れ目を探すような調整はしない
    （行頭に「ー」「・」「っ」や閉じかっこ、行末に開きかっこを置かないことだけ守る） */
 const Titles = (() => {
-  const c = document.createElement("canvas").getContext("2d"), TF = (f) => `500 ${f}px "Compl JP","Hiragino Sans",sans-serif`, NF = (f) => JP ? TF(f) : `600 ${f}px "Oswald","Compl JP",sans-serif`, RF = (f) => JP ? TF(f) : `700 ${f}px "Oswald","Compl JP","Hiragino Sans",sans-serif`;
-  /* お試し（stg だけ・一時的）：順位の数字を、すべて日本語の書体にする。本番の住所では、いつも Oswald */
-  const TRY = !/^(www\.)?cinemaladder\.com$/.test(location.hostname), KEY = "cl_try_num_jp"; let JP = false; try { JP = TRY && localStorage.getItem(KEY) === "1"; } catch (e) {}
+  const c = document.createElement("canvas").getContext("2d"), TF = (f) => `500 ${f}px "Compl JP","Hiragino Sans",sans-serif`, NF = (f) => `600 ${f}px "Oswald","Compl JP",sans-serif`, RF = (f) => `700 ${f}px "Oswald","Compl JP","Hiragino Sans",sans-serif`;
   const HEAD = /^[ー〜～・、。，．：；！？:;,.!?）)」』】〉》］\]…々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ／/☆★♪]/, TAIL = /[（(「『【〈《［\[]$/;
   function wrap(t, w, f) {
     c.font = TF(f); const W = (s) => c.measureText(s).width; t = (t || "").replace(/[\s\u3000]+/g, " ").trim();
@@ -24,7 +22,7 @@ const Titles = (() => {
      作品名の横に並ぶ小さい数字（at）は、作品名と下端をそろえる（画像だけの微調整は best.html） */
   const DROP = 0.065;
   /* 行の中央 y にそろえるとき（リスト・3枚＋全部）の、作品名の1行目と、順位の数字のベースライン。.38 と .405 は、字の中心の高さ */
-  const midT = (y, f, n) => y + f * 0.38 - (n - 1) * f * 1.3 / 2, midN = (y, s) => y + s * (JP ? 0.38 : 0.405);
+  const midT = (y, f, n) => y + f * 0.38 - (n - 1) * f * 1.3 / 2, midN = (y, s) => y + s * 0.405;
   /* 書き換えたタイトルの組み方。HB：置き場所（v:90度回す　x:左端、v のときは右端　y:上端　len:字の並ぶ向きの長さ　th:行の重なる向きの幅　max:いちばん大きい字　n:行数の上限　z:ロゴの大きさの元）。
      1行から n 行までを試し、いちばん大きく出せる分け方を選ぶ。言葉の途中では、なるべく分けない */
   const HB = { tall: { grid: { v: 1, x: 1036, y: 40, len: 776, th: 150, max: 70.4, n: 2, z: 70.4 }, only: { x: 60, y: 1096, len: 960, th: 126, max: 92, n: 2 }, three: { x: 24, y: 1290, len: 860, th: 49, max: 42, n: 1 }, big: { v: 1, x: 1020, y: 646, len: 268, th: 120, max: 43.5, n: 4, z: 43.5 }, list: { x: 60, y: 37, len: 700, th: 84, max: 60, n: 2 } },
@@ -39,5 +37,5 @@ const Titles = (() => {
     const d = q.l.length * q.f * HL; return { ...b, ...q, d, y: b.v ? b.y : b.y + (b.th - d) / 2 }; }
   /* 長さは全角で数える（半角は0.5）。LIM までなら、どのレイアウトでも画像の作品名（14px）より小さくならない（34 まで確かめて、2文字分の余裕をとった） */
   const NAME = "cl_best_title", LIM = 32, wid = (t) => [...t].reduce((n, c) => n + (/[\x20-\u024f\uff61-\uff9f]/.test(c) ? 0.5 : 1), 0), fit = (t) => { let n = 0; return [...t].filter((c) => n <= LIM && (n += wid(c)) <= LIM).join(""); }, clean = (t) => fit((t || "").replace(/[\s\u3000]+/g, " ").trim()).trim();
-  return { head, HF, HL, NAME, LIM, wid, fit, clean, get DROP() { return JP ? 0 : DROP; }, midT, midN, wrap, num, TF, NF, RF, TRY, get JP() { return JP; }, set JP(v) { JP = TRY && v; try { localStorage.setItem(KEY, JP ? "1" : "0"); } catch (e) {} }, LH: 1.3 };
+  return { head, HF, HL, NAME, LIM, wid, fit, clean, DROP, midT, midN, wrap, num, TF, NF, RF, LH: 1.3 };
 })();
