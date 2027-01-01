@@ -7,6 +7,7 @@
 //      ページだけを開いて確かめるときに本番の API を呼べるよう、下の ALLOWED_ORIGINS で許可している
 
 import { lewdTitle, lewdInfo, INFO, INFO_LIMIT } from "./clean.mjs";
+import { YEAR_NOT } from "./year-not.mjs";
 
 const ALLOWED_ORIGINS = ["https://cinemaladder.com", "https://www.cinemaladder.com", "http://localhost:8000"];
 const isAllowed = o => ALLOWED_ORIGINS.includes(o);
@@ -136,6 +137,7 @@ export default {
     const jpDate = d => (d.release_dates?.results || []).find(r => r.iso_3166_1 === "JP")?.release_dates
       ?.filter(x => (x.type === 2 || x.type === 3) && !/festival|映画祭/i.test(x.note || "")).map(x => (x.release_date || "").slice(0, 10)).sort()[0] || "";
     const drop = async m => {
+      if (year && YEAR_NOT.has(m.id)) return true;
       const a = lewdTitle(m);
       if (a === "hard" || (a && !named(m))) return true;
       if (!year && (m.vote_count || 0) >= INFO_LIMIT) return false;
