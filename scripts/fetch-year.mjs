@@ -2,6 +2,7 @@
 // 使い方：node scripts/fetch-year.mjs 2026
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 import { lewdTitle, lewdInfo, INFO } from "../worker/clean.mjs";
+import { YEAR_NOT } from "../worker/year-not.mjs";
 
 const TOKEN = process.env.TMDB_TOKEN;
 if (!TOKEN) { console.error("TMDB_TOKEN が設定されていません"); process.exit(1); }
@@ -49,7 +50,7 @@ for (let mo = 1; mo <= 12; mo++) {
 }
 const found = new Map();
 for (const m of results) {
-  if (found.has(m.id) || !readable(m.title) || untranslated(m) || /^untitled$/i.test(m.title.trim())) continue;   // 題名未定の仮登録は外す
+  if (found.has(m.id) || YEAR_NOT.has(m.id) || !readable(m.title) || untranslated(m) || /^untitled$/i.test(m.title.trim())) continue;   // 題名未定の仮登録は外す
   // ジャンルもポスターもない作品（グラビアなどの映像商品が多い）は外す
   if (!(m.genre_ids || []).length && !m.poster_path) continue;
   found.set(m.id, m);
@@ -116,7 +117,7 @@ for (const w of due.filter(w => !w.m && !(w.t in IDS) && !PINK.test(w.t))) {
   if (hit) { w.m = hit; used.add(hit.id); added.push(`${hit.title}(${(hit.release_date || "").slice(0, 4)})`); } else lost.push(w.t);
 }
 // 4. 旧作の再上映（日本で2年以上前に劇場公開されたもの）は外す。日本で初めて公開される古い作品は残す
-const again = [], WD = due.filter(w => w.m && w.m.poster_path && !PINK.test(w.t));
+const again = [], WD = due.filter(w => w.m && !YEAR_NOT.has(w.m.id) && w.m.poster_path && !PINK.test(w.t));
 let wi = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   while (wi < WD.length) {
