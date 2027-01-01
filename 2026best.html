@@ -405,7 +405,7 @@ const TH=(()=>{const R=(x,y,w,h=w*1.5)=>`<rect x="${x}" y="${y}" width="${w}" he
 const under=(x,y,w,f)=>({p:[x,y,w],num:[x,f],c:[x,y+w*1.5+10+f*.95,w,f],at:1});
 const over=(x,y,w,s,f)=>({p:[x,y,w],n:[x+w*.04,y+w*1.5-s*1.06,s],c:f?[x,y+w*1.5+6+f,w,f]:null});
 /* 「3枚と全作品」の、下に並ぶ小さな一覧 */
-const MN={tall:i=>({p:[24+(i%5)*208.8,1094+(i/5|0)*98,56],f:15.5,w:196.8}),wide:i=>({p:[48+(i%5)*216.4,512+(i/5|0)*50,28],f:13.5,w:204.4})};
+const MN={tall:i=>({p:[24+(i%5)*208.8,1094+(i/5|0)*98,56],f:15,w:196.8}),wide:i=>({p:[48+(i%5)*216.4,512+(i/5|0)*50,28],f:13,w:204.4})};
 const mini=(R,i,g)=>{const m=MN[R](i),[x,y,w]=m.p,nx=x+w+m.f*.6;return{p:g?g.slice(0,3):m.p,n:g?[g[0]+g[2]*.04,g[1]+g[2]*1.5-g[3]*1.06,g[3]]:null,num:[nx,m.f],c:[nx,y+w*.75,m.w-w-m.f*.6,m.f],at:1,up:1,mp:m.p}};
 const row=(x,q,rh,z,f,cw)=>{const pw=(rh-12)/1.5;return{ln:[x,q,cw],p:[x+cw-pw,q+7,pw],num:[x+z*.95,z],r:1,c:[x+z*1.3,q+rh/2,cw-z*1.3-pw-18,f],up:1}};
 const POS={tall:{three:i=>mini("tall",i,[[0,0,720,250],[720,0,360,130],[720,540,360,130]][i]),grid:i=>{const r=i<3?0:i<6?1:2,c=r<2?i%3:i-6;return under(44+c*254,40+r*431,230,20)},only:i=>i<3?over([0,720,720][i],[0,0,540][i],[720,360,360][i],[250,130,130][i]):{p:[700+i*30,1250,60],off:1,n:[0,0,10]},
