@@ -348,7 +348,7 @@ async function render() {
   /* 全作品の小さな一覧：「■ 順位 題名」を1行に5つ、2行 */
   const mini = (x0, y0, w0, th, gp, fs, rg) => { const iw = (w0 - gp * 4) / 5, tw = th / 1.5; list.forEach((m, i) => { const x = x0 + (i % 5) * (iw + gp), q = y0 + Math.floor(i / 5) * (th + rg); poster(i, x, q, tw, 6);
     /* 順位も作品名も、行の中央にそろえる */
-    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = Titles.midT(q + th / 2, fs, l.length); text(String(i + 1), nx, Titles.midN(q + th / 2, fs) - Titles.LIFT, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
+    const nx = x + tw + fs * 0.6, nw = Titles.num(i, fs), l = Titles.wrap(m.title, iw - (nx - x) - nw, fs), b = Titles.midT(q + th / 2, fs, l.length); text(String(i + 1), nx, Titles.midN(q + th / 2, fs) - (Titles.JP ? 0 : 1) /* 画像では 1px 上げる */, Titles.NF(fs), "#fff"); name(l, nx + nw, b, fs); }); };
   /* 90度回した表記。上から下へ読む。x は文字の下端、y は書き始め */
   const vert = (x, yy, fn) => { c.save(); c.translate(x, yy); c.rotate(Math.PI / 2); fn(); c.restore(); };
   if (style === "grid") {
@@ -361,7 +361,7 @@ async function render() {
       let x = wide ? (W - 52 - k * A.w - (k - 1) * A.gx) / 2 : (W - 4 * A.w - 3 * A.gx) / 2; // 横長は右端にタイトルの列を空ける
       for (let q = 0; q < k && i < n; q++, i++, x += A.w + A.gx) {
         c.save(); c.shadowColor = "#000"; c.shadowBlur = A.w * 0.14; c.shadowOffsetY = A.w * 0.05; c.fillStyle = "#2a2a32"; c.fillRect(x, yy, A.w, h); c.shadowColor = "#0000"; c.beginPath(); c.rect(x, yy, A.w, h); c.clip(); if (im[i]) cover(im[i], x, yy, A.w, h); c.strokeStyle = "#ffffff2e"; c.lineWidth = 2; c.strokeRect(x, yy, A.w, h); c.restore();
-        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1 - Titles.LIFT, Titles.NF(A.t), "#fff");
+        const b1 = yy + h + 10 + A.t * 0.95, nw = Titles.num(i, A.t); text(String(i + 1), x, b1, Titles.NF(A.t + (Titles.JP ? 0 : 0.5)) /* 数字だけ 0.5px 大きく */, "#fff");
         name(Titles.wrap(list[i].title, A.w - nw, A.t), x + nw, b1, A.t);
       }
       yy += h + cap + rg;
@@ -379,8 +379,8 @@ async function render() {
     /* 大きく3枚：ポスターは2:3のまま置き、顔や題字が切れないようにする。横長は同じ大きさで3枚、縦長は1位を大きく、右に2位・3位を重ねる */
     const B = wide ? [[48, 22, 312], [427, 22, 312], [806, 22, 312]] : [[0, 0, 720], [720, 0, 360], [720, 540, 360]];
     list.slice(0, 3).forEach((m, i) => { const [x, yy, w] = B[i], h = w * 1.5; if (wide) poster(i, x, yy, w, 24); else { c.fillStyle = "#2a2a32"; c.fillRect(x, yy, w, h); if (im[i]) cover(im[i], x, yy, w, h); } num(i, x + w * 0.05, yy + h - w * 0.06, wide ? 130 : i ? 130 : 250); });
-    if (wide) { mini(48, 512, 1070, 42, 12, 13, 8); side(W - 48, 24, H - 26, 36); }
-    else { mini(24, 1094, W - 48, 84, 12, 15, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
+    if (wide) { mini(48, 512, 1070, 42, 12, 13.5, 8); side(W - 48, 24, H - 26, 36); }
+    else { mini(24, 1094, W - 48, 84, 12, 15.5, 14); text(head, 24, H - 22, TF(42), "#fff"); sign(W - 24, H - 22, 42); }
   } else if (style === "big") {
     /* 1位を大きく：右は 2〜5位、6〜10位の2段。上の段の空いた右端に、縦向きで見出し・ロゴ・出典を置く */
     const bw = wide ? 320 : 360, by = wide ? 44 : 50, gx = wide ? M + bw + 42 : M, gp = wide ? 14 : 16, w = (W - M - gx - gp * 4) / 5, y0 = wide ? by : 646, ts = wide ? 14 : 17, rh = w * 1.5 + 6 + ts * 2.6 + (wide ? 40 : 14);
