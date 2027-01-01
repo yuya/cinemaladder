@@ -21,8 +21,8 @@ const Titles = (() => {
   /* 順位の数字の幅と、作品名までのすき間 */
   const num = (i, f) => { c.font = NF(f); return c.measureText(String(i + 1)).width + f * 0.45; };
   /* 「1位を大きく」の1位：和文は基準線より下まで字がある（漢字で約 .077）ので、大きな数字を少し下げて下端をそろえる。
-     作品名の横に並ぶ小さい数字（at）は、作品名と下端をそろえる（ずらさない） */
-  const DROP = 0.065;
+     作品名の横に並ぶ小さい数字（at）は、作品名と下端をそろえてから、画像の LIFT px だけ上げる */
+  const DROP = 0.065, LIFT = 1;
   /* 行の中央 y にそろえるとき（リスト・3枚＋全部）の、作品名の1行目と、順位の数字のベースライン。.38 と .405 は、字の中心の高さ */
   const midT = (y, f, n) => y + f * 0.38 - (n - 1) * f * 1.3 / 2, midN = (y, s) => y + s * (JP ? 0.38 : 0.405);
   /* 書き換えたタイトルの組み方。HB：置き場所（v:90度回す　x:左端、v のときは右端　y:上端　len:字の並ぶ向きの長さ　th:行の重なる向きの幅　max:いちばん大きい字　n:行数の上限　z:ロゴの大きさの元）。
@@ -39,5 +39,5 @@ const Titles = (() => {
     const d = q.l.length * q.f * HL; return { ...b, ...q, d, y: b.v ? b.y : b.y + (b.th - d) / 2 }; }
   /* 長さは全角で数える（半角は0.5）。LIM までなら、どのレイアウトでも画像の作品名（14px）より小さくならない（34 まで確かめて、2文字分の余裕をとった） */
   const NAME = "cl_best_title", LIM = 32, wid = (t) => [...t].reduce((n, c) => n + (/[\x20-\u024f\uff61-\uff9f]/.test(c) ? 0.5 : 1), 0), fit = (t) => { let n = 0; return [...t].filter((c) => n <= LIM && (n += wid(c)) <= LIM).join(""); }, clean = (t) => fit((t || "").replace(/[\s\u3000]+/g, " ").trim()).trim();
-  return { head, HF, HL, NAME, LIM, wid, fit, clean, get DROP() { return JP ? 0 : DROP; }, midT, midN, wrap, num, TF, NF, RF, TRY, get JP() { return JP; }, set JP(v) { JP = TRY && v; try { localStorage.setItem(KEY, JP ? "1" : "0"); } catch (e) {} }, LH: 1.3 };
+  return { head, HF, HL, NAME, LIM, wid, fit, clean, get DROP() { return JP ? 0 : DROP; }, get LIFT() { return JP ? 0 : LIFT; }, midT, midN, wrap, num, TF, NF, RF, TRY, get JP() { return JP; }, set JP(v) { JP = TRY && v; try { localStorage.setItem(KEY, JP ? "1" : "0"); } catch (e) {} }, LH: 1.3 };
 })();
