@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:54:57.519Z",
+ "updated": "2027-01-02T01:59:19.692Z",
  "items": [
   {
    "id": 1003596,
@@ -7,7 +7,7 @@
    "original": "Avengers: Doomsday",
    "date": "2026-12-18",
    "poster": "/sayTzWRvCFtDh9UzYMN0vLeXINF.jpg",
-   "pop": 919.2383,
+   "pop": 864.0735,
    "info": {
     "id": 1003596,
     "title": "アベンジャーズ／ドゥームズデイ",
@@ -47,7 +47,7 @@
    "original": "Dune: Part Three",
    "date": "2026-12-18",
    "poster": "/1MQA1Wg2dK7KmvsM5UOXXdMqrDd.jpg",
-   "pop": 314.2879,
+   "pop": 386.5211,
    "info": {
     "id": 1170608,
     "title": "デューン 砂の惑星PART3",
@@ -87,7 +87,7 @@
    "original": "Jumanji: Open World",
    "date": "2026-12-25",
    "poster": "/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
-   "pop": 221.831,
+   "pop": 233.5088,
    "info": {
     "id": 1260649,
     "title": "ジュマンジ／オープンワールド",
@@ -127,7 +127,7 @@
    "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
    "date": "2026-11-25",
    "poster": "/gEqfmochcRmyDQFThatTKQfH9GT.jpg",
-   "pop": 219.1511,
+   "pop": 196.8536,
    "info": {
     "id": 1457866,
     "title": "ザ・ファーザー・ミスアドベンチャー・オブ・クリフ・ブース",
@@ -165,7 +165,7 @@
    "original": "Ray Gunn",
    "date": "2026-12-04",
    "poster": "/15UtuuALdJ2Oo2Y7Ke2xwu78QJu.jpg",
-   "pop": 123.1395,
+   "pop": 117.2168,
    "info": {
     "id": 940009,
     "title": "レイ・ガン",
@@ -206,7 +206,7 @@
    "original": "Focker In-Law",
    "date": "2027-01-08",
    "poster": "/3WtMvpa21veH78hTvXATpuyA2N.jpg",
-   "pop": 96.3758,
+   "pop": 92.5578,
    "info": {
     "id": 1400336,
     "title": "ミート・ザ・ペアレンツ フィアンセの襲来",
@@ -244,7 +244,7 @@
    "original": "The Angry Birds Movie 3",
    "date": "2027-01-22",
    "poster": "/tCu74x8KMTJ9UZreG7wQkm68Qs5.jpg",
-   "pop": 49.799,
+   "pop": 52.2797,
    "info": {
     "id": 1300926,
     "title": "アングリーバード／大奮闘！ファミリー・ミッション",
@@ -285,45 +285,80 @@
    }
   },
   {
-   "id": 1117898,
-   "title": "キャット・イン・ザ・ハット",
-   "original": "The Cat in the Hat",
-   "date": "2026-12-25",
-   "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-   "pop": 49.1838,
+   "id": 1375441,
+   "title": "プライムタイム",
+   "original": "Primetime",
+   "date": "2027-01-22",
+   "poster": "/wqzFMOXLvt9EF5EkNGeI4QLaALE.jpg",
+   "pop": 48.6539,
    "info": {
-    "id": 1117898,
-    "title": "キャット・イン・ザ・ハット",
-    "original": "The Cat in the Hat",
-    "poster": "/ltbl17lqYWdbHfgfsm5BPujOS4f.jpg",
-    "date": "2026-10-31",
-    "jpDate": "2026-12-25",
-    "runtime": 108,
+    "id": 1375441,
+    "title": "プライムタイム",
+    "original": "Primetime",
+    "poster": "/wqzFMOXLvt9EF5EkNGeI4QLaALE.jpg",
+    "date": "2026-09-23",
+    "jpDate": "2027-01-22",
+    "runtime": 110,
     "tagline": "",
-    "overview": "新しい街に引っ越してきた姉弟ギャビーとセバスチャンは、慣れない生活に戸惑い、孤独を感じていた。そんな彼らの前に、赤と白の縞模様の帽子をかぶった不思議なネコ・キャットが現れる。キャットは持ち前の陽気さと想像力で姉弟を笑顔にしようとするが、その自由奔放な振る舞いが思わぬ大騒動を巻き起こす。姉弟はキャットとの奇想天外な冒険を通じて、本当に大切なものを見つめ直していく。",
+    "overview": "ネットで未成年者を狙う大人たちをあぶり出す「おとり捜査」の様子を流すリアリティTV。 未成年者になりすました「おとり」で大人たちを誘い出し、隠しカメラでその姿を撮影、クリス・ハンセンが犯罪者になりえる人間を直接追及する。しかし視聴率を上げ、番組をさらに人気番組へと押し上げるため、ハンセンの行動は次第にエスカレート。大スクープを追い求めるその姿勢に、やがて周囲からはジャーナリズムやモラルのあり方を疑問視する声も上がっていく。",
     "overviewLang": "ja",
     "genres": [
-     "アニメーション",
-     "ファンタジー",
-     "アドベンチャー",
-     "ファミリー",
-     "コメディ"
+     "スリラー",
+     "ドラマ",
+     "犯罪"
     ],
     "countries": [
-     "GB",
      "US"
     ],
     "directors": [
-     "Erica Rivinoja",
-     "Alessandro Carloni"
+     "ランス・オッペンハイム"
     ],
     "cast": [
-     "ビル・ヘイダー",
-     "Xochitl Gomez",
-     "Tiago Martinez",
-     "マット・ベリー",
-     "キンタ・ブランソン",
-     "ボーウェン・ヤン"
+     "ロバート・パティンソン",
+     "メリット・ウェヴァー",
+     "スカイラー・ギソンド",
+     "マシュー・マー",
+     "フィービー・ブリジャーズ",
+     "Victor Brunette"
+    ]
+   }
+  },
+  {
+   "id": 1381071,
+   "title": "ゴジラ-0.0",
+   "original": "ゴジラ-0.0",
+   "date": "2026-11-03",
+   "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
+   "pop": 45.965,
+   "info": {
+    "id": 1381071,
+    "title": "ゴジラ-0.0",
+    "original": "ゴジラ-0.0",
+    "poster": "/jAnvCNteeMqvgG3moyBF20fIdn1.jpg",
+    "date": "2026-11-03",
+    "jpDate": "2026-11-03",
+    "runtime": 135,
+    "tagline": "人類の罪と罰。もう、無(ゼロ)には戻れない。",
+    "overview": "第96回アカデミー賞でアジア映画として初の視覚効果賞を受賞するなど、世界的に大きな話題を集めた「ゴジラ－1.0」の続編。山崎貴が引き続き監督・脚本・VFXを担い、前作から2年後の世界を舞台に、再び姿を現したゴジラとの新たな戦いを描き出す。  戦争によって「無（ゼロ）」となった日本を、ゴジラが「負（マイナス）」に叩き落としてから2年。もがき苦しみながらも復興を遂げ、ようやく取り戻したはずの日常に、再びゴジラが襲いかかる。人々はこの戦いを終わらせるべく、総力を結集して新たな作戦に乗り出す。  キャストは、前作でゴジラと壮絶な死闘を繰り広げた主人公・敷島浩一役の神木隆之介、ゴジラに襲われながらも奇跡的に一命をとりとめたヒロイン・敷島典子役の浜辺美波をはじめ、山田裕貴、佐々木蔵之介、安藤サクラ、吉岡秀隆ら前作の顔ぶれが再集結。さらに新たなメンバーとして、気象台から大型災害対策事務局に出向した天才気象予報官・青山真琴役で長澤まさみ、戦争で心に深い傷を負った生物学者・村上寛治役で田中泯、医師・緒方役で國村隼が出演。",
+    "overviewLang": "ja",
+    "genres": [
+     "サイエンスフィクション",
+     "ホラー",
+     "アクション"
+    ],
+    "countries": [
+     "JP"
+    ],
+    "directors": [
+     "山崎貴"
+    ],
+    "cast": [
+     "神木隆之介",
+     "浜辺美波",
+     "吉岡秀隆",
+     "田中泯",
+     "長澤まさみ",
+     "山田裕貴"
     ]
    }
   },
@@ -333,7 +368,7 @@
    "original": "Hexed",
    "date": "2026-12-04",
    "poster": "/5PiV9NozyoHQEfedlic1qIeXiMH.jpg",
-   "pop": 44.943,
+   "pop": 44.091,
    "info": {
     "id": 1538497,
     "title": "ビリーと魔法のはじまり",
@@ -367,45 +402,6 @@
      "ウォルトン・ゴギンズ",
      "ヘンリー・ウィンクラー",
      "ダン・スティーヴンス"
-    ]
-   }
-  },
-  {
-   "id": 1375441,
-   "title": "プライムタイム",
-   "original": "Primetime",
-   "date": "2027-01-22",
-   "poster": "/wqzFMOXLvt9EF5EkNGeI4QLaALE.jpg",
-   "pop": 44.6857,
-   "info": {
-    "id": 1375441,
-    "title": "プライムタイム",
-    "original": "Primetime",
-    "poster": "/wqzFMOXLvt9EF5EkNGeI4QLaALE.jpg",
-    "date": "2026-09-23",
-    "jpDate": "2027-01-22",
-    "runtime": 110,
-    "tagline": "",
-    "overview": "ネットで未成年者を狙う大人たちをあぶり出す「おとり捜査」の様子を流すリアリティTV。 未成年者になりすました「おとり」で大人たちを誘い出し、隠しカメラでその姿を撮影、クリス・ハンセンが犯罪者になりえる人間を直接追及する。しかし視聴率を上げ、番組をさらに人気番組へと押し上げるため、ハンセンの行動は次第にエスカレート。大スクープを追い求めるその姿勢に、やがて周囲からはジャーナリズムやモラルのあり方を疑問視する声も上がっていく。",
-    "overviewLang": "ja",
-    "genres": [
-     "スリラー",
-     "ドラマ",
-     "犯罪"
-    ],
-    "countries": [
-     "US"
-    ],
-    "directors": [
-     "ランス・オッペンハイム"
-    ],
-    "cast": [
-     "ロバート・パティンソン",
-     "メリット・ウェヴァー",
-     "スカイラー・ギソンド",
-     "マシュー・マー",
-     "フィービー・ブリジャーズ",
-     "Victor Brunette"
     ]
    }
   }
