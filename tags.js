@@ -12,5 +12,5 @@ const tagOf = (m) => {
 const shareText = (list, url, year = 2026, title = "") => {
   const first = title ? tagOf({ title }) : `#${year}年映画ベスト10`, used = new Set([first]);
   const name = (m, i) => { const t = tagOf(m); if (i < 3 && !used.has(t)) { used.add(t); return t; } return tagOf(m).replace(/[#＃]/g, ""); };
-  return [first, ...list.slice(0, 10).map((m, i) => `${"①②③④⑤⑥⑦⑧⑨⑩"[i]} ${name(m, i)}`), url].join("\n");
+  return [first, ...list.slice(0, 10).map((m, i) => (["🥇", "🥈", "🥉"][i] || "④⑤⑥⑦⑧⑨⑩"[i - 3] + " ") + name(m, i)), url].join("\n");
 };
